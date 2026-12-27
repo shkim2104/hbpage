@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { loginEnabled } from "@/lib/features";
+import { loginEnabled, signupEnabled } from "@/lib/features";
 import { LoginForm } from "./form";
 
 export const metadata: Metadata = { title: "로그인" };
@@ -15,7 +15,7 @@ export default function LoginPage() {
       <LoginForm />
       <p className="auth__links">
         <span>비밀번호 찾기 준비 중</span>
-        <Link href="/signup">회원가입</Link>
+        {signupEnabled && <Link href="/signup">회원가입</Link>}
       </p>
     </main>
   );
