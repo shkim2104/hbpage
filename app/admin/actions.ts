@@ -37,7 +37,7 @@ export async function signIn(_previous: FormState, formData: FormData): Promise<
 export async function signOut() {
   const { supabase } = await requireAdmin();
   await supabase.auth.signOut({ scope: "local" });
-  redirect("/admin/login");
+  redirect("/login");
 }
 
 function parseQuestions(json: string): Question[] | null {
@@ -97,7 +97,7 @@ export async function saveRecruitment(
     console.error("모집 저장 실패", error.code, error.message);
     return { message: "저장하지 못했습니다. 입력한 내용을 확인해 주세요." };
   }
-  revalidatePath("/admin");
+  revalidatePath("/admin", "layout");
   redirect(`/admin/recruitments/${data.id}`);
 }
 
@@ -106,7 +106,7 @@ export async function updateStatus(applicationId: string, status: string) {
   const { supabase } = await requireAdmin();
   const { error } = await supabase.from("applications").update({ status }).eq("id", applicationId);
   if (error) throw new Error(`상태 변경 실패: ${error.message}`);
-  revalidatePath("/admin/recruitments/[id]", "page");
+  revalidatePath("/admin", "layout");
 }
 
 export async function deleteApplications(recruitmentId: string) {
@@ -116,5 +116,5 @@ export async function deleteApplications(recruitmentId: string) {
     .delete()
     .eq("recruitment_id", recruitmentId);
   if (error) throw new Error(`지원서 삭제 실패: ${error.message}`);
-  revalidatePath("/admin/recruitments/[id]", "page");
+  revalidatePath("/admin", "layout");
 }

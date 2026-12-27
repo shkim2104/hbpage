@@ -1,7 +1,11 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/admin";
 import { toKstInput, type Recruitment } from "@/lib/recruitment";
+import { AdminHead } from "../../../admin-ui";
 import { RecruitmentForm } from "../../form";
+
+export const metadata: Metadata = { title: "모집 수정" };
 
 export default async function EditRecruitmentPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -10,7 +14,7 @@ export default async function EditRecruitmentPage({ params }: { params: Promise<
   if (!data) notFound();
   return (
     <>
-      <h1>모집 수정</h1>
+      <AdminHead title="모집 수정" />
       <RecruitmentForm
         id={data.id}
         initial={{

@@ -1,8 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/admin";
 import { formatDateTime, type Application, type Recruitment } from "@/lib/recruitment";
-import { DeleteApplicationsButton, StatusSelect } from "./controls";
+import { AdminHead, Panel } from "../../admin-ui";
+import { PhaseBadge } from "../phase";
+import { ApplicationsPanel, DeleteApplicationsButton } from "./applications";
+
+export const metadata: Metadata = { title: "모집과 지원서" };
 
 export default async function RecruitmentPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -23,46 +28,22 @@ export default async function RecruitmentPage({ params }: { params: Promise<{ id
 
   return (
     <>
-      <div className="head">
-        <div>
-          <h1>{r.title}</h1>
-          <p className="muted">
-            {formatDateTime(r.opens_at)}부터 {formatDateTime(r.closes_at)}까지, {r.is_published ? "공개" : "비공개"}
-          </p>
-        </div>
-        <div className="actions">
-          <Link className="button plain" href={`/admin/recruitments/${id}/edit`}>모집 수정</Link>
-          <a className="button plain" href={`/admin/recruitments/${id}/export`}>엑셀용 파일 받기</a>
-          <DeleteApplicationsButton recruitmentId={id} count={list.length} />
-        </div>
+      <p className="admin-back"><Link href="/admin/recruitments">모집 목록</Link></p>
+      <AdminHead title="모집과 지원서">
+        <a className="button button--outline" href={`/admin/recruitments/${id}/export`}>엑셀용 파일 받기</a>
+        <Link className="button button--outline" href={`/admin/recruitments/${id}/edit`}>모집 수정</Link>
+        <Link className="button" href="/admin/recruitments/new">새 모집 만들기</Link>
+      </AdminHead>
+      <Panel title={r.title} aside={<PhaseBadge recruitment={r} />}>
+        <p className="panel__note">
+          {formatDateTime(r.opens_at)} ~ {formatDateTime(r.closes_at)}, 지원서 {list.length}건
+        </p>
+      </Panel>
+      <ApplicationsPanel applications={list} />
+      <div className="danger-zone">
+        <p>지원서를 모두 지우면 되돌릴 수 없습니다. 먼저 엑셀용 파일을 받아 두세요.</p>
+        <DeleteApplicationsButton recruitmentId={id} count={list.length} />
       </div>
-      <h2>지원서 {list.length}건</h2>
-      <ul className="list">
-        {list.map((a) => (
-          <li key={a.id}>
-            <div className="item">
-              <div>
-                <strong>{a.name}</strong>
-                <p className="muted">{a.student_id}, {a.phone}, {a.email}</p>
-              </div>
-              <StatusSelect applicationId={a.id} name={a.name} status={a.status} />
-            </div>
-            <details>
-              <summary>답변 보기</summary>
-              <dl className="answers">
-                <dt>접수 시각</dt>
-                <dd>{formatDateTime(a.created_at)}</dd>
-                {a.answers.map((answer) => (
-                  <div key={answer.id}>
-                    <dt>{answer.label}</dt>
-                    <dd>{answer.value || "답변 없음"}</dd>
-                  </div>
-                ))}
-              </dl>
-            </details>
-          </li>
-        ))}
-      </ul>
     </>
   );
 }

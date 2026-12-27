@@ -1,9 +1,15 @@
+import type { Metadata } from "next";
+import { requireAdmin } from "@/lib/admin";
+import { AdminHead } from "../../admin-ui";
 import { RecruitmentForm } from "../form";
 
-export default function NewRecruitmentPage() {
+export const metadata: Metadata = { title: "새 모집 만들기" };
+
+export default async function NewRecruitmentPage() {
+  await requireAdmin();
   return (
     <>
-      <h1>새 모집 만들기</h1>
+      <AdminHead title="새 모집 만들기" />
       <RecruitmentForm
         id={null}
         initial={{

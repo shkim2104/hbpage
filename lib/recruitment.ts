@@ -61,6 +61,11 @@ export function formatDateTime(iso: string) {
   return dateTimeFormat.format(new Date(iso));
 }
 
+/** 표에 넣는 짧은 한국 시각. 예: 2026.03.02 09:00 */
+export function formatShortDateTime(iso: string) {
+  return toKstInput(iso).replaceAll("-", ".").replace("T", " ");
+}
+
 /** datetime-local 입력값(한국 시간)과 DB 시각을 서로 바꾼다. */
 export function toKstInput(iso: string) {
   return new Date(Date.parse(iso) + 9 * 60 * 60 * 1000).toISOString().slice(0, 16);
