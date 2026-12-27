@@ -3,12 +3,14 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/admin";
+import { loginEnabled } from "@/lib/features";
 import { fromKstInput, STATUS_LABELS, type Question } from "@/lib/recruitment";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase";
 
 export type FormState = { message: string } | null;
 
 export async function signIn(_previous: FormState, formData: FormData): Promise<FormState> {
+  if (!loginEnabled) return { message: "지금은 로그인할 수 없습니다." };
   if (!isSupabaseConfigured) return { message: "아직 데이터베이스가 연결되지 않았습니다." };
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signInWithPassword({

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { loginEnabled } from "@/lib/features";
 import { sections, type PageLink } from "@/lib/navigation";
 import { ArrowIcon, CloseIcon } from "./icons";
 import type { Account } from "./use-account";
@@ -28,13 +29,15 @@ export function FullMenu(props: {
         <div className="full-menu__body">
           <div>
             <h2 id="full-menu-title">전체 메뉴</h2>
-            <p className="full-menu__account">
-              {account ? (
-                <Link href="/admin" onClick={close}>관리자 메뉴</Link>
-              ) : (
-                <Link href="/login" onClick={close}>로그인</Link>
-              )}
-            </p>
+            {(account || loginEnabled) && (
+              <p className="full-menu__account">
+                {account ? (
+                  <Link href="/admin" onClick={close}>관리자 메뉴</Link>
+                ) : (
+                  <Link href="/login" onClick={close}>로그인</Link>
+                )}
+              </p>
+            )}
             {recruitCard && (
               <Link className="recruit-card" href="/apply" onClick={close}>
                 <span className="pill">모집</span>

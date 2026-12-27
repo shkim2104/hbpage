@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
+import { loginEnabled } from "@/lib/features";
 import { findCurrent, sections } from "@/lib/navigation";
 import { FullMenu, type RecruitCard } from "./full-menu";
 import { MenuIcon, SearchIcon } from "./icons";
@@ -92,7 +93,7 @@ export function SiteHeader({ solid, recruitCard }: { solid: boolean; recruitCard
                 <span className="site-header__name">{account.name} 님</span>
               </>
             ) : (
-              <Link className="site-header__login" href="/login">로그인</Link>
+              loginEnabled && <Link className="site-header__login" href="/login">로그인</Link>
             )}
             <Link className="icon-button" href="/notice#search" aria-label="공지 검색">
               <SearchIcon />

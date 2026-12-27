@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import { loginEnabled } from "@/lib/features";
 
 export const metadata: Metadata = { title: "회원가입" };
 
@@ -11,6 +13,7 @@ const fields = [
 ];
 
 export default function SignupPage() {
+  if (!loginEnabled) notFound();
   return (
     <main id="main" className="auth" tabIndex={-1}>
       <h1>회원가입</h1>

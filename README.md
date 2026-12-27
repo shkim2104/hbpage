@@ -12,7 +12,7 @@ Next.js, Supabase, Vercel로 만든 동아리 홈페이지입니다. 화면의 �
 | `/notice`, `/notice/번호`, `/news`, `/news/번호` | 공지: 공지사항, 활동 소식 |
 | `/info/faq`, `/info/contact` | 안내: 자주 묻는 질문, 문의하기(화면만) |
 | `/apply` | 신입 부원 지원서. 로그인 없이 제출합니다. |
-| `/login`, `/signup` | 로그인, 회원가입(화면만). `/admin/login`은 `/login`으로 넘어갑니다. |
+| `/login`, `/signup` | 로그인, 회원가입(화면만). `/admin/login`은 `/login`으로 넘어갑니다. 지금은 막아 두었습니다. |
 | `/admin` | 관리자 홈. `admins`에 등록된 계정만 들어갑니다. |
 | `/admin/recruitments` | 모집을 만들고, 지원서를 심사하고, 엑셀용 CSV를 받습니다. |
 | `/admin/notices`, `schedule`, `results`, `news`, `gallery`, `players`, `officers`, `pages`, `faq`, `inquiries`, `members` | 나머지 관리자 화면. 아직 화면만 있고 저장되지 않습니다. |
@@ -21,6 +21,7 @@ Next.js, Supabase, Vercel로 만든 동아리 홈페이지입니다. 화면의 �
 
 ## 내용과 메뉴 고치기
 
+- 로그인은 지금 숨기고 막아 두었습니다. 모집을 만들거나 지원서를 보려면 `lib/features.ts`의 `loginEnabled`를 `true`로 바꿔 배포합니다.
 - 메뉴 구성과 각 묶음의 상단 이미지는 `lib/navigation.ts`에서 바꿉니다.
 - 공지, 경기, 선수, 연혁 같은 내용은 `lib/content/`의 `data-*.ts`에 모여 있습니다. 화면은 `lib/content/index.ts`의 함수만 부르므로, 나중에 DB로 옮길 때 이 함수 안쪽만 바꾸면 됩니다.
 - 관리자 화면에만 쓰는 임시 내용은 `lib/content/admin.ts`에 있습니다.
