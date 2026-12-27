@@ -1,12 +1,30 @@
 # 한방스윙스 홈페이지
 
-Next.js, Supabase, Vercel로 만든 동아리 홈페이지입니다. 메인 화면은 디자인이 확정되기 전까지 임시로 둡니다.
+Next.js, Supabase, Vercel로 만든 동아리 홈페이지입니다. 화면의 숫자, 일정, 이름, 문구는 아직 임시로 넣은 내용입니다.
 
 | 주소 | 내용 |
 | --- | --- |
-| `/apply` | 신입부원 지원서. 로그인 없이 제출합니다. |
-| `/admin` | 임원진 화면. 모집을 만들고, 지원서를 심사하고, 엑셀용 CSV를 받습니다. |
+| `/` | 메인 화면 |
+| `/about/greeting`, `/about/history`, `/about/place` | 동아리 소개: 인사말, 연혁, 연습 장소 |
+| `/activity/meeting`, `/activity/practice`, `/activity/assembly`, `/activity/gallery` | 활동: 정기 모임, 평일 연습, 개강·종강 총회, 갤러리 |
+| `/game/schedule`, `/game/result` | 경기: 경기 일정, 경기 결과 |
+| `/team/player`, `/team/officer` | 선수단: 선수 소개, 역대 임원진 |
+| `/notice`, `/notice/번호`, `/news`, `/news/번호` | 공지: 공지사항, 활동 소식 |
+| `/info/faq`, `/info/contact` | 안내: 자주 묻는 질문, 문의하기(화면만) |
+| `/apply` | 신입 부원 지원서. 로그인 없이 제출합니다. |
+| `/login`, `/signup` | 로그인, 회원가입(화면만). `/admin/login`은 `/login`으로 넘어갑니다. |
+| `/admin` | 관리자 홈. `admins`에 등록된 계정만 들어갑니다. |
+| `/admin/recruitments` | 모집을 만들고, 지원서를 심사하고, 엑셀용 CSV를 받습니다. |
+| `/admin/notices`, `schedule`, `results`, `news`, `gallery`, `players`, `officers`, `pages`, `faq`, `inquiries`, `members` | 나머지 관리자 화면. 아직 화면만 있고 저장되지 않습니다. |
+| `/api/session` | 로그인한 관리자에게만 이름을 알려 줍니다. 상단의 "관리자 메뉴"를 띄울 때 씁니다. |
 | `/api/cron` | 매일 한 번 보관 기간이 지난 지원서를 지웁니다. |
+
+## 내용과 메뉴 고치기
+
+- 메뉴 구성과 각 묶음의 상단 이미지는 `lib/navigation.ts`에서 바꿉니다.
+- 공지, 경기, 선수, 연혁 같은 내용은 `lib/content/`의 `data-*.ts`에 모여 있습니다. 화면은 `lib/content/index.ts`의 함수만 부르므로, 나중에 DB로 옮길 때 이 함수 안쪽만 바꾸면 됩니다.
+- 관리자 화면에만 쓰는 임시 내용은 `lib/content/admin.ts`에 있습니다.
+- 색과 공통 요소는 `app/globals.css`, 상단과 하단은 `app/site.css`, 공개 화면은 `app/pages.css`, 관리자 화면은 `app/admin/admin.css`에 있습니다.
 
 ## 처음 배포하기
 
@@ -38,7 +56,7 @@ Next.js, Supabase, Vercel로 만든 동아리 홈페이지입니다. 메인 화�
 
 ## 매 학기 모집
 
-1. `/admin`에서 새 모집을 만들고 공개로 저장합니다. 시작 시각과 마감 시각에 맞춰 지원서가 열리고 닫힙니다.
+1. `/admin/recruitments`에서 새 모집을 만들고 공개로 저장합니다. 시작 시각과 마감 시각에 맞춰 지원서가 열리고 닫힙니다.
 2. 마감 후 심사하고 CSV를 받아 둡니다. 보관 일수가 지나면 지원서는 자동으로 삭제되고 되돌릴 수 없습니다.
 
 Supabase 무료 프로젝트는 오래 쓰지 않으면 멈출 수 있으니 모집 전에 `/admin`에 들어가지는지 확인하세요.
