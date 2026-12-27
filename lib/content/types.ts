@@ -1,0 +1,156 @@
+export type Photo = { src: string; alt: string; position?: string };
+
+export type NoticeCategory = "공지" | "모집" | "경기" | "이벤트";
+
+export type ArticleBlock =
+  | { type: "paragraph"; text: string }
+  | { type: "heading"; text: string }
+  | { type: "facts"; items: Fact[] };
+
+export type Fact = { label: string; value: string };
+
+export type Banner = {
+  /** 줄바꿈은 \n으로 적는다. */
+  title: string;
+  period: string;
+  tabTitle: string;
+  image: { src: string; position: string; mobilePosition: string; scale?: number };
+};
+
+export type NoticeSummary = {
+  id: number;
+  category: NoticeCategory;
+  title: string;
+  author: string;
+  date: string;
+  pinned: boolean;
+};
+
+export type Notice = NoticeSummary & {
+  photo: Photo | null;
+  photoCaption: string | null;
+  body: ArticleBlock[];
+  /** 값이 있으면 글 아래에 지원하기 버튼을 넣는다. */
+  applyDeadline: string | null;
+  banner: Banner | null;
+};
+
+export type BannerSlide = Banner & { noticeId: number; category: NoticeCategory };
+
+export type NewsCategory = "경기" | "정기 모임" | "연습" | "총회";
+
+export type News = {
+  id: number;
+  category: NewsCategory;
+  title: string;
+  summary: string;
+  date: string;
+  photo: Photo | null;
+  photoCaption: string | null;
+  body: ArticleBlock[];
+};
+
+export type Outcome = "승" | "패" | "무";
+
+export type Game = {
+  id: number;
+  date: string;
+  time: string;
+  opponent: string;
+  competition: string;
+  venue: string;
+  /** 경기를 안내하는 공지 */
+  noticeId: number | null;
+};
+
+export type GameResult = Game & {
+  score: { us: number; them: number };
+  outcome: Outcome;
+  scoreditUrl: string | null;
+};
+
+export type ScheduleKind = "경기" | "모임" | "연습";
+
+export type ScheduleEvent = {
+  id: number;
+  kind: ScheduleKind;
+  title: string;
+  date: string;
+  time: string;
+  venue: string;
+};
+
+export type Position = "투수" | "포수" | "내야수" | "외야수";
+
+export type Player = {
+  id: number;
+  name: string;
+  number: string;
+  position: Position;
+  major: string;
+  admissionYear: string;
+  photo: Photo | null;
+};
+
+export type OfficerTerm = {
+  id: number;
+  year: string;
+  members: { role: string; name: string; photo: Photo | null }[];
+};
+
+export type GalleryCategory = "정기 모임" | "평일 연습" | "총회" | "경기";
+
+export type GalleryPhoto = {
+  id: number;
+  category: GalleryCategory;
+  title: string;
+  date: string;
+  photo: Photo | null;
+};
+
+export type Greeting = {
+  title: string;
+  paragraphs: string[];
+  role: string;
+  name: string;
+  portrait: Photo | null;
+  groupPhoto: Photo | null;
+};
+
+export type HistoryYear = { id: number; year: string; events: { month: string; text: string }[] };
+
+export type Place = {
+  id: string;
+  kind: string;
+  name: string;
+  photo: Photo | null;
+  mapUrl: string | null;
+  facts: Fact[];
+};
+
+export type Meeting = {
+  title: string;
+  description: string;
+  photo: Photo | null;
+  facts: Fact[];
+  steps: { time: string; title: string; description: string }[];
+};
+
+export type Practice = {
+  days: { day: string; slots: { time: string; title: string; optional: boolean }[] }[];
+  facts: Fact[];
+  title: string;
+  description: string;
+  photo: Photo | null;
+};
+
+export type Assembly = {
+  kinds: { name: string; description: string; photo: Photo | null; facts: Fact[] }[];
+  past: { id: number; term: string; name: string; place: string; date: string }[];
+};
+
+export type FaqCategory = "가입" | "활동" | "경기";
+export type Faq = { id: number; category: FaqCategory; question: string; answer: string };
+
+export type Contact = { address: string; channels: Fact[]; inquiryKinds: string[] };
+export type RelatedSite = { label: string; url: string };

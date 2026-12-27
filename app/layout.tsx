@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
-
-export const dynamic = "force-dynamic";
+import "./site.css";
+import "./pages.css";
 
 export const metadata: Metadata = {
   title: { default: "한방스윙스", template: "%s | 한방스윙스" },
