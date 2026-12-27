@@ -8,6 +8,7 @@ import type { Account } from "./use-account";
 
 export type RecruitCard = { title: string; period: string };
 
+/** 상단 메뉴 단추로 여는 전체 메뉴. 휴대폰에서는 펼침 메뉴를 대신한다. */
 export function FullMenu(props: {
   ref: React.RefObject<HTMLDialogElement | null>;
   account: Account | null;
@@ -20,7 +21,9 @@ export function FullMenu(props: {
     <dialog ref={ref} className="full-menu" aria-labelledby="full-menu-title">
       <div className="container">
         <div className="full-menu__top">
-          <Link className="logo" href="/" onClick={close}>한방스윙스</Link>
+          <Link className="logo" href="/" onClick={close}>
+            한방스윙스
+          </Link>
           <button type="button" className="full-menu__close" onClick={close}>
             닫기
             <CloseIcon />
@@ -32,9 +35,13 @@ export function FullMenu(props: {
             {(account || loginEnabled) && (
               <p className="full-menu__account">
                 {account ? (
-                  <Link href="/admin" onClick={close}>관리자 메뉴</Link>
+                  <Link href="/admin" onClick={close}>
+                    관리자 메뉴
+                  </Link>
                 ) : (
-                  <Link href="/login" onClick={close}>로그인</Link>
+                  <Link href="/login" onClick={close}>
+                    로그인
+                  </Link>
                 )}
               </p>
             )}
@@ -43,7 +50,10 @@ export function FullMenu(props: {
                 <span className="pill">모집</span>
                 <strong>{recruitCard.title}</strong>
                 <span>{recruitCard.period}</span>
-                <span className="more-link">지원하기<ArrowIcon /></span>
+                <span className="more-link">
+                  지원하기
+                  <ArrowIcon />
+                </span>
               </Link>
             )}
           </div>

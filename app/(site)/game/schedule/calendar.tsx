@@ -25,27 +25,53 @@ function calendarDates(month: string) {
   );
 }
 
-export function ScheduleCalendar({ initialMonth, events }: { initialMonth: string; events: ScheduleEvent[] }) {
+export function ScheduleCalendar({
+  initialMonth,
+  events,
+}: {
+  initialMonth: string;
+  events: ScheduleEvent[];
+}) {
   const [month, setMonth] = useState(initialMonth);
   const [view, setView] = useState<(typeof VIEWS)[number]>("달력");
   const [year, monthNumber] = month.split("-");
   const dates = calendarDates(month);
-  const weeks = Array.from({ length: dates.length / 7 }, (_, index) => dates.slice(index * 7, index * 7 + 7));
+  const weeks = Array.from({ length: dates.length / 7 }, (_, index) =>
+    dates.slice(index * 7, index * 7 + 7),
+  );
   const monthEvents = events.filter(({ date }) => date.startsWith(month));
 
   return (
     <section aria-label="월별 일정">
       <div className="calendar-head">
-        <button type="button" className="icon-button" aria-label="이전 달" onClick={() => setMonth(addMonths(month, -1))}>
+        <button
+          type="button"
+          className="icon-button"
+          aria-label="이전 달"
+          onClick={() => setMonth(addMonths(month, -1))}
+        >
           <ChevronLeftIcon />
         </button>
-        <h2 aria-live="polite">{year}년 {monthNumber}월</h2>
-        <button type="button" className="icon-button" aria-label="다음 달" onClick={() => setMonth(addMonths(month, 1))}>
+        <h2 aria-live="polite">
+          {year}년 {monthNumber}월
+        </h2>
+        <button
+          type="button"
+          className="icon-button"
+          aria-label="다음 달"
+          onClick={() => setMonth(addMonths(month, 1))}
+        >
           <ChevronRightIcon />
         </button>
         <div className="calendar-head__views" role="group" aria-label="보기 방식">
           {VIEWS.map((name) => (
-            <button key={name} type="button" className="chip" aria-pressed={name === view} onClick={() => setView(name)}>
+            <button
+              key={name}
+              type="button"
+              className="chip"
+              aria-pressed={name === view}
+              onClick={() => setView(name)}
+            >
               {name}
             </button>
           ))}
@@ -55,7 +81,13 @@ export function ScheduleCalendar({ initialMonth, events }: { initialMonth: strin
       {view === "달력" ? (
         <table className="calendar">
           <thead>
-            <tr>{WEEKDAYS.map((day) => <th key={day} scope="col">{day}</th>)}</tr>
+            <tr>
+              {WEEKDAYS.map((day) => (
+                <th key={day} scope="col">
+                  {day}
+                </th>
+              ))}
+            </tr>
           </thead>
           <tbody>
             {weeks.map((week) => (
@@ -66,7 +98,10 @@ export function ScheduleCalendar({ initialMonth, events }: { initialMonth: strin
                     {monthEvents
                       .filter((event) => event.date === date)
                       .map((event) => (
-                        <p key={event.id} className={`calendar__event ${event.kind === "경기" ? "is-game" : ""}`}>
+                        <p
+                          key={event.id}
+                          className={`calendar__event ${event.kind === "경기" ? "is-game" : ""}`}
+                        >
                           <span className="calendar__event-kind">{event.kind}</span>
                           <span className="calendar__event-detail">
                             {event.title}
@@ -89,7 +124,9 @@ export function ScheduleCalendar({ initialMonth, events }: { initialMonth: strin
             <li key={event.id}>
               <p className="game-list__date">
                 {formatMonthDay(event.date)}
-                <small>{formatWeekday(event.date)} {event.time}</small>
+                <small>
+                  {formatWeekday(event.date)} {event.time}
+                </small>
               </p>
               <span className="tag">{event.kind}</span>
               <strong>{event.title}</strong>

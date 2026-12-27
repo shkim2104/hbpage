@@ -11,7 +11,11 @@ export const metadata: Metadata = { title: "경기 일정" };
 export const revalidate = 3600;
 
 export default async function SchedulePage() {
-  const [month, events, games] = await Promise.all([getCurrentMonth(), getScheduleEvents(), getUpcomingGames()]);
+  const [month, events, games] = await Promise.all([
+    getCurrentMonth(),
+    getScheduleEvents(),
+    getUpcomingGames(),
+  ]);
   return (
     <SubPage href="/game/schedule">
       <ScheduleCalendar initialMonth={month} events={events} />
@@ -22,7 +26,9 @@ export default async function SchedulePage() {
             <li key={game.id}>
               <p className="game-list__date">
                 {formatMonthDay(game.date)}
-                <small>{formatWeekday(game.date)} {game.time}</small>
+                <small>
+                  {formatWeekday(game.date)} {game.time}
+                </small>
               </p>
               <div>
                 <strong>한방스윙스 : {game.opponent}</strong>

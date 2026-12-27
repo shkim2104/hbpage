@@ -11,7 +11,9 @@ export default async function AdminPagesPage() {
   return (
     <>
       <AdminHead title="페이지 내용">
-        <button type="button" className="button button--outline" disabled>미리보기</button>
+        <button type="button" className="button button--outline" disabled>
+          미리보기
+        </button>
         <DisabledSave />
       </AdminHead>
       <PreviewNotice />

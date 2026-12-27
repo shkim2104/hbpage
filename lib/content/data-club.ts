@@ -21,7 +21,11 @@ import type {
 
 // 시안의 임시 문구다. 실제 내용이 정해지면 DB로 옮긴다.
 const DATE = "0000-00-00";
-const photo = (name: string, position?: string): Photo => ({ src: `/images/${name}.jpg`, alt: "", position });
+const photo = (name: string, position?: string): Photo => ({
+  src: `/images/${name}.jpg`,
+  alt: "",
+  position,
+});
 
 export const greeting: Greeting = {
   title: "한방스윙스 홈페이지를\n찾아주셔서 감사합니다",
@@ -160,7 +164,13 @@ export const gallery: GalleryPhoto[] = (
     ["총회", "총회 사진 제목", null],
     ["경기", "경기 사진 제목", photo("hero")],
   ] as const
-).map(([category, title, image], index) => ({ id: index + 1, category, title, date: DATE, photo: image }));
+).map(([category, title, image], index) => ({
+  id: index + 1,
+  category,
+  title,
+  date: DATE,
+  photo: image,
+}));
 
 const game: Omit<Game, "id" | "noticeId"> = {
   date: DATE,
@@ -170,18 +180,22 @@ const game: Omit<Game, "id" | "noticeId"> = {
   venue: "구장 이름",
 };
 
-export const upcomingGames: Game[] = [8, 4, 4].map((noticeId, index) => ({ ...game, id: index + 1, noticeId }));
+export const upcomingGames: Game[] = [8, 4, 4].map((noticeId, index) => ({
+  ...game,
+  id: index + 1,
+  noticeId,
+}));
 
-export const gameResults: GameResult[] = (["승", "패", "승", "무", "승", "패", "승", "승"] as Outcome[]).map(
-  (outcome, index) => ({
-    ...game,
-    id: 100 + index,
-    noticeId: null,
-    score: { us: 0, them: 0 },
-    outcome,
-    scoreditUrl: null,
-  }),
-);
+export const gameResults: GameResult[] = (
+  ["승", "패", "승", "무", "승", "패", "승", "승"] as Outcome[]
+).map((outcome, index) => ({
+  ...game,
+  id: 100 + index,
+  noticeId: null,
+  score: { us: 0, them: 0 },
+  outcome,
+  scoreditUrl: null,
+}));
 
 /** 달력이 움직이는 것을 볼 수 있게 이번 달의 시안 날짜(7, 13, 21, 27일)에 임시 일정을 둔다. */
 export function placeholderSchedule(month: string): ScheduleEvent[] {
@@ -192,7 +206,12 @@ export function placeholderSchedule(month: string): ScheduleEvent[] {
     { ...meetingEvent, day: "13" },
     { ...gameEvent, day: "21" },
     { ...meetingEvent, day: "27" },
-  ].map(({ day, ...event }, index) => ({ ...event, id: index + 1, date: `${month}-${day}`, time: "00:00" }));
+  ].map(({ day, ...event }, index) => ({
+    ...event,
+    id: index + 1,
+    date: `${month}-${day}`,
+    time: "00:00",
+  }));
 }
 
 export const players: Player[] = (
@@ -225,7 +244,12 @@ export const faqs: Faq[] = [
   { id: 2, category: "가입", question: "가입은 언제, 어떻게 하나요?", answer: ANSWER },
   { id: 3, category: "활동", question: "글러브나 유니폼이 있어야 하나요?", answer: ANSWER },
   { id: 4, category: "가입", question: "회비가 있나요?", answer: ANSWER },
-  { id: 5, category: "활동", question: "정기 모임과 평일 연습에 모두 나와야 하나요?", answer: ANSWER },
+  {
+    id: 5,
+    category: "활동",
+    question: "정기 모임과 평일 연습에 모두 나와야 하나요?",
+    answer: ANSWER,
+  },
   { id: 6, category: "경기", question: "경기는 누가 나가나요?", answer: ANSWER },
   { id: 7, category: "활동", question: "졸업생도 함께할 수 있나요?", answer: ANSWER },
 ];

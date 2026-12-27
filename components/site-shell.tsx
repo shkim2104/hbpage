@@ -7,7 +7,9 @@ export async function SiteShell(props: { solidHeader?: boolean; children: React.
   const recruit = (await getBannerSlides()).find((slide) => slide.category === "모집");
   return (
     <>
-      <a className="skip-link" href="#main">본문 바로가기</a>
+      <a className="skip-link" href="#main">
+        본문 바로가기
+      </a>
       <SiteHeader
         solid={props.solidHeader ?? false}
         recruitCard={recruit ? { title: recruit.title, period: recruit.period } : null}

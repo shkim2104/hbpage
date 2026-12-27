@@ -7,9 +7,11 @@ export type ApplyState = { ok: boolean; message: string } | null;
 const ERROR_MESSAGES: Record<string, string> = {
   closed: "모집이 마감되어 제출하지 못했습니다.",
   consent_required: "개인정보 수집에 동의해야 지원할 수 있습니다.",
-  invalid_input: "입력한 내용을 다시 확인해 주세요. 학번은 숫자 8자리, 연락처는 휴대전화 번호여야 합니다.",
+  invalid_input:
+    "입력한 내용을 다시 확인해 주세요. 학번은 숫자 8자리, 연락처는 휴대전화 번호여야 합니다.",
   answer_required: "필수 질문에 모두 답해 주세요.",
-  already_applied: "이 학번으로 이미 제출된 지원서가 있습니다. 고칠 내용이 있으면 임원진에게 알려 주세요.",
+  already_applied:
+    "이 학번으로 이미 제출된 지원서가 있습니다. 고칠 내용이 있으면 임원진에게 알려 주세요.",
 };
 
 export async function submitApplication(

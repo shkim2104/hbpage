@@ -19,7 +19,9 @@ export function PlayerList({ players }: { players: Player[] }) {
   const [position, setPosition] = useState(ALL);
   const [query, setQuery] = useState("");
   const { page, pageCount, setPage, pageItems } = usePages(
-    players.filter((player) => (position === ALL || player.position === position) && matches(player.name, query)),
+    players.filter(
+      (player) => (position === ALL || player.position === position) && matches(player.name, query),
+    ),
     8,
   );
   return (
@@ -47,12 +49,21 @@ export function PlayerList({ players }: { players: Player[] }) {
       <ul className="people">
         {pageItems.map((player) => (
           <li key={player.id}>
-            <Photo photo={player.photo} placeholder="person" sizes="(max-width: 760px) 50vw, 310px" />
+            <Photo
+              photo={player.photo}
+              placeholder="person"
+              sizes="(max-width: 760px) 50vw, 310px"
+            />
             <h2>
               {player.name}
-              <span className="people__number"><span className="sr-only">등번호 </span>{player.number}</span>
+              <span className="people__number">
+                <span className="sr-only">등번호 </span>
+                {player.number}
+              </span>
             </h2>
-            <p>{player.position}, {player.major} {player.admissionYear}</p>
+            <p>
+              {player.position}, {player.major} {player.admissionYear}
+            </p>
           </li>
         ))}
       </ul>

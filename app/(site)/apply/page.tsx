@@ -11,7 +11,12 @@ export const dynamic = "force-dynamic";
 
 export default async function ApplyPage() {
   const recruitment = await getCurrentRecruitment();
-  const frame = { href: "/apply", title: "신입 부원 지원", image: "/images/hero.jpg", crumb: "지원하기" };
+  const frame = {
+    href: "/apply",
+    title: "신입 부원 지원",
+    image: "/images/hero.jpg",
+    crumb: "지원하기",
+  };
   if (!recruitment) {
     return (
       <SubPage {...frame} lead="다음 모집을 기다려 주세요">

@@ -8,7 +8,10 @@ import { AdminNav } from "./admin-nav";
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const { supabase, user } = await requireAdmin();
   const [applications, inquiries] = await Promise.all([
-    supabase.from("applications").select("id", { count: "exact", head: true }).eq("status", "received"),
+    supabase
+      .from("applications")
+      .select("id", { count: "exact", head: true })
+      .eq("status", "received"),
     getInquiries(),
   ]);
   return (
@@ -23,7 +26,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <div className="admin__top">
           <Link href="/">홈페이지 보기</Link>
           <span>{displayName(user)} 님</span>
-          <form action={signOut}><button>로그아웃</button></form>
+          <form action={signOut}>
+            <button>로그아웃</button>
+          </form>
         </div>
         <main id="main">{children}</main>
       </div>

@@ -22,7 +22,10 @@ export function NoticeList({ notices }: { notices: NoticeSummary[] }) {
   const [query, setQuery] = useState("");
   const searchRef = useRef<HTMLInputElement>(null);
   const { page, pageCount, setPage, pageItems } = usePages(
-    notices.filter((notice) => (category === ALL || notice.category === category) && matches(notice.title, query)),
+    notices.filter(
+      (notice) =>
+        (category === ALL || notice.category === category) && matches(notice.title, query),
+    ),
     10,
   );
 
@@ -71,9 +74,15 @@ export function NoticeList({ notices }: { notices: NoticeSummary[] }) {
         <tbody>
           {pageItems.map((notice) => (
             <tr key={notice.id} className={notice.pinned ? "is-pinned" : undefined}>
-              <td className="is-center is-muted notice-list__number">{notice.pinned ? "고정" : notice.id}</td>
-              <td className="notice-list__category"><CategoryTag>{notice.category}</CategoryTag></td>
-              <td className="is-title"><Link href={`/notice/${notice.id}`}>{notice.title}</Link></td>
+              <td className="is-center is-muted notice-list__number">
+                {notice.pinned ? "고정" : notice.id}
+              </td>
+              <td className="notice-list__category">
+                <CategoryTag>{notice.category}</CategoryTag>
+              </td>
+              <td className="is-title">
+                <Link href={`/notice/${notice.id}`}>{notice.title}</Link>
+              </td>
               <td className="is-muted notice-list__author">{notice.author}</td>
               <td className="is-muted notice-list__date">{formatDate(notice.date)}</td>
             </tr>

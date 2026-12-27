@@ -31,7 +31,11 @@ export function PageEditor({ pages }: { pages: EditablePage[] }) {
         <ul className="page-picker">
           {pages.map((item) => (
             <li key={item.label}>
-              <button type="button" aria-pressed={item === page} onClick={() => setLabel(item.label)}>
+              <button
+                type="button"
+                aria-pressed={item === page}
+                onClick={() => setLabel(item.label)}
+              >
                 {item.label}
               </button>
             </li>

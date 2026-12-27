@@ -15,7 +15,11 @@ export default async function OfficerPage() {
           <ul className="people">
             {current.members.map((member) => (
               <li key={member.role}>
-                <Photo photo={member.photo} placeholder="person" sizes="(max-width: 760px) 50vw, 310px" />
+                <Photo
+                  photo={member.photo}
+                  placeholder="person"
+                  sizes="(max-width: 760px) 50vw, 310px"
+                />
                 <h3>{member.name}</h3>
                 <p>{member.role}</p>
               </li>
@@ -31,7 +35,10 @@ export default async function OfficerPage() {
               <h3>{term.year}년</h3>
               <dl>
                 {term.members.map((member) => (
-                  <div key={member.role}><dt>{member.role}</dt><dd>{member.name}</dd></div>
+                  <div key={member.role}>
+                    <dt>{member.role}</dt>
+                    <dd>{member.name}</dd>
+                  </div>
                 ))}
               </dl>
             </li>

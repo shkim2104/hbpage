@@ -18,7 +18,10 @@ export default async function AssemblyPage() {
             <p>{kind.description}</p>
             <dl>
               {kind.facts.map(({ label, value }) => (
-                <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
               ))}
             </dl>
           </section>
@@ -28,7 +31,12 @@ export default async function AssemblyPage() {
         <h2 className="sub-section__title">지난 총회</h2>
         <table className="table past-assemblies">
           <thead>
-            <tr><th>학기</th><th>총회</th><th>장소</th><th>날짜</th></tr>
+            <tr>
+              <th>학기</th>
+              <th>총회</th>
+              <th>장소</th>
+              <th>날짜</th>
+            </tr>
           </thead>
           <tbody>
             {past.map((item) => (

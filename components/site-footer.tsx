@@ -3,6 +3,7 @@ import { getContact, getRelatedSites } from "@/lib/content";
 import { sections } from "@/lib/navigation";
 import { ChevronDownIcon } from "./icons";
 
+/** 모든 공개 화면의 하단. 메뉴는 lib/navigation.ts를 그대로 따른다. */
 export async function SiteFooter() {
   const [contact, relatedSites] = await Promise.all([getContact(), getRelatedSites()]);
   return (
@@ -30,7 +31,9 @@ export async function SiteFooter() {
               <ul>
                 {relatedSites.map((site) => (
                   <li key={site.url}>
-                    <a href={site.url} target="_blank" rel="noopener noreferrer">{site.label}</a>
+                    <a href={site.url} target="_blank" rel="noopener noreferrer">
+                      {site.label}
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -44,7 +47,10 @@ export async function SiteFooter() {
             <p className="logo">한방스윙스</p>
             <p>{contact.address}</p>
           </div>
-          <p>홈페이지를 준비하고 있습니다. 숫자, 일정, 이름, 문구는 모두 임시이며 사진은 가상 이미지입니다.</p>
+          <p>
+            홈페이지를 준비하고 있습니다. 숫자, 일정, 이름, 문구는 모두 임시이며 사진은 가상
+            이미지입니다.
+          </p>
         </div>
       </div>
     </footer>

@@ -10,7 +10,11 @@ export const metadata: Metadata = { title: "모집 수정" };
 export default async function EditRecruitmentPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const { supabase } = await requireAdmin();
-  const { data } = await supabase.from("recruitments").select("*").eq("id", id).maybeSingle<Recruitment>();
+  const { data } = await supabase
+    .from("recruitments")
+    .select("*")
+    .eq("id", id)
+    .maybeSingle<Recruitment>();
   if (!data) notFound();
   return (
     <>

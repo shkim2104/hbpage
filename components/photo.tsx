@@ -46,11 +46,23 @@ export function Photo(props: {
   sizes?: string;
   children?: React.ReactNode;
 }) {
-  const { photo, placeholder = "picture", caption, className = "", sizes = "(max-width: 760px) 100vw, 640px" } = props;
+  const {
+    photo,
+    placeholder = "picture",
+    caption,
+    className = "",
+    sizes = "(max-width: 760px) 100vw, 640px",
+  } = props;
   return (
     <div className={`photo ${className}`}>
       {photo ? (
-        <Image src={photo.src} alt={photo.alt} fill sizes={sizes} style={{ objectPosition: photo.position }} />
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          fill
+          sizes={sizes}
+          style={{ objectPosition: photo.position }}
+        />
       ) : (
         <Placeholder kind={placeholder} />
       )}

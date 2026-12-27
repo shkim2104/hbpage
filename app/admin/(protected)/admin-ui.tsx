@@ -4,7 +4,8 @@ import Link from "next/link";
 export function PreviewNotice({ children }: { children?: React.ReactNode }) {
   return (
     <p className="pending-notice admin-notice">
-      {children ?? "아직 준비 중인 화면입니다. 보이는 내용은 임시이며, 여기서 바꾼 것은 저장되지 않습니다."}
+      {children ??
+        "아직 준비 중인 화면입니다. 보이는 내용은 임시이며, 여기서 바꾼 것은 저장되지 않습니다."}
     </p>
   );
 }
@@ -18,7 +19,11 @@ export function AdminHead({ title, children }: { title: string; children?: React
   );
 }
 
-export function Panel(props: { title?: React.ReactNode; aside?: React.ReactNode; children: React.ReactNode }) {
+export function Panel(props: {
+  title?: React.ReactNode;
+  aside?: React.ReactNode;
+  children: React.ReactNode;
+}) {
   return (
     <section className="panel">
       {props.title && (
@@ -33,7 +38,11 @@ export function Panel(props: { title?: React.ReactNode; aside?: React.ReactNode;
 }
 
 export function PanelLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return <Link className="panel__link" href={href}>{children}</Link>;
+  return (
+    <Link className="panel__link" href={href}>
+      {children}
+    </Link>
+  );
 }
 
 /** 이름과 값이 양쪽 끝에 놓이는 줄 */
@@ -48,11 +57,26 @@ export function Line({ label, children }: { label: string; children: React.React
 
 /** 저장 기능이 생기기 전까지 눌리지 않는 스위치 */
 export function Switch({ label, checked }: { label: string; checked: boolean }) {
-  return <input type="checkbox" role="switch" className="switch" aria-label={label} defaultChecked={checked} disabled />;
+  return (
+    <input
+      type="checkbox"
+      role="switch"
+      className="switch"
+      aria-label={label}
+      defaultChecked={checked}
+      disabled
+    />
+  );
 }
 
 /** 저장 기능이 생기기 전까지 눌리지 않는 수정, 삭제 */
-export function RowActions({ target, actions = ["수정", "삭제"] }: { target: string; actions?: string[] }) {
+export function RowActions({
+  target,
+  actions = ["수정", "삭제"],
+}: {
+  target: string;
+  actions?: string[];
+}) {
   return (
     <span className="row-actions">
       {actions.map((action) => (
@@ -97,12 +121,19 @@ export function TextField(props: {
   );
 }
 
-export function SelectField(props: { label: string; options: readonly string[]; defaultValue?: string; full?: boolean }) {
+export function SelectField(props: {
+  label: string;
+  options: readonly string[];
+  defaultValue?: string;
+  full?: boolean;
+}) {
   return (
     <label className={`field ${props.full ? "is-full" : ""}`}>
       <span className="field__label">{props.label}</span>
       <select className="input" defaultValue={props.defaultValue}>
-        {props.options.map((option) => <option key={option}>{option}</option>)}
+        {props.options.map((option) => (
+          <option key={option}>{option}</option>
+        ))}
       </select>
     </label>
   );
@@ -111,9 +142,13 @@ export function SelectField(props: { label: string; options: readonly string[]; 
 export function EditorField(props: { label: string; tools: string[]; placeholder: string }) {
   return (
     <div className="field is-full">
-      <label className="field__label" htmlFor="editor">{props.label}</label>
+      <label className="field__label" htmlFor="editor">
+        {props.label}
+      </label>
       <div className="editor-tools" aria-hidden="true">
-        {props.tools.map((tool) => <span key={tool}>{tool}</span>)}
+        {props.tools.map((tool) => (
+          <span key={tool}>{tool}</span>
+        ))}
       </div>
       <textarea id="editor" className="input editor" placeholder={props.placeholder} />
     </div>
@@ -121,14 +156,28 @@ export function EditorField(props: { label: string; tools: string[]; placeholder
 }
 
 export function DisabledSave({ children = "저장하기" }: { children?: string }) {
-  return <button type="button" className="button" disabled>{children}</button>;
+  return (
+    <button type="button" className="button" disabled>
+      {children}
+    </button>
+  );
 }
 
-export function StatusBadge({ tone, children }: { tone?: "good" | "bad"; children: React.ReactNode }) {
+export function StatusBadge({
+  tone,
+  children,
+}: {
+  tone?: "good" | "bad";
+  children: React.ReactNode;
+}) {
   return <span className={`status ${tone ? `status--${tone}` : ""}`}>{children}</span>;
 }
 
 /** 좁은 화면에서는 표만 옆으로 밀린다. */
 export function TableScroll({ label, children }: { label: string; children: React.ReactNode }) {
-  return <div className="table-scroll" role="region" aria-label={label} tabIndex={0}>{children}</div>;
+  return (
+    <div className="table-scroll" role="region" aria-label={label} tabIndex={0}>
+      {children}
+    </div>
+  );
 }

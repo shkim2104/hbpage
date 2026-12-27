@@ -32,7 +32,10 @@ export function FilterBar(props: {
   );
 }
 
-export function SearchField({ ref, ...props }: {
+export function SearchField({
+  ref,
+  ...props
+}: {
   label: string;
   placeholder: string;
   value: string;
@@ -55,7 +58,11 @@ export function SearchField({ ref, ...props }: {
   );
 }
 
-export function YearSelect(props: { years: string[]; value: string; onChange: (value: string) => void }) {
+export function YearSelect(props: {
+  years: string[];
+  value: string;
+  onChange: (value: string) => void;
+}) {
   return (
     <select
       className="input year-select"
@@ -64,7 +71,9 @@ export function YearSelect(props: { years: string[]; value: string; onChange: (v
       onChange={(event) => props.onChange(event.target.value)}
     >
       {props.years.map((year) => (
-        <option key={year} value={year}>{year}년</option>
+        <option key={year} value={year}>
+          {year}년
+        </option>
       ))}
     </select>
   );
@@ -85,13 +94,22 @@ export function usePages<T>(items: T[], size: number) {
   return { page, pageCount, setPage, pageItems: items.slice((page - 1) * size, page * size) };
 }
 
-export function Pagination(props: { page: number; pageCount: number; onChange: (page: number) => void }) {
+export function Pagination(props: {
+  page: number;
+  pageCount: number;
+  onChange: (page: number) => void;
+}) {
   const { page, pageCount, onChange } = props;
   const first = Math.max(1, Math.min(page - 2, pageCount - 4));
   const pages = Array.from({ length: Math.min(5, pageCount) }, (_, index) => first + index);
   return (
     <nav className="pagination" aria-label="쪽 이동">
-      <button type="button" aria-label="이전 쪽" disabled={page === 1} onClick={() => onChange(page - 1)}>
+      <button
+        type="button"
+        aria-label="이전 쪽"
+        disabled={page === 1}
+        onClick={() => onChange(page - 1)}
+      >
         <ChevronLeftIcon />
       </button>
       {pages.map((number) => (
@@ -105,7 +123,12 @@ export function Pagination(props: { page: number; pageCount: number; onChange: (
           {number}
         </button>
       ))}
-      <button type="button" aria-label="다음 쪽" disabled={page === pageCount} onClick={() => onChange(page + 1)}>
+      <button
+        type="button"
+        aria-label="다음 쪽"
+        disabled={page === pageCount}
+        onClick={() => onChange(page + 1)}
+      >
         <ChevronRightIcon />
       </button>
     </nav>
@@ -113,5 +136,9 @@ export function Pagination(props: { page: number; pageCount: number; onChange: (
 }
 
 export function EmptyMessage({ children }: { children: React.ReactNode }) {
-  return <p className="empty-message" role="status">{children}</p>;
+  return (
+    <p className="empty-message" role="status">
+      {children}
+    </p>
+  );
 }

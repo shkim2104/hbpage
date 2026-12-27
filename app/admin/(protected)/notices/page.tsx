@@ -14,7 +14,9 @@ export default async function AdminNoticesPage() {
   return (
     <>
       <AdminHead title="공지와 배너">
-        <Link className="button" href="/admin/notices/new">공지 쓰기</Link>
+        <Link className="button" href="/admin/notices/new">
+          공지 쓰기
+        </Link>
       </AdminHead>
       <PreviewNotice />
       <Panel title="메인 배너 순서">
@@ -22,7 +24,9 @@ export default async function AdminNoticesPage() {
           {slides.map((slide, index) => (
             <li key={slide.noticeId} className="banner-preview">
               <Image src={slide.image.src} alt="" fill sizes="(max-width: 760px) 50vw, 280px" />
-              <span className="pill">{index + 1}번 {slide.category}</span>
+              <span className="pill">
+                {index + 1}번 {slide.category}
+              </span>
               <strong>{notices.find(({ id }) => id === slide.noticeId)?.title}</strong>
             </li>
           ))}

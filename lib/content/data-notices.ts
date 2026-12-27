@@ -6,7 +6,9 @@ const dirt: Photo = { src: "/images/dirt.jpg", alt: "" };
 const macro: Photo = { src: "/images/macro.jpg", alt: "" };
 const night: Photo = { src: "/images/night.jpg", alt: "" };
 
-const placeholderBody: ArticleBlock[] = [{ type: "paragraph", text: "공지 본문이 들어갈 자리입니다." }];
+const placeholderBody: ArticleBlock[] = [
+  { type: "paragraph", text: "공지 본문이 들어갈 자리입니다." },
+];
 
 const base = {
   author: "임원진",
@@ -62,7 +64,12 @@ export const notices: Notice[] = [
       title: "정기 연습 일정을\n안내합니다",
       period: "매주 0요일 00:00, 연습 장소",
       tabTitle: "정기 연습 안내",
-      image: { src: "/images/macro.jpg", position: "0 60%", mobilePosition: "60% 50%", scale: 1.18 },
+      image: {
+        src: "/images/macro.jpg",
+        position: "0 60%",
+        mobilePosition: "60% 50%",
+        scale: 1.18,
+      },
     },
   },
   {

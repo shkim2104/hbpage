@@ -2,23 +2,23 @@
 
 Next.js, Supabase, Vercel로 만든 동아리 홈페이지입니다. 화면의 숫자, 일정, 이름, 문구는 아직 임시로 넣은 내용입니다.
 
-| 주소 | 내용 |
-| --- | --- |
-| `/` | 메인 화면 |
-| `/about/greeting`, `/about/history`, `/about/place` | 동아리 소개: 인사말, 연혁, 연습 장소 |
-| `/activity/meeting`, `/activity/practice`, `/activity/assembly`, `/activity/gallery` | 활동: 정기 모임, 평일 연습, 개강·종강 총회, 갤러리 |
-| `/game/schedule`, `/game/result` | 경기: 경기 일정, 경기 결과 |
-| `/team/player`, `/team/officer` | 선수단: 선수 소개, 역대 임원진 |
-| `/notice`, `/notice/번호`, `/news`, `/news/번호` | 공지: 공지사항, 활동 소식 |
-| `/info/faq`, `/info/contact` | 안내: 자주 묻는 질문, 문의하기(화면만) |
-| `/apply` | 신입 부원 지원서. 로그인 없이 제출합니다. |
-| `/login` | 임원진 로그인. `/admin/login`도 여기로 넘어갑니다. |
-| `/signup` | 회원가입(화면만). 가입 기능을 만들 때까지 없는 페이지로 숨겨 두었습니다. |
-| `/admin` | 관리자 홈. `admins`에 등록된 계정만 들어갑니다. |
-| `/admin/recruitments` | 모집을 만들고, 지원서를 심사하고, 엑셀용 CSV를 받습니다. |
-| `/admin/notices`, `schedule`, `results`, `news`, `gallery`, `players`, `officers`, `pages`, `faq`, `inquiries`, `members` | 나머지 관리자 화면. 아직 화면만 있고 저장되지 않습니다. |
-| `/api/session` | 로그인한 관리자에게만 이름을 알려 줍니다. 상단의 "관리자 메뉴"를 띄울 때 씁니다. |
-| `/api/cron` | 매일 한 번 보관 기간이 지난 지원서를 지웁니다. |
+| 주소                                                                                                                      | 내용                                                                             |
+| ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `/`                                                                                                                       | 메인 화면                                                                        |
+| `/about/greeting`, `/about/history`, `/about/place`                                                                       | 동아리 소개: 인사말, 연혁, 연습 장소                                             |
+| `/activity/meeting`, `/activity/practice`, `/activity/assembly`, `/activity/gallery`                                      | 활동: 정기 모임, 평일 연습, 개강·종강 총회, 갤러리                               |
+| `/game/schedule`, `/game/result`                                                                                          | 경기: 경기 일정, 경기 결과                                                       |
+| `/team/player`, `/team/officer`                                                                                           | 선수단: 선수 소개, 역대 임원진                                                   |
+| `/notice`, `/notice/번호`, `/news`, `/news/번호`                                                                          | 공지: 공지사항, 활동 소식                                                        |
+| `/info/faq`, `/info/contact`                                                                                              | 안내: 자주 묻는 질문, 문의하기(화면만)                                           |
+| `/apply`                                                                                                                  | 신입 부원 지원서. 로그인 없이 제출합니다.                                        |
+| `/login`                                                                                                                  | 임원진 로그인. `/admin/login`도 여기로 넘어갑니다.                               |
+| `/signup`                                                                                                                 | 회원가입(화면만). 가입 기능을 만들 때까지 없는 페이지로 숨겨 두었습니다.         |
+| `/admin`                                                                                                                  | 관리자 홈. `admins`에 등록된 계정만 들어갑니다.                                  |
+| `/admin/recruitments`                                                                                                     | 모집을 만들고, 지원서를 심사하고, 엑셀용 CSV를 받습니다.                         |
+| `/admin/notices`, `schedule`, `results`, `news`, `gallery`, `players`, `officers`, `pages`, `faq`, `inquiries`, `members` | 나머지 관리자 화면. 아직 화면만 있고 저장되지 않습니다.                          |
+| `/api/session`                                                                                                            | 로그인한 관리자에게만 이름을 알려 줍니다. 상단의 "관리자 메뉴"를 띄울 때 씁니다. |
+| `/api/cron`                                                                                                               | 매일 한 번 보관 기간이 지난 지원서를 지웁니다.                                   |
 
 ## 내용과 메뉴 고치기
 
@@ -73,4 +73,5 @@ npx supabase start        # 로컬 DB. 끝나면 URL과 PUBLISHABLE_KEY가 나�
 cp .env.example .env.local
 npm run dev
 npx supabase test db      # 접근 권한 테스트
+npm run format            # 코드 모양 정리(Prettier)
 ```

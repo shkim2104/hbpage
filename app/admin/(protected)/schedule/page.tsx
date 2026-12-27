@@ -14,7 +14,11 @@ import {
 
 export const metadata: Metadata = { title: "경기 일정" };
 
-const titles: Record<ScheduleKind, string> = { 경기: "상대팀 이름", 모임: "정기 모임", 연습: "평일 연습" };
+const titles: Record<ScheduleKind, string> = {
+  경기: "상대팀 이름",
+  모임: "정기 모임",
+  연습: "평일 연습",
+};
 const kinds: ScheduleKind[] = ["경기", "모임", "경기", "모임", "연습", "경기"];
 
 export default async function AdminSchedulePage() {
@@ -39,17 +43,30 @@ export default async function AdminSchedulePage() {
           <TableScroll label="다가오는 일정 표">
             <table className="table">
               <thead>
-                <tr><th>날짜</th><th>종류</th><th>내용</th><th>장소</th><th><span className="sr-only">관리</span></th></tr>
+                <tr>
+                  <th>날짜</th>
+                  <th>종류</th>
+                  <th>내용</th>
+                  <th>장소</th>
+                  <th>
+                    <span className="sr-only">관리</span>
+                  </th>
+                </tr>
               </thead>
               <tbody>
                 {kinds.map((kind, index) => (
                   <tr key={index}>
                     <td>00.00 00:00</td>
-                    <td><span className="tag">{kind}</span></td>
+                    <td>
+                      <span className="tag">{kind}</span>
+                    </td>
                     <td className="is-title">{titles[kind]}</td>
                     <td>구장 이름</td>
                     <td>
-                      <RowActions target={titles[kind]} actions={kind === "경기" ? ["수정", "결과 입력"] : undefined} />
+                      <RowActions
+                        target={titles[kind]}
+                        actions={kind === "경기" ? ["수정", "결과 입력"] : undefined}
+                      />
                     </td>
                   </tr>
                 ))}

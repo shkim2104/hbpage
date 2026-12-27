@@ -33,7 +33,9 @@ export function AdminNav({ counts }: { counts: Record<string, number> }) {
   return (
     <aside className="admin-side on-dark">
       <div className="admin-side__head">
-        <Link className="logo" href="/admin">한방스윙스</Link>
+        <Link className="logo" href="/admin">
+          한방스윙스
+        </Link>
         <small>관리자</small>
         <button
           type="button"

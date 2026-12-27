@@ -14,7 +14,11 @@ export function NewsList({ news }: { news: News[] }) {
   return (
     <>
       <Link href={`/news/${latest.id}`} className="featured-news">
-        <Photo photo={latest.photo} caption={latest.photoCaption} sizes="(max-width: 760px) 100vw, 740px" />
+        <Photo
+          photo={latest.photo}
+          caption={latest.photoCaption}
+          sizes="(max-width: 760px) 100vw, 740px"
+        />
         <div>
           <span className="news-card__category">{latest.category}</span>
           <h2>{latest.title}</h2>

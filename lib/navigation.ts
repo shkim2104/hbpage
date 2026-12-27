@@ -80,13 +80,15 @@ export const sections: Section[] = [
   },
 ];
 
-const isWithin = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
+const isWithin = (pathname: string, href: string) =>
+  pathname === href || pathname.startsWith(`${href}/`);
 
 /** 주소에 해당하는 메뉴 묶음과 하위 페이지를 찾는다. */
 export function findCurrent(pathname: string): { section: Section | null; page: PageLink | null } {
   for (const section of sections) {
     const page = section.pages.find(({ href }) => isWithin(pathname, href)) ?? null;
-    if (page || section.extraPaths?.some((path) => isWithin(pathname, path))) return { section, page };
+    if (page || section.extraPaths?.some((path) => isWithin(pathname, path)))
+      return { section, page };
   }
   return { section: null, page: null };
 }

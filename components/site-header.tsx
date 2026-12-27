@@ -9,7 +9,13 @@ import { FullMenu, type RecruitCard } from "./full-menu";
 import { MenuIcon, SearchIcon } from "./icons";
 import { useAccount } from "./use-account";
 
-export function SiteHeader({ solid, recruitCard }: { solid: boolean; recruitCard: RecruitCard | null }) {
+export function SiteHeader({
+  solid,
+  recruitCard,
+}: {
+  solid: boolean;
+  recruitCard: RecruitCard | null;
+}) {
   const pathname = usePathname();
   const current = findCurrent(pathname);
   const account = useAccount();
@@ -41,7 +47,9 @@ export function SiteHeader({ solid, recruitCard }: { solid: boolean; recruitCard
         }}
       >
         <div className="container site-header__inner">
-          <Link className="logo" href="/">한방스윙스</Link>
+          <Link className="logo" href="/">
+            한방스윙스
+          </Link>
 
           <nav
             ref={navRef}
@@ -89,11 +97,17 @@ export function SiteHeader({ solid, recruitCard }: { solid: boolean; recruitCard
           <div className="site-header__tools">
             {account ? (
               <>
-                <Link className="site-header__admin" href="/admin">관리자 메뉴</Link>
+                <Link className="site-header__admin" href="/admin">
+                  관리자 메뉴
+                </Link>
                 <span className="site-header__name">{account.name} 님</span>
               </>
             ) : (
-              loginEnabled && <Link className="site-header__login" href="/login">로그인</Link>
+              loginEnabled && (
+                <Link className="site-header__login" href="/login">
+                  로그인
+                </Link>
+              )
             )}
             <Link className="icon-button" href="/notice#search" aria-label="공지 검색">
               <SearchIcon />
@@ -124,7 +138,12 @@ export function SiteHeader({ solid, recruitCard }: { solid: boolean; recruitCard
         )}
       </header>
       {isOpen && <div className="mega-dim" />}
-      <FullMenu ref={menuRef} account={account} currentPage={current.page} recruitCard={recruitCard} />
+      <FullMenu
+        ref={menuRef}
+        account={account}
+        currentPage={current.page}
+        recruitCard={recruitCard}
+      />
     </>
   );
 }

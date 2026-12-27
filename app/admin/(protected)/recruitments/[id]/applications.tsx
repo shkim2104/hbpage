@@ -13,12 +13,20 @@ import { deleteApplications, updateStatus } from "../../../actions";
 import { StatusBadge, TableScroll } from "../../admin-ui";
 
 const STATUSES = Object.entries(STATUS_LABELS) as [ApplicationStatus, string][];
-const TONES: Partial<Record<ApplicationStatus, "good" | "bad">> = { accepted: "good", rejected: "bad" };
+const TONES: Partial<Record<ApplicationStatus, "good" | "bad">> = {
+  accepted: "good",
+  rejected: "bad",
+};
 
 function StatusButtons({ application }: { application: Application }) {
   const [pending, startTransition] = useTransition();
   return (
-    <div className="status-buttons" role="group" aria-label={`${application.name} 심사 상태`} aria-busy={pending}>
+    <div
+      className="status-buttons"
+      role="group"
+      aria-label={`${application.name} 심사 상태`}
+      aria-busy={pending}
+    >
       {STATUSES.map(([value, label]) => (
         <button
           key={value}
@@ -27,7 +35,8 @@ function StatusButtons({ application }: { application: Application }) {
           aria-pressed={value === application.status}
           disabled={pending}
           onClick={() => {
-            if (value !== application.status) startTransition(() => updateStatus(application.id, value));
+            if (value !== application.status)
+              startTransition(() => updateStatus(application.id, value));
           }}
         >
           {label}
@@ -41,7 +50,9 @@ function StatusButtons({ application }: { application: Application }) {
 export function ApplicationsPanel({ applications }: { applications: Application[] }) {
   const [filter, setFilter] = useState(ALL);
   const [selectedId, setSelectedId] = useState(applications[0]?.id);
-  const filtered = applications.filter(({ status }) => filter === ALL || STATUS_LABELS[status] === filter);
+  const filtered = applications.filter(
+    ({ status }) => filter === ALL || STATUS_LABELS[status] === filter,
+  );
   const selected = applications.find(({ id }) => id === selectedId);
 
   return (
@@ -56,11 +67,20 @@ export function ApplicationsPanel({ applications }: { applications: Application[
         <TableScroll label="지원서 표">
           <table className="table">
             <thead>
-              <tr><th>이름</th><th>학번</th><th>학부와 학년</th><th>접수 시각</th><th>상태</th></tr>
+              <tr>
+                <th>이름</th>
+                <th>학번</th>
+                <th>학부와 학년</th>
+                <th>접수 시각</th>
+                <th>상태</th>
+              </tr>
             </thead>
             <tbody>
               {filtered.map((application) => (
-                <tr key={application.id} className={application.id === selectedId ? "is-selected" : undefined}>
+                <tr
+                  key={application.id}
+                  className={application.id === selectedId ? "is-selected" : undefined}
+                >
                   <td>
                     <button
                       type="button"
@@ -75,7 +95,9 @@ export function ApplicationsPanel({ applications }: { applications: Application[
                   <td>{application.answers.find(({ id }) => id === "major")?.value || "-"}</td>
                   <td>{formatShortDateTime(application.created_at)}</td>
                   <td>
-                    <StatusBadge tone={TONES[application.status]}>{STATUS_LABELS[application.status]}</StatusBadge>
+                    <StatusBadge tone={TONES[application.status]}>
+                      {STATUS_LABELS[application.status]}
+                    </StatusBadge>
                   </td>
                 </tr>
               ))}
@@ -88,12 +110,23 @@ export function ApplicationsPanel({ applications }: { applications: Application[
       <section className="panel" aria-label="지원자 정보" aria-live="polite">
         {selected ? (
           <>
-            <div className="panel__head"><h2>{selected.name}</h2></div>
+            <div className="panel__head">
+              <h2>{selected.name}</h2>
+            </div>
             <StatusButtons key={selected.id} application={selected} />
             <dl className="answers">
-              <div><dt>연락처</dt><dd>{selected.phone}</dd></div>
-              <div><dt>이메일</dt><dd>{selected.email}</dd></div>
-              <div><dt>접수 시각</dt><dd>{formatDateTime(selected.created_at)}</dd></div>
+              <div>
+                <dt>연락처</dt>
+                <dd>{selected.phone}</dd>
+              </div>
+              <div>
+                <dt>이메일</dt>
+                <dd>{selected.email}</dd>
+              </div>
+              <div>
+                <dt>접수 시각</dt>
+                <dd>{formatDateTime(selected.created_at)}</dd>
+              </div>
               {selected.answers.map((answer) => (
                 <div key={answer.id}>
                   <dt>{answer.label}</dt>
@@ -110,7 +143,13 @@ export function ApplicationsPanel({ applications }: { applications: Application[
   );
 }
 
-export function DeleteApplicationsButton({ recruitmentId, count }: { recruitmentId: string; count: number }) {
+export function DeleteApplicationsButton({
+  recruitmentId,
+  count,
+}: {
+  recruitmentId: string;
+  count: number;
+}) {
   const [pending, startTransition] = useTransition();
   return (
     <button

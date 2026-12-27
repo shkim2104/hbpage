@@ -55,13 +55,19 @@ export function Article(props: {
         {neighbors.map(({ label, post }) => (
           <div key={label}>
             <span>{label}</span>
-            {post ? <Link href={`${props.listHref}/${post.id}`}>{post.title}</Link> : <span>글이 없습니다</span>}
+            {post ? (
+              <Link href={`${props.listHref}/${post.id}`}>{post.title}</Link>
+            ) : (
+              <span>글이 없습니다</span>
+            )}
             {post && <time>{formatDate(post.date)}</time>}
           </div>
         ))}
       </nav>
       <p className="article__back">
-        <Link className="button button--outline" href={props.listHref}>목록으로</Link>
+        <Link className="button button--outline" href={props.listHref}>
+          목록으로
+        </Link>
       </p>
     </article>
   );

@@ -6,7 +6,13 @@ import { Photo } from "@/components/photo";
 import type { GalleryPhoto } from "@/lib/content/types";
 import { formatDate } from "@/lib/format";
 
-export function GalleryPicker({ photos, categories }: { photos: GalleryPhoto[]; categories: string[] }) {
+export function GalleryPicker({
+  photos,
+  categories,
+}: {
+  photos: GalleryPhoto[];
+  categories: string[];
+}) {
   const [category, setCategory] = useState(ALL);
   return (
     <>

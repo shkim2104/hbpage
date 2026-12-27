@@ -37,21 +37,31 @@ export function SubPage(props: {
         <div className="container">
           <nav className="page-tabs__list" aria-label={`${section.label} 메뉴`}>
             {section.pages.map((item) => (
-              <Link key={item.href} href={item.href} aria-current={item === page ? "page" : undefined}>
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={item === page ? "page" : undefined}
+              >
                 {item.label}
               </Link>
             ))}
           </nav>
           <nav className="breadcrumb" aria-label="현재 위치">
             <ol>
-              <li><Link href="/">홈</Link></li>
-              <li><Link href={section.pages[0].href}>{section.label}</Link></li>
+              <li>
+                <Link href="/">홈</Link>
+              </li>
+              <li>
+                <Link href={section.pages[0].href}>{section.label}</Link>
+              </li>
               <li aria-current="page">{props.crumb ?? page?.label}</li>
             </ol>
           </nav>
         </div>
       </div>
-      <main id="main" className="page-body container" tabIndex={-1}>{props.children}</main>
+      <main id="main" className="page-body container" tabIndex={-1}>
+        {props.children}
+      </main>
     </>
   );
 }

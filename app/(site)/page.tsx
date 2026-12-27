@@ -3,14 +3,35 @@ import Link from "next/link";
 import { CategoryTag, MoreLink } from "@/components/ui";
 import { ArrowIcon } from "@/components/icons";
 import { Photo } from "@/components/photo";
-import { getBannerSlides, getFeaturedNews, getGameResults, getNotices, getUpcomingGames } from "@/lib/content";
+import {
+  getBannerSlides,
+  getFeaturedNews,
+  getGameResults,
+  getNotices,
+  getUpcomingGames,
+} from "@/lib/content";
 import { formatDate, formatMonthDay } from "@/lib/format";
 import { BannerCarousel } from "./banner-carousel";
 
 const activities = [
-  { title: "정기 모임", text: "모든 부원이 함께 모이는 자리입니다", image: "/images/macro.jpg", href: "/activity/meeting" },
-  { title: "평일 연습", text: "평일에 모여 기본기를 다집니다", image: "/images/night.jpg", href: "/activity/practice" },
-  { title: "개강·종강 총회", text: "학기의 시작과 끝을 함께합니다", image: "/images/dirt.jpg", href: "/activity/assembly" },
+  {
+    title: "정기 모임",
+    text: "모든 부원이 함께 모이는 자리입니다",
+    image: "/images/macro.jpg",
+    href: "/activity/meeting",
+  },
+  {
+    title: "평일 연습",
+    text: "평일에 모여 기본기를 다집니다",
+    image: "/images/night.jpg",
+    href: "/activity/practice",
+  },
+  {
+    title: "개강·종강 총회",
+    text: "학기의 시작과 끝을 함께합니다",
+    image: "/images/dirt.jpg",
+    href: "/activity/assembly",
+  },
 ];
 
 export default async function HomePage() {
@@ -34,7 +55,10 @@ export default async function HomePage() {
             <Image src={activity.image} alt="" fill sizes="(max-width: 760px) 100vw, 34vw" />
             <h2>{activity.title}</h2>
             <p>{activity.text}</p>
-            <span className="more-link">자세히 보기<ArrowIcon /></span>
+            <span className="more-link">
+              자세히 보기
+              <ArrowIcon />
+            </span>
           </Link>
         ))}
       </section>
@@ -51,13 +75,25 @@ export default async function HomePage() {
               {nextGame ? (
                 <>
                   <div className="next-game__teams">
-                    <div><span className="team-logo" aria-hidden="true">로고</span>한방스윙스</div>
+                    <div>
+                      <span className="team-logo" aria-hidden="true">
+                        로고
+                      </span>
+                      한방스윙스
+                    </div>
                     <span className="next-game__versus">VS</span>
-                    <div><span className="team-logo" aria-hidden="true">로고</span>{nextGame.opponent}</div>
+                    <div>
+                      <span className="team-logo" aria-hidden="true">
+                        로고
+                      </span>
+                      {nextGame.opponent}
+                    </div>
                   </div>
                   <dl>
                     <dt>일시</dt>
-                    <dd>{nextGame.date.replace(/(\d+)-(\d+)-(\d+)/, "$1년 $2월 $3일")} {nextGame.time}</dd>
+                    <dd>
+                      {nextGame.date.replace(/(\d+)-(\d+)-(\d+)/, "$1년 $2월 $3일")} {nextGame.time}
+                    </dd>
                     <dt>장소</dt>
                     <dd>{nextGame.venue}</dd>
                     <dt>대회</dt>
@@ -71,7 +107,12 @@ export default async function HomePage() {
             <table className="recent-games">
               <caption className="sr-only">최근 경기 결과</caption>
               <thead>
-                <tr><th>날짜</th><th>경기</th><th>점수</th><th>결과</th></tr>
+                <tr>
+                  <th>날짜</th>
+                  <th>경기</th>
+                  <th>점수</th>
+                  <th>결과</th>
+                </tr>
               </thead>
               <tbody>
                 {results.slice(0, 5).map((game) => (
@@ -79,10 +120,16 @@ export default async function HomePage() {
                     <td>{formatMonthDay(game.date)}</td>
                     <td>
                       <strong>한방스윙스 : {game.opponent}</strong>
-                      <small>{game.competition}, {game.venue}</small>
+                      <small>
+                        {game.competition}, {game.venue}
+                      </small>
                     </td>
-                    <td className="recent-games__score">{game.score.us} : {game.score.them}</td>
-                    <td><strong>{game.outcome}</strong></td>
+                    <td className="recent-games__score">
+                      {game.score.us} : {game.score.them}
+                    </td>
+                    <td>
+                      <strong>{game.outcome}</strong>
+                    </td>
                   </tr>
                 ))}
               </tbody>

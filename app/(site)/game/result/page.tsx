@@ -21,7 +21,9 @@ export default async function ResultPage() {
           </div>
           <p className="latest-game__score">
             <span>한방스윙스</span>
-            <strong>{latest.score.us} : {latest.score.them}</strong>
+            <strong>
+              {latest.score.us} : {latest.score.them}
+            </strong>
             <span>{latest.opponent}</span>
           </p>
           <ExternalLink href={latest.scoreditUrl} label="스코딧 기록" />

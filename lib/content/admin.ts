@@ -50,7 +50,15 @@ export async function getMembers(): Promise<Member[]> {
 }
 
 export async function getEditablePages(): Promise<EditablePage[]> {
-  return ["인사말", "연혁", "연습 장소", "정기 모임", "평일 연습", "개강·종강 총회", "하단 연락처"].map((label) => ({
+  return [
+    "인사말",
+    "연혁",
+    "연습 장소",
+    "정기 모임",
+    "평일 연습",
+    "개강·종강 총회",
+    "하단 연락처",
+  ].map((label) => ({
     label,
     title: label === "인사말" ? "한방스윙스 홈페이지를 찾아주셔서 감사합니다" : label,
     body: `${label} 본문을 적는 자리입니다. 저장하면 홈페이지에 바로 바뀝니다.`,

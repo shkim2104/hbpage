@@ -19,19 +19,23 @@ export default async function RecruitmentsPage() {
   return (
     <>
       <AdminHead title="모집과 지원서">
-        <Link className="button" href="/admin/recruitments/new">새 모집 만들기</Link>
+        <Link className="button" href="/admin/recruitments/new">
+          새 모집 만들기
+        </Link>
       </AdminHead>
       {data.length === 0 && <p className="panel">아직 만든 모집이 없습니다.</p>}
       <ul className="recruitment-list">
         {data.map((recruitment) => (
           <li key={recruitment.id} className="panel">
             <div className="panel__head">
-              <h2><Link href={`/admin/recruitments/${recruitment.id}`}>{recruitment.title}</Link></h2>
+              <h2>
+                <Link href={`/admin/recruitments/${recruitment.id}`}>{recruitment.title}</Link>
+              </h2>
               <PhaseBadge recruitment={recruitment} />
             </div>
             <p className="panel__note">
-              {formatDateTime(recruitment.opens_at)} ~ {formatDateTime(recruitment.closes_at)}, 지원서{" "}
-              {recruitment.applications[0].count}건
+              {formatDateTime(recruitment.opens_at)} ~ {formatDateTime(recruitment.closes_at)},
+              지원서 {recruitment.applications[0].count}건
             </p>
           </li>
         ))}

@@ -16,7 +16,10 @@ export default async function FaqPage() {
           <strong>찾는 답이 없으신가요?</strong>
           <p>문의를 남겨주시면 임원진이 답해 드립니다</p>
         </div>
-        <Link className="button" href="/info/contact">문의하기<ArrowIcon /></Link>
+        <Link className="button" href="/info/contact">
+          문의하기
+          <ArrowIcon />
+        </Link>
       </div>
     </SubPage>
   );

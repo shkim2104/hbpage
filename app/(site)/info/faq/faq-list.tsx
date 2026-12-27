@@ -11,12 +11,19 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
   const [category, setCategory] = useState(ALL);
   const [query, setQuery] = useState("");
   const filtered = faqs.filter(
-    (faq) => (category === ALL || faq.category === category) && matches(`${faq.question} ${faq.answer}`, query),
+    (faq) =>
+      (category === ALL || faq.category === category) &&
+      matches(`${faq.question} ${faq.answer}`, query),
   );
   return (
     <>
       <FilterBar label="질문 분류" options={CATEGORIES} value={category} onChange={setCategory}>
-        <SearchField label="질문 검색" placeholder="검색어를 입력하세요" value={query} onChange={setQuery} />
+        <SearchField
+          label="질문 검색"
+          placeholder="검색어를 입력하세요"
+          value={query}
+          onChange={setQuery}
+        />
       </FilterBar>
       {filtered.length === 0 && <EmptyMessage>조건에 맞는 질문이 없습니다</EmptyMessage>}
       <div className="faq-list">

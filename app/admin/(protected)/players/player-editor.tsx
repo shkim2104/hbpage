@@ -29,7 +29,9 @@ export function PlayerEditor({ players }: { players: Player[] }) {
                 >
                   <Photo photo={player.photo} placeholder="person" sizes="200px" />
                   <span className="pick-card__text">
-                    <strong>{player.number} {player.name}</strong>
+                    <strong>
+                      {player.number} {player.name}
+                    </strong>
                     {player.position}
                   </span>
                 </button>
@@ -51,7 +53,9 @@ export function PlayerEditor({ players }: { players: Player[] }) {
               <strong>홈페이지에 표시</strong>
               <Switch label="홈페이지에 표시" checked />
             </p>
-            <button type="button" className="button button--outline" disabled>삭제</button>
+            <button type="button" className="button button--outline" disabled>
+              삭제
+            </button>
             <DisabledSave />
           </div>
         </Panel>

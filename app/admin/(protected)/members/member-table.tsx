@@ -21,20 +21,37 @@ export function MemberTable({ members }: { members: Member[] }) {
   const [query, setQuery] = useState("");
   const { page, pageCount, setPage, pageItems } = usePages(
     members.filter(
-      (member) => (filter === ALL || kindOf(member) === filter) && matches(`${member.name} ${member.email}`, query),
+      (member) =>
+        (filter === ALL || kindOf(member) === filter) &&
+        matches(`${member.name} ${member.email}`, query),
     ),
     10,
   );
   return (
     <section className="panel" aria-label="회원 목록">
-      <FilterBar label="회원 구분" options={["관리자", "일반 회원"]} value={filter} onChange={setFilter}>
-        <SearchField label="회원 검색" placeholder="이름이나 이메일" value={query} onChange={setQuery} />
+      <FilterBar
+        label="회원 구분"
+        options={["관리자", "일반 회원"]}
+        value={filter}
+        onChange={setFilter}
+      >
+        <SearchField
+          label="회원 검색"
+          placeholder="이름이나 이메일"
+          value={query}
+          onChange={setQuery}
+        />
       </FilterBar>
       <TableScroll label="회원 표">
         <table className="table">
           <thead>
             <tr>
-              <th>이름</th><th>이메일</th><th>가입한 날</th><th>마지막 로그인</th><th>구분</th><th>관리자로 등록</th>
+              <th>이름</th>
+              <th>이메일</th>
+              <th>가입한 날</th>
+              <th>마지막 로그인</th>
+              <th>구분</th>
+              <th>관리자로 등록</th>
             </tr>
           </thead>
           <tbody>
@@ -47,8 +64,14 @@ export function MemberTable({ members }: { members: Member[] }) {
                 <td>{member.email}</td>
                 <td>{formatDate(member.joinedAt)}</td>
                 <td>{formatDate(member.lastLoginAt)}</td>
-                <td><StatusBadge tone={member.isAdmin ? "good" : undefined}>{kindOf(member)}</StatusBadge></td>
-                <td><Switch label={`${member.name} 관리자로 등록`} checked={member.isAdmin} /></td>
+                <td>
+                  <StatusBadge tone={member.isAdmin ? "good" : undefined}>
+                    {kindOf(member)}
+                  </StatusBadge>
+                </td>
+                <td>
+                  <Switch label={`${member.name} 관리자로 등록`} checked={member.isAdmin} />
+                </td>
               </tr>
             ))}
           </tbody>

@@ -3,7 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { ArrowIcon, ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon } from "@/components/icons";
+import {
+  ArrowIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  PauseIcon,
+  PlayIcon,
+} from "@/components/icons";
 import type { BannerSlide } from "@/lib/content/types";
 
 const INTERVAL = 6000;
@@ -52,7 +58,13 @@ export function BannerCarousel({ slides }: { slides: BannerSlide[] }) {
               } as React.CSSProperties
             }
           >
-            <Image src={image.src} alt="" fill sizes="(max-width: 760px) 200vw, 110vw" preload={i === 0} />
+            <Image
+              src={image.src}
+              alt=""
+              fill
+              sizes="(max-width: 760px) 200vw, 110vw"
+              preload={i === 0}
+            />
           </div>
         ))}
         <div className="container banner__content">
@@ -68,11 +80,15 @@ export function BannerCarousel({ slides }: { slides: BannerSlide[] }) {
               <ArrowIcon />
             </Link>
             <div className="banner__stepper">
-              <button type="button" aria-label="이전 배너" onClick={() => move(-1)}><ChevronLeftIcon /></button>
+              <button type="button" aria-label="이전 배너" onClick={() => move(-1)}>
+                <ChevronLeftIcon />
+              </button>
               <span aria-label={`${slides.length}개 중 ${index + 1}번째`} role="img">
                 {index + 1} <small>/ {slides.length}</small>
               </span>
-              <button type="button" aria-label="다음 배너" onClick={() => move(1)}><ChevronRightIcon /></button>
+              <button type="button" aria-label="다음 배너" onClick={() => move(1)}>
+                <ChevronRightIcon />
+              </button>
             </div>
             {canPlay && (
               <button

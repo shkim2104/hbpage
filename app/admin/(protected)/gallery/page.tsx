@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/admin";
 import { getGallery } from "@/lib/content";
-import { AdminHead, DisabledSave, DropZone, Panel, PreviewNotice, SelectField, TextField } from "../admin-ui";
+import {
+  AdminHead,
+  DisabledSave,
+  DropZone,
+  Panel,
+  PreviewNotice,
+  SelectField,
+  TextField,
+} from "../admin-ui";
 import { GalleryPicker } from "./gallery-picker";
 
 export const metadata: Metadata = { title: "갤러리" };
@@ -13,7 +21,9 @@ export default async function AdminGalleryPage() {
   return (
     <>
       <AdminHead title="갤러리">
-        <button type="button" className="button button--outline" disabled>선택한 사진 삭제</button>
+        <button type="button" className="button button--outline" disabled>
+          선택한 사진 삭제
+        </button>
         <DisabledSave>사진 올리기</DisabledSave>
       </AdminHead>
       <PreviewNotice />

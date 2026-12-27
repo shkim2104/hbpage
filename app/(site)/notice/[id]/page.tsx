@@ -41,7 +41,10 @@ export default async function NoticeDetailPage({ params }: Props) {
               <strong>지금 지원할 수 있습니다</strong>
               <p>마감 {notice.applyDeadline}</p>
             </div>
-            <Link className="button button--inverse" href="/apply">지원하기<ArrowIcon /></Link>
+            <Link className="button button--inverse" href="/apply">
+              지원하기
+              <ArrowIcon />
+            </Link>
           </div>
         )}
       </Article>

@@ -14,7 +14,13 @@ export type RecruitmentFormValues = {
   questions: Question[];
 };
 
-export function RecruitmentForm({ id, initial }: { id: string | null; initial: RecruitmentFormValues }) {
+export function RecruitmentForm({
+  id,
+  initial,
+}: {
+  id: string | null;
+  initial: RecruitmentFormValues;
+}) {
   const [state, save, pending] = useActionState(saveRecruitment.bind(null, id), null);
   const [questions, setQuestions] = useState(initial.questions);
 
@@ -34,19 +40,44 @@ export function RecruitmentForm({ id, initial }: { id: string | null; initial: R
       <section className="panel form-grid">
         <label className="field is-full">
           <span className="field__label">제목</span>
-          <input className="input" name="title" defaultValue={initial.title} required maxLength={100} />
+          <input
+            className="input"
+            name="title"
+            defaultValue={initial.title}
+            required
+            maxLength={100}
+          />
         </label>
         <label className="field is-full">
-          <span className="field__label">안내 글<span className="field__optional">선택</span></span>
-          <textarea className="input" name="description" defaultValue={initial.description} maxLength={5000} />
+          <span className="field__label">
+            안내 글<span className="field__optional">선택</span>
+          </span>
+          <textarea
+            className="input"
+            name="description"
+            defaultValue={initial.description}
+            maxLength={5000}
+          />
         </label>
         <label className="field">
           <span className="field__label">시작 (한국 시간)</span>
-          <input className="input" name="opens_at" type="datetime-local" defaultValue={initial.opensAt} required />
+          <input
+            className="input"
+            name="opens_at"
+            type="datetime-local"
+            defaultValue={initial.opensAt}
+            required
+          />
         </label>
         <label className="field">
           <span className="field__label">마감 (한국 시간)</span>
-          <input className="input" name="closes_at" type="datetime-local" defaultValue={initial.closesAt} required />
+          <input
+            className="input"
+            name="closes_at"
+            type="datetime-local"
+            defaultValue={initial.closesAt}
+            required
+          />
         </label>
         <label className="field">
           <span className="field__label">마감 후 지원서 보관 일수</span>
@@ -61,12 +92,15 @@ export function RecruitmentForm({ id, initial }: { id: string | null; initial: R
           />
         </label>
         <p className="panel__note is-full">
-          이 기간은 지원자에게 안내되고, 기간이 지나면 지원서가 자동으로 삭제됩니다. 그 전에 엑셀용 파일을 내려받아 두세요.
+          이 기간은 지원자에게 안내되고, 기간이 지나면 지원서가 자동으로 삭제됩니다. 그 전에 엑셀용
+          파일을 내려받아 두세요.
         </p>
       </section>
 
       <section className="panel">
-        <div className="panel__head"><h2>질문</h2></div>
+        <div className="panel__head">
+          <h2>질문</h2>
+        </div>
         <p className="panel__note">이름, 학번, 연락처, 이메일은 항상 받습니다.</p>
         {questions.map((question, index) => (
           <fieldset key={question.id} className="question form-grid">
@@ -141,8 +175,14 @@ export function RecruitmentForm({ id, initial }: { id: string | null; initial: R
           <input type="checkbox" name="is_published" defaultChecked={initial.isPublished} />
           홈페이지에 공개
         </label>
-        {state && <p className="form-error" role="alert">{state.message}</p>}
-        <button className="button" disabled={pending}>{pending ? "저장하는 중" : "저장"}</button>
+        {state && (
+          <p className="form-error" role="alert">
+            {state.message}
+          </p>
+        )}
+        <button className="button" disabled={pending}>
+          {pending ? "저장하는 중" : "저장"}
+        </button>
       </section>
     </form>
   );

@@ -50,9 +50,13 @@ function SubmittedMessage() {
   }, []);
   return (
     <section className="article apply-message">
-      <h2 ref={headingRef} tabIndex={-1}>지원서를 제출했습니다</h2>
+      <h2 ref={headingRef} tabIndex={-1}>
+        지원서를 제출했습니다
+      </h2>
       <p>지원해 주셔서 감사합니다. 결과는 적어 주신 연락처로 안내합니다.</p>
-      <Link className="button button--outline" href="/">홈으로</Link>
+      <Link className="button button--outline" href="/">
+        홈으로
+      </Link>
     </section>
   );
 }
@@ -75,7 +79,9 @@ export function ApplyForm(props: {
     <div className="article">
       <header className="article__head apply-head">
         <h2>지원서 작성</h2>
-        <p><strong>{props.title}</strong></p>
+        <p>
+          <strong>{props.title}</strong>
+        </p>
         {props.children}
         <p>별표가 있는 항목은 꼭 적어주세요. 결과는 적어주신 연락처로 안내합니다.</p>
       </header>
@@ -90,7 +96,14 @@ export function ApplyForm(props: {
       >
         <label className="field">
           <FieldLabel required>이름</FieldLabel>
-          <input className="input" name="name" autoComplete="name" placeholder="이름을 입력하세요" required maxLength={50} />
+          <input
+            className="input"
+            name="name"
+            autoComplete="name"
+            placeholder="이름을 입력하세요"
+            required
+            maxLength={50}
+          />
         </label>
         <label className="field">
           <FieldLabel required>학번</FieldLabel>
@@ -106,7 +119,15 @@ export function ApplyForm(props: {
         </label>
         <label className="field">
           <FieldLabel required>연락처</FieldLabel>
-          <input className="input" name="phone" type="tel" autoComplete="tel" placeholder="010-0000-0000" required maxLength={20} />
+          <input
+            className="input"
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            placeholder="010-0000-0000"
+            required
+            maxLength={20}
+          />
         </label>
         <label className="field">
           <FieldLabel required>이메일</FieldLabel>
@@ -142,7 +163,11 @@ export function ApplyForm(props: {
           </label>
         </section>
 
-        {state && <p className="form-error is-full" role="alert">{state.message}</p>}
+        {state && (
+          <p className="form-error is-full" role="alert">
+            {state.message}
+          </p>
+        )}
         <button className="button button--block is-full" disabled={pending}>
           {pending ? "제출하는 중" : "지원서 제출"}
         </button>

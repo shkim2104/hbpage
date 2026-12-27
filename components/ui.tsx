@@ -47,7 +47,9 @@ export function FactGrid({ facts, className = "" }: { facts: Fact[]; className?:
 export function RequiredMark() {
   return (
     <>
-      <span className="required" aria-hidden="true">*</span>
+      <span className="required" aria-hidden="true">
+        *
+      </span>
       <span className="sr-only">필수</span>
     </>
   );

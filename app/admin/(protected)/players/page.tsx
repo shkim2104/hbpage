@@ -10,7 +10,9 @@ export default async function AdminPlayersPage() {
   await requireAdmin();
   return (
     <>
-      <AdminHead title="선수단"><DisabledSave>선수 추가</DisabledSave></AdminHead>
+      <AdminHead title="선수단">
+        <DisabledSave>선수 추가</DisabledSave>
+      </AdminHead>
       <PreviewNotice />
       <PlayerEditor players={await getPlayers()} />
     </>

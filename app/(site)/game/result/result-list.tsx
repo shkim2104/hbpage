@@ -1,7 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { EmptyMessage, Pagination, usePages, YearSelect, yearsOf } from "@/components/list-controls";
+import {
+  EmptyMessage,
+  Pagination,
+  usePages,
+  YearSelect,
+  yearsOf,
+} from "@/components/list-controls";
 import { ExternalLink, OutcomeBadge } from "@/components/ui";
 import type { GameResult } from "@/lib/content/types";
 import { formatMonthDay, formatYear } from "@/lib/format";
@@ -39,7 +45,9 @@ export function ResultList({ results }: { results: GameResult[] }) {
               <strong>{game.opponent}</strong>
               <p>{game.competition}</p>
             </div>
-            <p className="game-list__score">{game.score.us} : {game.score.them}</p>
+            <p className="game-list__score">
+              {game.score.us} : {game.score.them}
+            </p>
             <ExternalLink href={game.scoreditUrl} label="스코딧 기록" />
           </li>
         ))}

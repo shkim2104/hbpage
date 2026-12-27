@@ -39,7 +39,11 @@ function withNeighbors<T extends { id: number; title: string; date: string }>(
   const sorted = items.toSorted((a, b) => a.id - b.id);
   const index = sorted.findIndex((item) => item.id === id);
   if (index < 0) return null;
-  return { item: sorted[index], previous: sorted[index - 1] ?? null, next: sorted[index + 1] ?? null };
+  return {
+    item: sorted[index],
+    previous: sorted[index - 1] ?? null,
+    next: sorted[index + 1] ?? null,
+  };
 }
 
 export async function getNotice(id: number) {

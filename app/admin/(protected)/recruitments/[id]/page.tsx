@@ -28,11 +28,19 @@ export default async function RecruitmentPage({ params }: { params: Promise<{ id
 
   return (
     <>
-      <p className="admin-back"><Link href="/admin/recruitments">모집 목록</Link></p>
+      <p className="admin-back">
+        <Link href="/admin/recruitments">모집 목록</Link>
+      </p>
       <AdminHead title="모집과 지원서">
-        <a className="button button--outline" href={`/admin/recruitments/${id}/export`}>엑셀용 파일 받기</a>
-        <Link className="button button--outline" href={`/admin/recruitments/${id}/edit`}>모집 수정</Link>
-        <Link className="button" href="/admin/recruitments/new">새 모집 만들기</Link>
+        <a className="button button--outline" href={`/admin/recruitments/${id}/export`}>
+          엑셀용 파일 받기
+        </a>
+        <Link className="button button--outline" href={`/admin/recruitments/${id}/edit`}>
+          모집 수정
+        </Link>
+        <Link className="button" href="/admin/recruitments/new">
+          새 모집 만들기
+        </Link>
       </AdminHead>
       <Panel title={r.title} aside={<PhaseBadge recruitment={r} />}>
         <p className="panel__note">
