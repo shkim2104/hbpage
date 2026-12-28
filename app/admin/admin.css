@@ -626,7 +626,7 @@
 
 .crop-slider {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) 64px;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
   gap: 8px;
   align-items: center;
   min-height: 44px;
@@ -644,19 +644,15 @@
   accent-color: var(--blue);
 }
 
-/* 숫자칸. 테두리는 바깥 상자에 두고 안쪽 입력칸은 투명하게 둔다. */
+/* 숫자칸: 빼기, 숫자, 더하기가 알약 모양 상자 하나에 들어간다. 테두리는 바깥 상자에만 둔다. */
 .crop-number {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: 32px 40px 32px;
   height: 36px;
-  padding: 0 8px;
+  overflow: hidden;
   border: 1px solid var(--field);
-  border-radius: 12px;
+  border-radius: 999px;
   background: #fff;
-}
-
-.crop-number:hover {
-  border-color: var(--blue);
 }
 
 .crop-number:focus-within {
@@ -664,8 +660,24 @@
   box-shadow: 0 0 0 3px rgb(10 63 196 / 0.18);
 }
 
+.crop-number button {
+  color: var(--sub);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.crop-number button:hover:enabled,
+.crop-number button:focus-visible {
+  outline: 0;
+  color: var(--blue);
+  background: var(--blue-soft);
+}
+
+.crop-number button:disabled {
+  opacity: 0.35;
+}
+
 .crop-number input {
-  flex: 1;
   padding: 0;
   border: 0;
   outline: 0;
@@ -682,7 +694,7 @@
   appearance: none;
 }
 
-.crop-number:has(input:disabled) {
+.crop-number.is-disabled {
   border-color: var(--line);
   background: var(--bg);
 }
@@ -693,7 +705,7 @@
 
 /* 휴대폰 미리보기 옆은 좁아서 막대를 이름과 숫자칸 아래 줄에 둔다. */
 .crop-view--mobile .crop-slider {
-  grid-template-columns: minmax(0, 1fr) 64px;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 2px 6px;
   margin-bottom: 8px;
 }

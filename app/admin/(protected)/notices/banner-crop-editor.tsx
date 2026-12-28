@@ -181,7 +181,7 @@ function CropView({
                 }
               />
               <NumberInput
-                label={`${label} ${slider.label} 숫자`}
+                label={`${label} ${slider.label}`}
                 min={slider.min}
                 max={slider.max}
                 value={value[slider.key]}
@@ -197,7 +197,7 @@ function CropView({
 }
 
 /**
- * 막대 옆의 숫자칸.
+ * 막대 옆의 숫자칸. 양옆의 빼기와 더하기 단추는 누를 때마다 1씩 바꾼다.
  *
  * 150을 적으려면 1, 15를 거치는데, 그때마다 범위(100~200)에 맞추면 숫자를 적을 수 없다.
  * 그래서 적는 동안의 글자는 draft에 따로 두고, 범위 안의 숫자가 되면 바로 사진에 반영한다.
@@ -221,10 +221,18 @@ function NumberInput(props: {
   };
 
   return (
-    <span className="crop-number">
+    <span className={`crop-number ${props.disabled ? "is-disabled" : ""}`}>
+      <button
+        type="button"
+        aria-label={`${props.label} 줄이기`}
+        disabled={props.disabled || value <= min}
+        onClick={() => onChange(value - 1)}
+      >
+        −
+      </button>
       <input
         type="number"
-        aria-label={props.label}
+        aria-label={`${props.label} 숫자`}
         min={min}
         max={max}
         value={draft ?? value}
@@ -238,6 +246,14 @@ function NumberInput(props: {
         onBlur={finish}
         onKeyDown={(event) => event.key === "Enter" && finish()}
       />
+      <button
+        type="button"
+        aria-label={`${props.label} 늘리기`}
+        disabled={props.disabled || value >= max}
+        onClick={() => onChange(value + 1)}
+      >
+        +
+      </button>
     </span>
   );
 }
