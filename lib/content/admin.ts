@@ -10,16 +10,6 @@ export type Inquiry = {
   body: string;
 };
 
-export type Member = {
-  id: number;
-  name: string;
-  email: string;
-  joinedAt: string;
-  lastLoginAt: string;
-  isAdmin: boolean;
-  isMe: boolean;
-};
-
 export type EditablePage = { label: string; title: string; body: string };
 
 const DATE = "0000-00-00";
@@ -34,18 +24,6 @@ export async function getInquiries(): Promise<Inquiry[]> {
     email: "name@example.com",
     date: DATE,
     body: "보낸 사람이 적은 문의 내용이 보이는 자리입니다.",
-  }));
-}
-
-export async function getMembers(): Promise<Member[]> {
-  return Array.from({ length: 8 }, (_, index) => ({
-    id: index + 1,
-    name: "이름",
-    email: "name@example.com",
-    joinedAt: DATE,
-    lastLoginAt: DATE,
-    isAdmin: index < 3,
-    isMe: index === 0,
   }));
 }
 

@@ -7,6 +7,12 @@ import { fromKstInput, STATUS_LABELS, type Question } from "@/lib/recruitment";
 
 export type FormState = { message: string } | null;
 
+const SET_ADMIN_ERRORS: Record<string, string> = {
+  forbidden: "관리자만 바꿀 수 있습니다. 다시 로그인해 주세요.",
+  member_not_found: "이미 탈퇴했거나 메일 확인을 마치지 않은 회원입니다.",
+  last_admin: "마지막 관리자입니다. 다른 회원을 먼저 관리자로 등록해 주세요.",
+};
+
 function parseQuestions(json: string): Question[] | null {
   let raw: unknown;
   try {
@@ -84,4 +90,19 @@ export async function deleteApplications(recruitmentId: string) {
     .eq("recruitment_id", recruitmentId);
   if (error) throw new Error(`지원서 삭제 실패: ${error.message}`);
   revalidatePath("/admin", "layout");
+}
+
+/** 회원에게 관리자 권한을 주거나 뺀다. 부른 사람의 권한과 마지막 관리자인지는 DB가 확인한다. */
+export async function setAdmin(userId: string, isAdmin: boolean): Promise<FormState> {
+  const { supabase, user } = await requireAdmin();
+  const { error } = await supabase.rpc("set_admin", { p_user_id: userId, p_is_admin: isAdmin });
+  if (error) {
+    const known = SET_ADMIN_ERRORS[error.message];
+    if (!known) console.error("관리자 권한 변경 실패", error.code, error.message);
+    return { message: known ?? "바꾸지 못했습니다. 잠시 후 다시 시도해 주세요." };
+  }
+  // 본인 권한을 내려놓으면 관리자 화면에 더 있을 수 없다.
+  if (userId === user.id && !isAdmin) redirect("/");
+  revalidatePath("/admin/members");
+  return null;
 }

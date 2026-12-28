@@ -2,25 +2,26 @@
 
 Next.js, Supabase, Vercel로 만든 동아리 홈페이지입니다. 화면의 숫자, 일정, 이름, 문구는 아직 임시로 넣은 내용입니다.
 
-| 주소                                                                                                                      | 내용                                                                                                     |
-| ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `/`                                                                                                                       | 메인 화면                                                                                                |
-| `/about/greeting`, `/about/history`, `/about/place`                                                                       | 동아리 소개: 인사말, 연혁, 연습 장소                                                                     |
-| `/activity/meeting`, `/activity/practice`, `/activity/assembly`, `/activity/gallery`                                      | 활동: 정기 모임, 평일 연습, 개강·종강 총회, 갤러리                                                       |
-| `/game/schedule`, `/game/result`                                                                                          | 경기: 경기 일정, 경기 결과                                                                               |
-| `/team/player`, `/team/officer`                                                                                           | 선수단: 선수 소개, 역대 임원진                                                                           |
-| `/notice`, `/notice/번호`, `/news`, `/news/번호`                                                                          | 공지: 공지사항, 활동 소식                                                                                |
-| `/info/faq`, `/info/contact`                                                                                              | 안내: 자주 묻는 질문, 문의하기(화면만)                                                                   |
-| `/apply`                                                                                                                  | 신입 부원 지원서. 로그인 없이 제출합니다.                                                                |
-| `/login`                                                                                                                  | 회원과 임원진 로그인. 임원진은 `/admin`으로, 회원은 메인으로 갑니다. `/admin/login`도 여기로 넘어갑니다. |
-| `/signup`                                                                                                                 | 회원가입. 확인 메일의 링크는 `/auth/confirm`으로 돌아옵니다.                                             |
-| `/account`                                                                                                                | 내 정보, 로그아웃, 회원 탈퇴                                                                             |
-| `/privacy`                                                                                                                | 개인정보 처리방침                                                                                        |
-| `/admin`                                                                                                                  | 관리자 홈. `admins`에 등록된 계정만 들어갑니다.                                                          |
-| `/admin/recruitments`                                                                                                     | 모집을 만들고, 지원서를 심사하고, 엑셀용 CSV를 받습니다.                                                 |
-| `/admin/notices`, `schedule`, `results`, `news`, `gallery`, `players`, `officers`, `pages`, `faq`, `inquiries`, `members` | 나머지 관리자 화면. 아직 화면만 있고 저장되지 않습니다.                                                  |
-| `/api/session`                                                                                                            | 로그인한 본인의 이름과 관리자 여부를 알려 줍니다. 상단 메뉴를 띄울 때 씁니다.                            |
-| `/api/cron`                                                                                                               | 무료 DB가 멈추지 않도록 매일 한 번 조회합니다.                                                           |
+| 주소                                                                                                           | 내용                                                                                                     |
+| -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `/`                                                                                                            | 메인 화면                                                                                                |
+| `/about/greeting`, `/about/history`, `/about/place`                                                            | 동아리 소개: 인사말, 연혁, 연습 장소                                                                     |
+| `/activity/meeting`, `/activity/practice`, `/activity/assembly`, `/activity/gallery`                           | 활동: 정기 모임, 평일 연습, 개강·종강 총회, 갤러리                                                       |
+| `/game/schedule`, `/game/result`                                                                               | 경기: 경기 일정, 경기 결과                                                                               |
+| `/team/player`, `/team/officer`                                                                                | 선수단: 선수 소개, 역대 임원진                                                                           |
+| `/notice`, `/notice/번호`, `/news`, `/news/번호`                                                               | 공지: 공지사항, 활동 소식                                                                                |
+| `/info/faq`, `/info/contact`                                                                                   | 안내: 자주 묻는 질문, 문의하기(화면만)                                                                   |
+| `/apply`                                                                                                       | 신입 부원 지원서. 로그인 없이 제출합니다.                                                                |
+| `/login`                                                                                                       | 회원과 임원진 로그인. 임원진은 `/admin`으로, 회원은 메인으로 갑니다. `/admin/login`도 여기로 넘어갑니다. |
+| `/signup`                                                                                                      | 회원가입. 확인 메일의 링크는 `/auth/confirm`으로 돌아옵니다.                                             |
+| `/account`                                                                                                     | 내 정보, 로그아웃, 회원 탈퇴                                                                             |
+| `/privacy`                                                                                                     | 개인정보 처리방침                                                                                        |
+| `/admin`                                                                                                       | 관리자 홈. `admins`에 등록된 계정만 들어갑니다.                                                          |
+| `/admin/members`                                                                                               | 회원 목록을 보고 관리자 권한을 주거나 뺍니다.                                                            |
+| `/admin/recruitments`                                                                                          | 모집을 만들고, 지원서를 심사하고, 엑셀용 CSV를 받습니다.                                                 |
+| `/admin/notices`, `schedule`, `results`, `news`, `gallery`, `players`, `officers`, `pages`, `faq`, `inquiries` | 나머지 관리자 화면. 아직 화면만 있고 저장되지 않습니다.                                                  |
+| `/api/session`                                                                                                 | 로그인한 본인의 이름과 관리자 여부를 알려 줍니다. 상단 메뉴를 띄울 때 씁니다.                            |
+| `/api/cron`                                                                                                    | 무료 DB가 멈추지 않도록 매일 한 번 조회합니다.                                                           |
 
 ## 내용과 메뉴 고치기
 
@@ -74,7 +75,7 @@ Supabase의 Authentication 메뉴에서 정합니다.
 
 ## 임원진이 바뀔 때
 
-새 계정을 위 4번, 5번 순서로 등록하고, 이전 계정은 Authentication > Users에서 삭제합니다. 삭제하면 임원진 권한도 함께 사라집니다.
+새 임원진이 홈페이지에서 회원가입을 하면, 관리자가 `/admin/members`에서 스위치를 켜 관리자로 등록합니다. 이전 임원진은 같은 화면에서 스위치를 끕니다. 마지막 관리자는 끌 수 없으니 새 임원진을 먼저 등록하세요. 위 5번의 SQL은 맨 처음 관리자 한 명을 등록할 때만 씁니다.
 
 ## 매 학기 모집
 

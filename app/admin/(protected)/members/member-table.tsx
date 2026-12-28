@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import {
   ALL,
   EmptyMessage,
@@ -10,15 +10,44 @@ import {
   SearchField,
   usePages,
 } from "@/components/list-controls";
-import type { Member } from "@/lib/content/admin";
 import { formatDate } from "@/lib/format";
-import { StatusBadge, Switch, TableScroll } from "../admin-ui";
+import { setAdmin } from "../../actions";
+import { StatusBadge, TableScroll } from "../admin-ui";
+
+export type Member = {
+  id: string;
+  name: string;
+  email: string;
+  joinedAt: string;
+  lastLoginAt: string | null;
+  isAdmin: boolean;
+  isMe: boolean;
+};
 
 const kindOf = (member: Member) => (member.isAdmin ? "관리자" : "일반 회원");
+
+function confirmMessage({ name, email, isAdmin, isMe }: Member) {
+  if (!isAdmin) {
+    return `${name}(${email}) 님을 관리자로 등록할까요?\n지원서와 회원 목록의 개인정보를 볼 수 있게 됩니다.`;
+  }
+  return isMe
+    ? "내 관리자 권한을 내려놓을까요?\n관리자 화면에서 바로 나가며, 다른 관리자만 되돌릴 수 있습니다."
+    : `${name}(${email}) 님의 관리자 권한을 뺄까요?`;
+}
 
 export function MemberTable({ members }: { members: Member[] }) {
   const [filter, setFilter] = useState(ALL);
   const [query, setQuery] = useState("");
+  const [message, setMessage] = useState("");
+  const [pending, startTransition] = useTransition();
+  const toggle = (member: Member) => {
+    if (!confirm(confirmMessage(member))) return;
+    setMessage("");
+    startTransition(async () => {
+      const result = await setAdmin(member.id, !member.isAdmin);
+      if (result) setMessage(result.message);
+    });
+  };
   const { page, pageCount, setPage, pageItems } = usePages(
     members.filter(
       (member) =>
@@ -42,6 +71,11 @@ export function MemberTable({ members }: { members: Member[] }) {
           onChange={setQuery}
         />
       </FilterBar>
+      {message && (
+        <p className="form-error" role="alert">
+          {message}
+        </p>
+      )}
       <TableScroll label="회원 표">
         <table className="table">
           <thead>
@@ -63,14 +97,22 @@ export function MemberTable({ members }: { members: Member[] }) {
                 </td>
                 <td>{member.email}</td>
                 <td>{formatDate(member.joinedAt)}</td>
-                <td>{formatDate(member.lastLoginAt)}</td>
+                <td>{member.lastLoginAt ? formatDate(member.lastLoginAt) : "-"}</td>
                 <td>
                   <StatusBadge tone={member.isAdmin ? "good" : undefined}>
                     {kindOf(member)}
                   </StatusBadge>
                 </td>
                 <td>
-                  <Switch label={`${member.name} 관리자로 등록`} checked={member.isAdmin} />
+                  <input
+                    type="checkbox"
+                    role="switch"
+                    className="switch"
+                    aria-label={`${member.name} 관리자로 등록`}
+                    checked={member.isAdmin}
+                    disabled={pending}
+                    onChange={() => toggle(member)}
+                  />
                 </td>
               </tr>
             ))}
