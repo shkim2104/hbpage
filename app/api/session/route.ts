@@ -1,10 +1,11 @@
-import { getAdminAccount } from "@/lib/admin";
+import { getAccount } from "@/lib/account";
 
 export const dynamic = "force-dynamic";
 
-/** 상단에 "관리자 메뉴"를 보여 줄지 알려 준다. 관리자가 아니면 null */
+/** 상단에 이름과 메뉴를 보여 주기 위한 정보. 로그인하지 않았으면 null */
 export async function GET() {
-  return Response.json(await getAdminAccount(), {
+  const account = await getAccount();
+  return Response.json(account && { name: account.name, isAdmin: account.isAdmin }, {
     headers: { "Cache-Control": "private, no-store" },
   });
 }

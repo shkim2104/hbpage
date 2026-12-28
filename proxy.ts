@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { isSupabaseConfigured, supabaseKey, supabaseUrl } from "@/lib/supabase";
 
-/** 관리자 화면에서 로그인 세션을 갱신한다. 권한 확인은 requireAdmin()이 한다. */
+/** 로그인이 필요한 화면에서 세션을 갱신한다. 권한 확인은 requireAccount()와 requireAdmin()이 한다. */
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
   if (!isSupabaseConfigured) return response;
@@ -23,4 +23,4 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: "/admin/:path*" };
+export const config = { matcher: ["/admin/:path*", "/account"] };

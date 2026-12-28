@@ -1410,6 +1410,10 @@
   text-align: center;
 }
 
+.auth h1:focus {
+  outline: 0;
+}
+
 .auth__lead {
   margin-bottom: 42px;
   color: var(--sub);
@@ -1442,6 +1446,60 @@
 .auth__links a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.auth .consent {
+  padding: 24px;
+}
+
+.auth .consent h2 {
+  font-size: 18px;
+}
+
+.auth .consent dl {
+  grid-template-columns: 84px 1fr;
+}
+
+.auth .consent a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.account__facts {
+  margin: 28px 0;
+}
+
+.account__facts > div {
+  grid-template-columns: 110px 1fr;
+}
+
+.account__facts dd {
+  overflow-wrap: anywhere;
+}
+
+.account__leave {
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.account__leave h2 {
+  margin-bottom: 12px;
+  font-size: 22px;
+}
+
+.policy {
+  padding: 96px var(--gutter) 120px;
+}
+
+.policy h1 {
+  margin-bottom: 14px;
+  font-size: clamp(30px, 3.1vw, 44px);
+}
+
+.policy .fact-table {
+  margin-top: 20px;
 }
 
 @media (max-width: 1240px) {

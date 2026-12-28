@@ -30,7 +30,7 @@ export function SiteHeader({
     "site-header",
     solid && "site-header--solid",
     isOpen && "site-header--open",
-    account && "site-header--admin",
+    account && "site-header--account",
   ]
     .filter(Boolean)
     .join(" ");
@@ -97,10 +97,14 @@ export function SiteHeader({
           <div className="site-header__tools">
             {account ? (
               <>
-                <Link className="site-header__admin" href="/admin">
-                  관리자 메뉴
+                {account.isAdmin && (
+                  <Link className="site-header__admin" href="/admin">
+                    관리자 메뉴
+                  </Link>
+                )}
+                <Link className="site-header__name" href="/account">
+                  {account.name} 님<span className="sr-only">, 내 정보</span>
                 </Link>
-                <span className="site-header__name">{account.name} 님</span>
               </>
             ) : (
               loginEnabled && (

@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(19);
+select plan(18);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-00000000000a', 'admin@example.com'),
@@ -13,11 +13,7 @@ insert into public.recruitments (id, title, opens_at, closes_at, is_published, r
    '[{"id":"q1","label":"동기","type":"long","required":true,"options":[]},
      {"id":"q2","label":"경험","type":"select","required":false,"options":["있음","없음"]}]'),
   ('10000000-0000-0000-0000-000000000002', '비공개', now() - interval '1 day', now() + interval '1 day', false, 90, '[]'),
-  ('10000000-0000-0000-0000-000000000003', '마감', now() - interval '9 days', now() - interval '5 days', true, 3, '[]'),
-  ('10000000-0000-0000-0000-000000000004', '마감, 보관 중', now() - interval '9 days', now() - interval '5 days', true, 30, '[]');
-insert into public.applications (recruitment_id, name, student_id, phone, email) values
-  ('10000000-0000-0000-0000-000000000003', '만료', '20000001', '010-0000-0001', 'a@example.com'),
-  ('10000000-0000-0000-0000-000000000004', '보관', '20000002', '010-0000-0002', 'b@example.com');
+  ('10000000-0000-0000-0000-000000000003', '마감', now() - interval '9 days', now() - interval '5 days', true, 3, '[]');
 
 create function pg_temp.apply(r text, sid text, answers jsonb, consent boolean, phone text default '01012345678')
 returns void language sql as $$
@@ -27,7 +23,7 @@ $$;
 
 -- 지원자(로그인하지 않은 사람)
 set local role anon;
-select results_eq('select count(*)::int from public.recruitments', array[3], '비공개 모집은 보이지 않는다');
+select results_eq('select count(*)::int from public.recruitments', array[2], '비공개 모집은 보이지 않는다');
 select throws_ok('select * from public.applications', '42501', null, '지원서를 읽을 수 없다');
 select throws_ok('select * from public.admins', '42501', null, '임원진 목록을 읽을 수 없다');
 select throws_ok($$insert into public.applications (recruitment_id, name, student_id, phone, email)
@@ -42,7 +38,6 @@ select throws_ok($$select pg_temp.apply('1', '123', '{"q1":"a"}', true)$$, 'inva
 select throws_ok($$select pg_temp.apply('1', '22000001', '{"q1":"a"}', true, '123')$$, 'invalid_input', '연락처 형식을 확인한다');
 select lives_ok($$select pg_temp.apply('1', '22000001', '{"q1":"a","q2":"있음"}', true)$$, '정상 지원서를 받는다');
 select throws_ok($$select pg_temp.apply('1', '22000001', '{"q1":"b"}', true)$$, 'already_applied', '같은 학번은 한 번만 받는다');
-select results_eq('select public.purge_expired_applications()', array[1], '보관 기간이 지난 지원서만 지운다');
 
 -- 로그인했지만 임원진이 아닌 사람
 set local role authenticated;

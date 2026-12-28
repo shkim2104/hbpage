@@ -46,6 +46,11 @@ export async function SiteFooter() {
           <div>
             <p className="logo">한방스윙스</p>
             <p>{contact.address}</p>
+            <p>
+              <Link className="site-footer__policy" href="/privacy">
+                개인정보 처리방침
+              </Link>
+            </p>
           </div>
           <p>
             홈페이지를 준비하고 있습니다. 숫자, 일정, 이름, 문구는 모두 임시이며 사진은 가상

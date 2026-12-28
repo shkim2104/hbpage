@@ -2,13 +2,16 @@ import { createClient, isSupabaseConfigured } from "@/lib/supabase";
 
 export const dynamic = "force-dynamic";
 
-/** 하루 한 번 보관 기간이 지난 지원서를 지운다. 무료 DB가 미사용으로 멈추는 것도 줄여 준다. */
+/**
+ * 무료 DB가 미사용으로 멈추지 않도록 하루 한 번 조회한다.
+ * 보관 기간이 지난 개인정보는 DB의 예약 작업이 지운다(private.purge_expired_data).
+ */
 export async function GET() {
   if (!isSupabaseConfigured) return Response.json({ ok: false }, { status: 503 });
   const supabase = await createClient();
-  const { error } = await supabase.rpc("purge_expired_applications");
+  const { error } = await supabase.from("recruitments").select("id").limit(1);
   if (error) {
-    console.error("보관 기간 만료 지원서 삭제 실패", error);
+    console.error("DB 조회 실패", error.code, error.message);
     return Response.json({ ok: false }, { status: 500 });
   }
   return Response.json({ ok: true });

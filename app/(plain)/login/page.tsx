@@ -6,12 +6,27 @@ import { LoginForm } from "./form";
 
 export const metadata: Metadata = { title: "로그인" };
 
-export default function LoginPage() {
+/** 가입 확인 메일의 링크를 누른 뒤에 보여 줄 안내(app/auth/confirm) */
+const NOTICES = new Map([
+  ["confirmed", "이메일 확인이 끝났습니다. 로그인해 주세요."],
+  [
+    "link-expired",
+    "확인 링크가 만료되었거나 이미 사용되었습니다. 로그인되지 않으면 다시 가입해 주세요.",
+  ],
+]);
+
+export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   if (!loginEnabled) notFound();
+  const notice = NOTICES.get(String((await searchParams).notice));
   return (
     <main id="main" className="auth" tabIndex={-1}>
       <h1>로그인</h1>
       <p className="auth__lead">한방스윙스 계정으로 로그인하세요</p>
+      {notice && (
+        <p className="pending-notice" role="status">
+          {notice}
+        </p>
+      )}
       <LoginForm />
       <p className="auth__links">
         <span>비밀번호 찾기 준비 중</span>

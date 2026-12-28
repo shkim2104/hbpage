@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { displayName, requireAdmin } from "@/lib/admin";
+import { requireAdmin } from "@/lib/admin";
 import { getInquiries } from "@/lib/content/admin";
-import { signOut } from "../actions";
+import { signOut } from "@/app/(plain)/actions";
 import "../admin.css";
 import { AdminNav } from "./admin-nav";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
-  const { supabase, user } = await requireAdmin();
+  const { supabase, name } = await requireAdmin();
   const [applications, inquiries] = await Promise.all([
     supabase
       .from("applications")
@@ -25,7 +25,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <div className="admin__content">
         <div className="admin__top">
           <Link href="/">홈페이지 보기</Link>
-          <span>{displayName(user)} 님</span>
+          <span>{name} 님</span>
           <form action={signOut}>
             <button>로그아웃</button>
           </form>

@@ -4,5 +4,8 @@
  */
 export const loginEnabled: boolean = true;
 
-/** 회원가입 화면을 열지 정한다. 가입 기능을 아직 만들지 않아 /signup과 그 링크를 숨긴다. */
-export const signupEnabled: boolean = false;
+/**
+ * 회원가입을 열지 정한다. false이면 /signup과 그 링크가 사라지고 가입 요청도 받지 않는다.
+ * 완전히 막으려면 Supabase의 Allow new users to sign up도 함께 끈다.
+ */
+export const signupEnabled: boolean = true;

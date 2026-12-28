@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { signIn } from "@/app/admin/actions";
+import { signIn } from "../actions";
 
 export function LoginForm() {
   const [state, action, pending] = useActionState(signIn, null);

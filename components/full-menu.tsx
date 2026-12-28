@@ -35,9 +35,16 @@ export function FullMenu(props: {
             {(account || loginEnabled) && (
               <p className="full-menu__account">
                 {account ? (
-                  <Link href="/admin" onClick={close}>
-                    관리자 메뉴
-                  </Link>
+                  <>
+                    {account.isAdmin && (
+                      <Link href="/admin" onClick={close}>
+                        관리자 메뉴
+                      </Link>
+                    )}
+                    <Link href="/account" onClick={close}>
+                      내 정보
+                    </Link>
+                  </>
                 ) : (
                   <Link href="/login" onClick={close}>
                     로그인

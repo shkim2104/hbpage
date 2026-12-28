@@ -3,44 +3,9 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/admin";
-import { loginEnabled } from "@/lib/features";
 import { fromKstInput, STATUS_LABELS, type Question } from "@/lib/recruitment";
-import { createClient, isSupabaseConfigured } from "@/lib/supabase";
 
 export type FormState = { message: string } | null;
-
-export async function signIn(_previous: FormState, formData: FormData): Promise<FormState> {
-  if (!loginEnabled) return { message: "지금은 로그인할 수 없습니다." };
-  if (!isSupabaseConfigured) return { message: "아직 데이터베이스가 연결되지 않았습니다." };
-  const supabase = await createClient();
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email: String(formData.get("email") ?? "").trim(),
-    password: String(formData.get("password") ?? ""),
-  });
-  if (error) {
-    if (error.code === "invalid_credentials") {
-      return { message: "이메일 또는 비밀번호가 맞지 않습니다." };
-    }
-    console.error("로그인 실패", error.code, error.message);
-    return { message: "로그인하지 못했습니다. 잠시 후 다시 시도해 주세요." };
-  }
-  const { data: admin } = await supabase
-    .from("admins")
-    .select("user_id")
-    .eq("user_id", data.user.id)
-    .maybeSingle();
-  if (!admin) {
-    await supabase.auth.signOut({ scope: "local" });
-    return { message: "임원진으로 등록되지 않은 계정입니다." };
-  }
-  redirect("/admin");
-}
-
-export async function signOut() {
-  const { supabase } = await requireAdmin();
-  await supabase.auth.signOut({ scope: "local" });
-  redirect("/login");
-}
 
 function parseQuestions(json: string): Question[] | null {
   let raw: unknown;
