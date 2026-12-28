@@ -188,7 +188,6 @@ function CropView({
                 disabled={slider.disabled}
                 onChange={(next) => onChange({ ...value, [slider.key]: next })}
               />
-              <span aria-hidden="true">%</span>
             </div>
           ))}
         </div>
@@ -222,22 +221,24 @@ function PercentInput(props: {
   };
 
   return (
-    <input
-      type="number"
-      className="input"
-      aria-label={props.label}
-      min={min}
-      max={max}
-      value={draft ?? value}
-      disabled={props.disabled}
-      onChange={(event) => {
-        const text = event.target.value;
-        const next = Number(text);
-        setDraft(text);
-        if (text !== "" && Number.isInteger(next) && next >= min && next <= max) onChange(next);
-      }}
-      onBlur={finish}
-      onKeyDown={(event) => event.key === "Enter" && finish()}
-    />
+    <span className="crop-number">
+      <input
+        type="number"
+        aria-label={props.label}
+        min={min}
+        max={max}
+        value={draft ?? value}
+        disabled={props.disabled}
+        onChange={(event) => {
+          const text = event.target.value;
+          const next = Number(text);
+          setDraft(text);
+          if (text !== "" && Number.isInteger(next) && next >= min && next <= max) onChange(next);
+        }}
+        onBlur={finish}
+        onKeyDown={(event) => event.key === "Enter" && finish()}
+      />
+      <span aria-hidden="true">%</span>
+    </span>
   );
 }

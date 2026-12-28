@@ -626,7 +626,7 @@
 
 .crop-slider {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) 68px auto;
+  grid-template-columns: 48px minmax(0, 1fr) 76px;
   gap: 8px;
   align-items: center;
   min-height: 44px;
@@ -644,14 +644,58 @@
   accent-color: var(--blue);
 }
 
-.crop-slider .input {
-  height: 38px;
-  padding: 0 4px 0 10px;
+/* 숫자칸. 테두리는 바깥 상자에 두어 숫자와 %가 한 칸 안에 있는 것처럼 보인다. */
+.crop-number {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  height: 36px;
+  padding: 0 11px 0 6px;
+  border: 1px solid var(--field);
+  border-radius: 12px;
+  color: var(--sub);
+  background: #fff;
+}
+
+.crop-number:hover {
+  border-color: var(--blue);
+}
+
+.crop-number:focus-within {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgb(10 63 196 / 0.18);
+}
+
+.crop-number input {
+  flex: 1;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  background: none;
+  appearance: textfield;
+}
+
+/* 크롬이 숫자칸 안에 넣는 위아래 화살표를 감춘다. 키보드 화살표로는 그대로 바꿀 수 있다. */
+.crop-number input::-webkit-inner-spin-button {
+  appearance: none;
+}
+
+.crop-number:has(input:disabled) {
+  border-color: var(--line);
+  background: var(--bg);
+}
+
+.crop-number input:disabled {
+  color: var(--sub);
 }
 
 /* 휴대폰 미리보기 옆은 좁아서 막대를 이름과 숫자칸 아래 줄에 둔다. */
 .crop-view--mobile .crop-slider {
-  grid-template-columns: minmax(0, 1fr) 62px auto;
+  grid-template-columns: minmax(0, 1fr) 76px;
   gap: 2px 6px;
   margin-bottom: 8px;
 }
