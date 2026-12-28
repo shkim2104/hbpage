@@ -20,5 +20,5 @@ export function useAccount() {
       .catch(() => {});
     return () => controller.abort();
   }, []);
-  return account;
+  return [account, setAccount] as const;
 }

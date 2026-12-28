@@ -12,10 +12,11 @@ export type RecruitCard = { title: string; period: string };
 export function FullMenu(props: {
   ref: React.RefObject<HTMLDialogElement | null>;
   account: Account | null;
+  logOut: () => Promise<void>;
   currentPage: PageLink | null;
   recruitCard: RecruitCard | null;
 }) {
-  const { ref, account, currentPage, recruitCard } = props;
+  const { ref, account, logOut, currentPage, recruitCard } = props;
   const close = () => ref.current?.close();
   return (
     <dialog ref={ref} className="full-menu" aria-labelledby="full-menu-title">
@@ -33,7 +34,7 @@ export function FullMenu(props: {
           <div>
             <h2 id="full-menu-title">전체 메뉴</h2>
             {(account || loginEnabled) && (
-              <p className="full-menu__account">
+              <div className="full-menu__account">
                 {account ? (
                   <>
                     {account.isAdmin && (
@@ -44,13 +45,16 @@ export function FullMenu(props: {
                     <Link href="/account" onClick={close}>
                       내 정보
                     </Link>
+                    <form action={logOut}>
+                      <button onClick={close}>로그아웃</button>
+                    </form>
                   </>
                 ) : (
                   <Link href="/login" onClick={close}>
                     로그인
                   </Link>
                 )}
-              </p>
+              </div>
             )}
             {recruitCard && (
               <Link className="recruit-card" href="/apply" onClick={close}>

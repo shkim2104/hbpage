@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
+import { signOut } from "@/app/(plain)/actions";
 import { loginEnabled } from "@/lib/features";
 import { findCurrent, sections } from "@/lib/navigation";
 import { FullMenu, type RecruitCard } from "./full-menu";
@@ -18,13 +19,18 @@ export function SiteHeader({
 }) {
   const pathname = usePathname();
   const current = findCurrent(pathname);
-  const account = useAccount();
+  const [account, setAccount] = useAccount();
   // 펼친 묶음의 순서. 닫혀 있으면 null
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const menuRef = useRef<HTMLDialogElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const isOpen = openIndex !== null;
   const close = () => setOpenIndex(null);
+  // 메인에서 로그아웃하면 상단이 다시 만들어지지 않으므로 이름을 직접 지운다.
+  const logOut = async () => {
+    setAccount(null);
+    await signOut();
+  };
 
   const className = [
     "site-header",
@@ -105,6 +111,9 @@ export function SiteHeader({
                 <Link className="site-header__name" href="/account">
                   {account.name} 님<span className="sr-only">, 내 정보</span>
                 </Link>
+                <form action={logOut}>
+                  <button className="site-header__logout">로그아웃</button>
+                </form>
               </>
             ) : (
               loginEnabled && (
@@ -145,6 +154,7 @@ export function SiteHeader({
       <FullMenu
         ref={menuRef}
         account={account}
+        logOut={logOut}
         currentPage={current.page}
         recruitCard={recruitCard}
       />

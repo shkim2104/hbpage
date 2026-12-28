@@ -31,7 +31,8 @@
 }
 
 .site-header--account .site-header__inner {
-  grid-template-columns: 200px 1fr 270px;
+  grid-template-columns: auto 1fr auto;
+  gap: 24px;
 }
 
 .site-header__inner > .logo {
@@ -50,7 +51,8 @@
 }
 
 .site-header__login,
-.site-header__name {
+.site-header__name,
+.site-header__logout {
   margin-right: 8px;
 }
 
@@ -59,6 +61,17 @@
   max-width: 120px;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.site-header__name + form {
+  padding-left: 10px;
+  border-left: 1px solid currentColor;
+  line-height: 1;
+}
+
+.site-header__logout:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .site-header__admin {
@@ -530,14 +543,14 @@
   }
 
   .full-menu__account {
-    display: block;
+    display: flex;
     margin-top: 6px;
     color: var(--blue);
     font-weight: 700;
   }
 
-  .full-menu__account a {
-    display: inline-block;
+  .full-menu__account a,
+  .full-menu__account button {
     margin-right: 20px;
     padding: 8px 0;
   }
@@ -599,7 +612,8 @@
   }
 
   .site-header__login,
-  .site-header__name {
+  .site-header__name,
+  .site-header__name + form {
     display: none;
   }
 
