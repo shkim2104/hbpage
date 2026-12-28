@@ -77,7 +77,7 @@ export default function PrivacyPage() {
           </p>
 
           <h3>6. 개인정보 담당자</h3>
-          <p>담당자 이름과 연락처가 들어갈 자리입니다.</p>
+          <p>김승현 (eversdky2104@gmail.com)</p>
 
           <h3>7. 바뀐 내용 알리기</h3>
           <p>이 방침이 바뀌면 시행하기 전에 홈페이지 공지사항으로 알립니다.</p>
