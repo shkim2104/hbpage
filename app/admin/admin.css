@@ -626,7 +626,7 @@
 
 .crop-slider {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) 76px;
+  grid-template-columns: 48px minmax(0, 1fr) 64px;
   gap: 8px;
   align-items: center;
   min-height: 44px;
@@ -644,16 +644,14 @@
   accent-color: var(--blue);
 }
 
-/* 숫자칸. 테두리는 바깥 상자에 두어 숫자와 %가 한 칸 안에 있는 것처럼 보인다. */
+/* 숫자칸. 테두리는 바깥 상자에 두고 안쪽 입력칸은 투명하게 둔다. */
 .crop-number {
   display: flex;
-  gap: 2px;
   align-items: center;
   height: 36px;
-  padding: 0 11px 0 6px;
+  padding: 0 8px;
   border: 1px solid var(--field);
   border-radius: 12px;
-  color: var(--sub);
   background: #fff;
 }
 
@@ -674,7 +672,7 @@
   color: var(--ink);
   font: inherit;
   font-variant-numeric: tabular-nums;
-  text-align: right;
+  text-align: center;
   background: none;
   appearance: textfield;
 }
@@ -695,7 +693,7 @@
 
 /* 휴대폰 미리보기 옆은 좁아서 막대를 이름과 숫자칸 아래 줄에 둔다. */
 .crop-view--mobile .crop-slider {
-  grid-template-columns: minmax(0, 1fr) 76px;
+  grid-template-columns: minmax(0, 1fr) 64px;
   gap: 2px 6px;
   margin-bottom: 8px;
 }

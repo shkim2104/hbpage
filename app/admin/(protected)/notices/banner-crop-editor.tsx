@@ -180,7 +180,7 @@ function CropView({
                   onChange({ ...value, [slider.key]: Number(event.target.value) })
                 }
               />
-              <PercentInput
+              <NumberInput
                 label={`${label} ${slider.label} 숫자`}
                 min={slider.min}
                 max={slider.max}
@@ -203,7 +203,7 @@ function CropView({
  * 그래서 적는 동안의 글자는 draft에 따로 두고, 범위 안의 숫자가 되면 바로 사진에 반영한다.
  * 칸을 떠나거나 Enter를 누르면 범위를 벗어난 숫자는 가장 가까운 값으로 고치고, 빈칸은 원래 값으로 돌린다.
  */
-function PercentInput(props: {
+function NumberInput(props: {
   label: string;
   min: number;
   max: number;
@@ -238,7 +238,6 @@ function PercentInput(props: {
         onBlur={finish}
         onKeyDown={(event) => event.key === "Enter" && finish()}
       />
-      <span aria-hidden="true">%</span>
     </span>
   );
 }
