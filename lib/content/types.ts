@@ -1,6 +1,8 @@
 export type Photo = { src: string; alt: string; position?: string };
 
-export type NoticeCategory = "공지" | "모집" | "경기" | "이벤트";
+/** 공지 분류. 바꾸려면 DB의 notices 표 category 조건도 새 마이그레이션으로 함께 바꾼다. */
+export const NOTICE_CATEGORIES = ["공지", "모집", "경기", "이벤트"] as const;
+export type NoticeCategory = (typeof NOTICE_CATEGORIES)[number];
 
 export type ArticleBlock =
   | { type: "paragraph"; text: string }
@@ -10,7 +12,6 @@ export type ArticleBlock =
 export type Fact = { label: string; value: string };
 
 export type Banner = {
-  /** 줄바꿈은 \n으로 적는다. */
   title: string;
   period: string;
   tabTitle: string;
@@ -32,7 +33,6 @@ export type Notice = NoticeSummary & {
   body: ArticleBlock[];
   /** 값이 있으면 글 아래에 지원하기 버튼을 넣는다. */
   applyDeadline: string | null;
-  banner: Banner | null;
 };
 
 export type BannerSlide = Banner & { noticeId: number; category: NoticeCategory };

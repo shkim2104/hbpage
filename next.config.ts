@@ -1,6 +1,20 @@
 import type { NextConfig } from "next";
 
+// 관리자가 올린 사진은 Supabase에 있다. 그 주소의 photos 버킷만 next/image가 불러오도록 허락한다.
+// 사진이 "hostname is not configured" 오류로 안 나오면 Vercel의 NEXT_PUBLIC_SUPABASE_URL을 확인한다.
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+
 const nextConfig: NextConfig = {
+  images: {
+    remotePatterns: supabaseUrl
+      ? [new URL("/storage/v1/object/public/photos/**", supabaseUrl)]
+      : [],
+  },
+  experimental: {
+    // 공지 저장 요청에는 사진이 함께 온다(최대 2MB로 줄여 보냄). 기본값 1MB로는 모자라 늘린다.
+    // Vercel이 받는 요청 크기가 4.5MB까지라서 이보다 크게 올려도 소용이 없다.
+    serverActions: { bodySizeLimit: "4mb" },
+  },
   async headers() {
     return [
       {

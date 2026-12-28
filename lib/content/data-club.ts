@@ -180,10 +180,11 @@ const game: Omit<Game, "id" | "noticeId"> = {
   venue: "구장 이름",
 };
 
-export const upcomingGames: Game[] = [8, 4, 4].map((noticeId, index) => ({
+export const upcomingGames: Game[] = [0, 1, 2].map((index) => ({
   ...game,
   id: index + 1,
-  noticeId,
+  // 임시 경기라 연결할 공지가 없다.
+  noticeId: null,
 }));
 
 export const gameResults: GameResult[] = (

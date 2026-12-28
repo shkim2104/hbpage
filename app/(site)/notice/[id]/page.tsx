@@ -10,6 +10,7 @@ import { formatDate } from "@/lib/format";
 
 type Props = { params: Promise<{ id: string }> };
 
+/** 이미 있는 공지는 배포할 때 미리 만들고, 그 뒤에 올린 공지는 처음 열 때 만든다. */
 export async function generateStaticParams() {
   return (await getNotices()).map(({ id }) => ({ id: String(id) }));
 }
@@ -31,6 +32,7 @@ export default async function NoticeDetailPage({ params }: Props) {
         meta={`${notice.author}, ${formatDate(notice.date)}`}
         photo={notice.photo}
         photoCaption={notice.photoCaption}
+        wholePhoto
         body={notice.body}
         listHref="/notice"
         neighbors={{ previous, next }}

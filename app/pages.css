@@ -64,6 +64,12 @@
 }
 
 .banner__text h2 {
+  /* 긴 제목은 사진 위까지 퍼지지 않게 세 줄까지만 보인다. */
+  display: -webkit-box;
+  max-width: 11em;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
   margin-top: 22px;
   font-size: clamp(42px, 4.87vw, 70px);
   line-height: 1.2;
@@ -128,6 +134,11 @@
   height: 60px;
   border: 1px solid rgb(255 255 255 / 0.7);
   font-weight: 700;
+}
+
+.banner__stepper[hidden],
+.banner-tabs[hidden] {
+  display: none;
 }
 
 .banner__stepper button,
@@ -1158,7 +1169,19 @@
   line-height: 1.65;
 }
 
+/* 자르지 않고 보여 주는 사진. 아주 긴 포스터도 한 화면을 크게 넘지 않게 한다. */
+.article__whole-photo {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 1100px;
+  margin: 36px auto 0;
+}
+
 .article__body p {
+  /* 관리자가 문단 안에서 바꾼 줄을 그대로 보여 준다. */
+  white-space: pre-line;
   color: var(--body);
   font-size: 18px;
   line-height: 1.85;

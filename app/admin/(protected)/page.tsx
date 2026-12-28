@@ -67,7 +67,7 @@ export default async function AdminHomePage() {
     <>
       <AdminHead title="관리자 홈" />
       <PreviewNotice>
-        지원서 수와 최근 지원서는 실제 내용이고, 나머지는 아직 임시로 넣은 내용입니다.
+        지원서와 배너에 나오는 공지 수는 실제 내용이고, 나머지는 아직 임시로 넣은 내용입니다.
       </PreviewNotice>
       <ul className="summary-cards">
         {summary.map((item) => (

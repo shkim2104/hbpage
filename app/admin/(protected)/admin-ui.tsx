@@ -69,6 +69,28 @@ export function Switch({ label, checked }: { label: string; checked: boolean }) 
   );
 }
 
+/** 실제로 켜고 끄는 스위치. 값은 부르는 쪽이 가지고 있고, name을 주면 form과 함께 전송된다. */
+export function LiveSwitch(props: {
+  label: string;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  disabled?: boolean;
+  name?: string;
+}) {
+  return (
+    <input
+      type="checkbox"
+      role="switch"
+      className="switch"
+      aria-label={props.label}
+      name={props.name}
+      checked={props.checked}
+      disabled={props.disabled}
+      onChange={(event) => props.onChange(event.target.checked)}
+    />
+  );
+}
+
 /** 저장 기능이 생기기 전까지 눌리지 않는 수정, 삭제 */
 export function RowActions({
   target,

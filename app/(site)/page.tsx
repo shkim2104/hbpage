@@ -166,6 +166,7 @@ export default async function HomePage() {
                   </li>
                 ))}
               </ul>
+              {notices.length === 0 && <p>아직 올린 공지가 없습니다</p>}
             </div>
           </div>
         </div>

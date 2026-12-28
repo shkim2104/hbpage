@@ -12,10 +12,8 @@ import {
   usePages,
 } from "@/components/list-controls";
 import { CategoryTag } from "@/components/ui";
-import type { NoticeCategory, NoticeSummary } from "@/lib/content/types";
+import { NOTICE_CATEGORIES, type NoticeSummary } from "@/lib/content/types";
 import { formatDate } from "@/lib/format";
-
-const CATEGORIES: NoticeCategory[] = ["공지", "모집", "경기", "이벤트"];
 
 export function NoticeList({ notices }: { notices: NoticeSummary[] }) {
   const [category, setCategory] = useState(ALL);
@@ -43,7 +41,7 @@ export function NoticeList({ notices }: { notices: NoticeSummary[] }) {
     <div id="search" className="notice-list">
       <FilterBar
         label="공지 분류"
-        options={CATEGORIES}
+        options={NOTICE_CATEGORIES}
         value={category}
         onChange={(value) => {
           setCategory(value);
@@ -89,7 +87,11 @@ export function NoticeList({ notices }: { notices: NoticeSummary[] }) {
           ))}
         </tbody>
       </table>
-      {pageItems.length === 0 && <EmptyMessage>조건에 맞는 공지가 없습니다</EmptyMessage>}
+      {pageItems.length === 0 && (
+        <EmptyMessage>
+          {notices.length === 0 ? "아직 올린 공지가 없습니다" : "조건에 맞는 공지가 없습니다"}
+        </EmptyMessage>
+      )}
       <Pagination page={page} pageCount={pageCount} onChange={setPage} />
     </div>
   );

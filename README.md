@@ -2,34 +2,54 @@
 
 Next.js, Supabase, Vercel로 만든 동아리 홈페이지입니다. 화면의 숫자, 일정, 이름, 문구는 아직 임시로 넣은 내용입니다.
 
-| 주소                                                                                                           | 내용                                                                                                     |
-| -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `/`                                                                                                            | 메인 화면                                                                                                |
-| `/about/greeting`, `/about/history`, `/about/place`                                                            | 동아리 소개: 인사말, 연혁, 연습 장소                                                                     |
-| `/activity/meeting`, `/activity/practice`, `/activity/assembly`, `/activity/gallery`                           | 활동: 정기 모임, 평일 연습, 개강·종강 총회, 갤러리                                                       |
-| `/game/schedule`, `/game/result`                                                                               | 경기: 경기 일정, 경기 결과                                                                               |
-| `/team/player`, `/team/officer`                                                                                | 선수단: 선수 소개, 역대 임원진                                                                           |
-| `/notice`, `/notice/번호`, `/news`, `/news/번호`                                                               | 공지: 공지사항, 활동 소식                                                                                |
-| `/info/faq`, `/info/contact`                                                                                   | 안내: 자주 묻는 질문, 문의하기(화면만)                                                                   |
-| `/apply`                                                                                                       | 신입 부원 지원서. 로그인 없이 제출합니다.                                                                |
-| `/login`                                                                                                       | 회원과 임원진 로그인. 임원진은 `/admin`으로, 회원은 메인으로 갑니다. `/admin/login`도 여기로 넘어갑니다. |
-| `/signup`                                                                                                      | 회원가입. 확인 메일의 링크는 `/auth/confirm`으로 돌아옵니다.                                             |
-| `/account`                                                                                                     | 내 정보, 로그아웃, 회원 탈퇴                                                                             |
-| `/privacy`                                                                                                     | 개인정보 처리방침                                                                                        |
-| `/admin`                                                                                                       | 관리자 홈. `admins`에 등록된 계정만 들어갑니다.                                                          |
-| `/admin/members`                                                                                               | 회원 목록을 보고 관리자 권한을 주거나 뺍니다.                                                            |
-| `/admin/recruitments`                                                                                          | 모집을 만들고, 지원서를 심사하고, 엑셀용 CSV를 받습니다.                                                 |
-| `/admin/notices`, `schedule`, `results`, `news`, `gallery`, `players`, `officers`, `pages`, `faq`, `inquiries` | 나머지 관리자 화면. 아직 화면만 있고 저장되지 않습니다.                                                  |
-| `/api/session`                                                                                                 | 로그인한 본인의 이름과 관리자 여부를 알려 줍니다. 상단 메뉴를 띄울 때 씁니다.                            |
-| `/api/cron`                                                                                                    | 무료 DB가 멈추지 않도록 매일 한 번 조회합니다.                                                           |
+| 주소                                                                                                | 내용                                                                                                     |
+| --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `/`                                                                                                 | 메인 화면                                                                                                |
+| `/about/greeting`, `/about/history`, `/about/place`                                                 | 동아리 소개: 인사말, 연혁, 연습 장소                                                                     |
+| `/activity/meeting`, `/activity/practice`, `/activity/assembly`, `/activity/gallery`                | 활동: 정기 모임, 평일 연습, 개강·종강 총회, 갤러리                                                       |
+| `/game/schedule`, `/game/result`                                                                    | 경기: 경기 일정, 경기 결과                                                                               |
+| `/team/player`, `/team/officer`                                                                     | 선수단: 선수 소개, 역대 임원진                                                                           |
+| `/notice`, `/notice/번호`, `/news`, `/news/번호`                                                    | 공지: 공지사항, 활동 소식                                                                                |
+| `/info/faq`, `/info/contact`                                                                        | 안내: 자주 묻는 질문, 문의하기(화면만)                                                                   |
+| `/apply`                                                                                            | 신입 부원 지원서. 로그인 없이 제출합니다.                                                                |
+| `/login`                                                                                            | 회원과 임원진 로그인. 임원진은 `/admin`으로, 회원은 메인으로 갑니다. `/admin/login`도 여기로 넘어갑니다. |
+| `/signup`                                                                                           | 회원가입. 확인 메일의 링크는 `/auth/confirm`으로 돌아옵니다.                                             |
+| `/account`                                                                                          | 내 정보, 로그아웃, 회원 탈퇴                                                                             |
+| `/privacy`                                                                                          | 개인정보 처리방침                                                                                        |
+| `/admin`                                                                                            | 관리자 홈. `admins`에 등록된 계정만 들어갑니다.                                                          |
+| `/admin/members`                                                                                    | 회원 목록을 보고 관리자 권한을 주거나 뺍니다.                                                            |
+| `/admin/recruitments`                                                                               | 모집을 만들고, 지원서를 심사하고, 엑셀용 CSV를 받습니다.                                                 |
+| `/admin/notices`                                                                                    | 공지를 쓰고 고치고, 메인 배너에 띄우고 순서를 정합니다.                                                  |
+| `/admin/schedule`, `results`, `news`, `gallery`, `players`, `officers`, `pages`, `faq`, `inquiries` | 나머지 관리자 화면. 아직 화면만 있고 저장되지 않습니다.                                                  |
+| `/api/session`                                                                                      | 로그인한 본인의 이름과 관리자 여부를 알려 줍니다. 상단 메뉴를 띄울 때 씁니다.                            |
+| `/api/cron`                                                                                         | 무료 DB가 멈추지 않도록 매일 한 번 조회합니다.                                                           |
 
 ## 내용과 메뉴 고치기
 
 - 로그인과 회원가입을 열거나 숨기는 값은 `lib/features.ts`에 있습니다. 지금은 둘 다 열려 있습니다.
 - 메뉴 구성과 각 묶음의 상단 이미지는 `lib/navigation.ts`에서 바꿉니다.
-- 공지, 경기, 선수, 연혁 같은 내용은 `lib/content/`의 `data-*.ts`에 모여 있습니다. 화면은 `lib/content/index.ts`의 함수만 부르므로, 나중에 DB로 옮길 때 이 함수 안쪽만 바꾸면 됩니다.
+- 공지와 배너는 관리자 화면에서 올립니다. 코드는 아래 "공지와 배너가 움직이는 순서"를 보세요.
+- 활동 소식, 경기, 선수, 연혁 같은 내용은 `lib/content/`의 `data-*.ts`에 모여 있습니다. 화면은 `lib/content/index.ts`의 함수만 부르므로, 나중에 DB로 옮길 때 이 함수 안쪽만 바꾸면 됩니다.
 - 관리자 화면에만 쓰는 임시 내용은 `lib/content/admin.ts`에 있습니다.
 - 색과 공통 요소는 `app/globals.css`, 상단과 하단은 `app/site.css`, 공개 화면은 `app/pages.css`, 관리자 화면은 `app/admin/admin.css`에 있습니다.
+
+## 공지와 배너가 움직이는 순서
+
+1. 관리자가 `/admin/notices`에서 글을 저장합니다. 사진은 브라우저가 먼저 줄입니다(`lib/resize-image.ts`).
+2. `app/admin/(protected)/notices/actions.ts`가 권한과 입력값을 확인하고, 사진은 Storage의 `photos` 버킷에(`lib/photos.ts`), 글은 `notices` 표에 저장합니다.
+3. 저장이 끝나면 방문자 화면을 새로 만듭니다. 메인 배너, 공지사항, 공지 상세가 `lib/notices.ts`로 같은 표를 읽습니다.
+
+| 이런 일이 생기면              | 여기를 봅니다                                                                                    |
+| ----------------------------- | ------------------------------------------------------------------------------------------------ |
+| 저장하지 못했다는 안내가 뜬다 | Vercel의 Logs에서 `[공지` 또는 `[사진`으로 시작하는 줄                                           |
+| 공지가 모두 사라졌다          | Vercel의 Logs에서 `[공지 읽기]`. 표가 없으면 `supabase/migrations/`를 실행합니다                 |
+| 사진만 보이지 않는다          | `next.config.ts`의 사진 주소 허용과 Vercel의 `NEXT_PUBLIC_SUPABASE_URL`                          |
+| 본문 모양이 이상하다          | `lib/notice-body.ts`                                                                             |
+| 배너가 나오지 않는다          | 글이 임시 저장인지, "배너에 보일 마지막 날"이 지났는지. 조건은 `lib/notices.ts`의 `isBannerLive` |
+
+## 기능을 추가할 때
+
+기능마다 최신 `main`에서 `feature/이름` 브랜치를 새로 만들고, 확인이 끝나면 `main`에 합칩니다. `main`에 합치면 정식 홈페이지에 바로 배포됩니다. 코드에는 무엇을 어떤 순서로 하는지와 오류가 나면 볼 곳을 주석으로 적습니다.
 
 ## 처음 배포하기
 
