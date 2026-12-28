@@ -107,6 +107,14 @@ export function NoticeForm({
 
   return (
     <form
+      onKeyDown={(event) => {
+        // 입력칸에서 Enter를 누르면 브라우저가 첫 단추인 "임시 저장"을 누른 것으로 처리해,
+        // 올려 둔 공지가 내려갈 수 있다. 저장은 단추를 직접 누를 때만 한다.
+        const { target } = event;
+        if (event.key === "Enter" && target instanceof HTMLInputElement && target.type !== "file") {
+          event.preventDefault();
+        }
+      }}
       onSubmit={(event) => {
         event.preventDefault();
         // 누른 단추(submitter)의 intent 값으로 올리기와 임시 저장을 구분한다.

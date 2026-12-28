@@ -24,7 +24,7 @@ const clamp = (value: number, min: number, max: number) => Math.min(max, Math.ma
 /**
  * 메인 배너 미리보기. 올린 사진이 있으면 PC와 휴대폰에서 보일 크기와 위치를 맞춘다.
  *
- * 맞추는 방법은 두 가지이고 같은 값을 바꾼다: 미리보기를 끌거나, 아래 막대를 움직인다.
+ * 맞추는 방법은 세 가지이고 같은 값을 바꾼다: 미리보기를 끌거나, 막대를 움직이거나, 숫자를 적는다.
  * 값은 공지 쓰기 화면(notice-form.tsx)이 들고 있다가 저장할 때 함께 보낸다.
  */
 export function BannerCropEditor(props: {
@@ -167,8 +167,8 @@ function CropView({
       {photoRatio && (
         <div className="crop-view__sliders">
           {sliders.map((slider) => (
-            <label key={slider.key}>
-              <span>{slider.label}</span>
+            <div key={slider.key} className="crop-slider">
+              <span aria-hidden="true">{slider.label}</span>
               <input
                 type="range"
                 aria-label={`${label} ${slider.label}`}
@@ -180,10 +180,64 @@ function CropView({
                   onChange({ ...value, [slider.key]: Number(event.target.value) })
                 }
               />
-            </label>
+              <PercentInput
+                label={`${label} ${slider.label} 숫자`}
+                min={slider.min}
+                max={slider.max}
+                value={value[slider.key]}
+                disabled={slider.disabled}
+                onChange={(next) => onChange({ ...value, [slider.key]: next })}
+              />
+              <span aria-hidden="true">%</span>
+            </div>
           ))}
         </div>
       )}
     </section>
+  );
+}
+
+/**
+ * 막대 옆의 숫자칸.
+ *
+ * 150을 적으려면 1, 15를 거치는데, 그때마다 범위(100~200)에 맞추면 숫자를 적을 수 없다.
+ * 그래서 적는 동안의 글자는 draft에 따로 두고, 범위 안의 숫자가 되면 바로 사진에 반영한다.
+ * 칸을 떠나거나 Enter를 누르면 범위를 벗어난 숫자는 가장 가까운 값으로 고치고, 빈칸은 원래 값으로 돌린다.
+ */
+function PercentInput(props: {
+  label: string;
+  min: number;
+  max: number;
+  value: number;
+  disabled: boolean;
+  onChange: (value: number) => void;
+}) {
+  const { min, max, value, onChange } = props;
+  /** null이면 적는 중이 아니므로 실제 값을 보여 준다. */
+  const [draft, setDraft] = useState<string | null>(null);
+
+  const finish = () => {
+    if (draft !== null && draft !== "") onChange(clamp(Math.round(Number(draft)), min, max));
+    setDraft(null);
+  };
+
+  return (
+    <input
+      type="number"
+      className="input"
+      aria-label={props.label}
+      min={min}
+      max={max}
+      value={draft ?? value}
+      disabled={props.disabled}
+      onChange={(event) => {
+        const text = event.target.value;
+        const next = Number(text);
+        setDraft(text);
+        if (text !== "" && Number.isInteger(next) && next >= min && next <= max) onChange(next);
+      }}
+      onBlur={finish}
+      onKeyDown={(event) => event.key === "Enter" && finish()}
+    />
   );
 }

@@ -624,19 +624,41 @@
   margin-top: 8px;
 }
 
-.crop-view__sliders label {
+.crop-slider {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
-  gap: 10px;
+  grid-template-columns: 48px minmax(0, 1fr) 68px auto;
+  gap: 8px;
   align-items: center;
-  min-height: 32px;
+  min-height: 44px;
   font-size: 15px;
   font-weight: 600;
 }
 
-.crop-view__sliders input {
+.crop-slider span {
+  white-space: nowrap;
+}
+
+.crop-slider input {
   width: 100%;
+  min-width: 0;
   accent-color: var(--blue);
+}
+
+.crop-slider .input {
+  height: 38px;
+  padding: 0 4px 0 10px;
+}
+
+/* 휴대폰 미리보기 옆은 좁아서 막대를 이름과 숫자칸 아래 줄에 둔다. */
+.crop-view--mobile .crop-slider {
+  grid-template-columns: minmax(0, 1fr) 62px auto;
+  gap: 2px 6px;
+  margin-bottom: 8px;
+}
+
+.crop-view--mobile .crop-slider input[type="range"] {
+  grid-row: 2;
+  grid-column: 1 / -1;
 }
 
 .banner-preview p {
@@ -1047,6 +1069,12 @@
 
   .banner-order .banner-preview {
     padding: 14px;
+  }
+
+  /* 숫자칸이 들어갈 자리를 남기려고 휴대폰 미리보기를 줄인다. */
+  .crop-view--mobile {
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 0 14px;
   }
 
   .banner-order strong {
