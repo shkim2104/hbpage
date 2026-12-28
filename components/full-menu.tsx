@@ -4,6 +4,7 @@ import Link from "next/link";
 import { loginEnabled } from "@/lib/features";
 import { sections, type PageLink } from "@/lib/navigation";
 import { ArrowIcon, CloseIcon } from "./icons";
+import { Logo } from "./logo";
 import type { Account } from "./use-account";
 
 export type RecruitCard = { title: string; period: string };
@@ -22,9 +23,7 @@ export function FullMenu(props: {
     <dialog ref={ref} className="full-menu" aria-labelledby="full-menu-title">
       <div className="container">
         <div className="full-menu__top">
-          <Link className="logo" href="/" onClick={close}>
-            한방스윙스
-          </Link>
+          <Logo onClick={close} />
           <button type="button" className="full-menu__close" onClick={close}>
             닫기
             <CloseIcon />

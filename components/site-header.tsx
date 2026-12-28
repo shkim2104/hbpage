@@ -8,6 +8,7 @@ import { loginEnabled } from "@/lib/features";
 import { findCurrent, sections } from "@/lib/navigation";
 import { FullMenu, type RecruitCard } from "./full-menu";
 import { MenuIcon, SearchIcon } from "./icons";
+import { Logo } from "./logo";
 import { useAccount } from "./use-account";
 
 export function SiteHeader({
@@ -53,9 +54,7 @@ export function SiteHeader({
         }}
       >
         <div className="container site-header__inner">
-          <Link className="logo" href="/">
-            한방스윙스
-          </Link>
+          <Logo />
 
           <nav
             ref={navRef}

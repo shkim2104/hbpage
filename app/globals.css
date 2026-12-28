@@ -138,6 +138,18 @@ main:focus {
   letter-spacing: -0.04em;
 }
 
+.logo--mark {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.logo--mark img {
+  width: auto;
+  height: 64px;
+}
+
 .skip-link {
   position: absolute;
   left: 12px;
@@ -578,6 +590,14 @@ fieldset:disabled .input {
 @media (max-width: 760px) {
   .logo {
     font-size: 22px;
+  }
+
+  .logo--mark {
+    gap: 8px;
+  }
+
+  .logo--mark img {
+    height: 48px;
   }
 
   .chip {
