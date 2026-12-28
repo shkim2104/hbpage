@@ -3,10 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
+import { DEFAULT_CROP, type BannerCrop } from "@/lib/banner-crop";
 import { NOTICE_CATEGORIES, type Banner, type NoticeCategory } from "@/lib/content/types";
 import { resizeImage } from "@/lib/resize-image";
 import { LiveSwitch, Panel } from "../admin-ui";
 import { saveNotice } from "./actions";
+import { BannerCropEditor } from "./banner-crop-editor";
 
 export type NoticeFormValues = {
   category: NoticeCategory;
@@ -14,6 +16,7 @@ export type NoticeFormValues = {
   body: string;
   noticeDate: string;
   photoUrl: string | null;
+  bannerCrop: BannerCrop;
   isPublished: boolean;
   isPinned: boolean;
   showApply: boolean;
@@ -61,6 +64,7 @@ export function NoticeForm({
   const [keepsOldPhoto, setKeepsOldPhoto] = useState(true);
   const [photoState, setPhotoState] = useState<"idle" | "working" | "dragging">("idle");
   const [photoError, setPhotoError] = useState("");
+  const [crop, setCrop] = useState(initial.bannerCrop);
   const photoUrl = photo?.url ?? (keepsOldPhoto ? initial.photoUrl : null);
 
   const bodyRef = useRef<HTMLTextAreaElement>(null);
@@ -78,6 +82,8 @@ export function NoticeForm({
     try {
       const file = await resizeImage(picked);
       setPhoto({ file, url: URL.createObjectURL(file) });
+      // 앞 사진에 맞춘 위치는 새 사진에 맞지 않으므로 처음으로 돌린다.
+      setCrop(DEFAULT_CROP);
     } catch (error) {
       setPhotoError(error instanceof Error ? error.message : "사진을 열지 못했습니다.");
     }
@@ -108,6 +114,7 @@ export function NoticeForm({
         const formData = new FormData(event.currentTarget, submitter);
         if (photo) formData.set("photo", photo.file);
         else if (!keepsOldPhoto) formData.set("remove_photo", "1");
+        formData.set("banner_crop", JSON.stringify(crop));
         startTransition(() => save(formData));
       }}
     >
@@ -304,19 +311,16 @@ export function NoticeForm({
               </label>
             </div>
             <p className="panel__note">비워 두면 스위치를 끌 때까지 나옵니다</p>
-            <h3 className="preview-title">미리보기</h3>
-            <div className="banner-preview banner-preview--large">
-              <Image
-                src={photoUrl ?? defaultImages[category].src}
-                alt=""
-                fill
-                sizes="440px"
-                unoptimized={photoUrl !== null}
-              />
-              <span className="pill">{category}</span>
-              <strong>{title || "제목"}</strong>
-              <p>{bannerText}</p>
-            </div>
+            <h3 className="preview-title">{photoUrl ? "배너 사진 크기와 위치" : "미리보기"}</h3>
+            <BannerCropEditor
+              photoUrl={photoUrl}
+              defaultImage={defaultImages[category]}
+              crop={crop}
+              onChange={setCrop}
+              category={category}
+              title={title}
+              text={bannerText}
+            />
           </Panel>
           <Panel>
             <p className="line line--first">

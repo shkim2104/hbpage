@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/admin";
+import { cropFromRow, cropToRow, DEFAULT_CROP, parseCrop } from "@/lib/banner-crop";
 import { NOTICE_CATEGORIES, type NoticeCategory } from "@/lib/content/types";
 import type { NoticeRow } from "@/lib/notices";
 import { removePhoto, uploadPhoto } from "@/lib/photos";
@@ -79,15 +80,17 @@ export async function saveNotice(
   const { supabase } = await requireAdmin();
   const values = readForm(formData);
   if (typeof values === "string") return { message: values };
+  const crop = parseCrop(String(formData.get("banner_crop") ?? ""));
+  if (!crop) return { message: "배너 사진의 크기와 위치를 다시 맞춰 주세요." };
 
-  // 지금 저장되어 있는 사진과 배너 상태. 지울 사진의 위치는 브라우저가 보낸 값이 아니라 DB에서 읽는다.
-  let current: Pick<NoticeRow, "photo_path" | "in_banner"> | null = null;
+  // 지금 저장되어 있는 글. 지울 사진의 위치는 브라우저가 보낸 값이 아니라 DB에서 읽는다.
+  let current: NoticeRow | null = null;
   if (id !== null) {
     const { data, error } = await supabase
       .from("notices")
-      .select("photo_path, in_banner")
+      .select("*")
       .eq("id", id)
-      .maybeSingle<Pick<NoticeRow, "photo_path" | "in_banner">>();
+      .maybeSingle<NoticeRow>();
     if (error) {
       console.error("[공지 저장] 기존 글 조회 실패", id, error.code, error.message);
       return { message: TRY_AGAIN };
@@ -107,8 +110,15 @@ export async function saveNotice(
   const oldPath = current?.photo_path ?? null;
   const photoPath = uploadedPath ?? (formData.get("remove_photo") === "1" ? null : oldPath);
 
+  // 사진 위치는 바뀌었을 때만 보낸다. 그 칸을 더하기 전의 DB에도 나머지는 저장할 수 있다.
+  // 사진이 없는 글은 기본값으로 되돌려, 나중에 넣는 사진이 예전 위치를 물려받지 않게 한다.
+  const cropRow = cropToRow(photoPath ? crop : DEFAULT_CROP);
+  const cropChanged =
+    JSON.stringify(cropRow) !== JSON.stringify(cropToRow(cropFromRow(current ?? {})));
+
   const row = {
     ...values,
+    ...(cropChanged && cropRow),
     photo_path: photoPath,
     // 배너에 새로 올리는 글은 0번, 곧 맨 앞에 둔다. 이미 배너에 있던 글은 정해 둔 순서를 지킨다.
     ...(values.in_banner && !current?.in_banner && { banner_position: 0 }),
@@ -120,6 +130,13 @@ export async function saveNotice(
   if (error) {
     console.error("[공지 저장] DB 오류", id, error.code, error.message);
     await removePhoto(supabase, uploadedPath);
+    // 없는 칸에 저장하려 했다. 20261229000000_banner_crop.sql을 아직 실행하지 않은 것이다.
+    if (error.code === "PGRST204" || error.code === "42703") {
+      return {
+        message:
+          "배너 사진의 크기와 위치를 저장할 칸이 DB에 아직 없습니다. '처음 크기와 위치로'를 누르면 나머지는 저장할 수 있습니다.",
+      };
+    }
     return { message: TRY_AGAIN };
   }
 

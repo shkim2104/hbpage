@@ -48,7 +48,7 @@ export default async function AdminNoticesPage() {
             id: row.id,
             category: row.category,
             title: row.title,
-            image: bannerImage(row.category, row.photo_path).src,
+            image: bannerImage(row).src,
           }))}
       />
     </>

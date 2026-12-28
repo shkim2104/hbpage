@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { CROP_COLUMNS, cropFromRow, croppedImage, type CropRow } from "./banner-crop";
 import type { Banner, BannerSlide, Notice, NoticeCategory, NoticeSummary } from "./content/types";
 import { getCurrentRecruitment } from "./current-recruitment";
 import { parseNoticeBody } from "./notice-body";
@@ -31,7 +32,8 @@ export type NoticeRow = {
   banner_text: string;
   banner_until: string | null;
   banner_position: number;
-};
+  // 배너 사진의 크기와 위치. 20261229000000_banner_crop.sql을 실행하기 전에는 없을 수 있다.
+} & Partial<CropRow>;
 
 /** 한국 시간으로 오늘("YYYY-MM-DD"). 서버 시계는 UTC라서 9시간을 더한다. */
 export const todayInKorea = () =>
@@ -57,12 +59,17 @@ export const DEFAULT_IMAGES: Record<NoticeCategory, Banner["image"]> = {
   이벤트: { src: "/images/wide.jpg", position: "72% 0", mobilePosition: "77% 0" },
 };
 
-export const bannerImage = (category: NoticeCategory, photoPath: string | null): Banner["image"] =>
-  photoPath
-    ? { src: photoUrl(photoPath), position: "center", mobilePosition: "center" }
-    : DEFAULT_IMAGES[category];
+export const bannerImage = (
+  row: Pick<NoticeRow, "category" | "photo_path"> & Partial<CropRow>,
+): Banner["image"] =>
+  row.photo_path
+    ? croppedImage(photoUrl(row.photo_path), cropFromRow(row))
+    : DEFAULT_IMAGES[row.category];
 
 type ListRow = Omit<NoticeRow, "body" | "show_apply">;
+
+const LIST_COLUMNS =
+  "id, category, title, notice_date, photo_path, is_published, is_pinned, in_banner, banner_text, banner_until, banner_position";
 
 /**
  * 올린 공지를 모두 읽는다. 본문은 길 수 있어 빼고 읽는다.
@@ -73,15 +80,21 @@ type ListRow = Omit<NoticeRow, "body" | "show_apply">;
  */
 const readPublished = cache(async (): Promise<ListRow[]> => {
   if (!isSupabaseConfigured) return [];
-  const { data, error } = await createPublicClient()
-    .from("notices")
-    .select(
-      "id, category, title, notice_date, photo_path, is_published, is_pinned, in_banner, banner_text, banner_until, banner_position",
-    )
-    .eq("is_published", true)
-    .order("notice_date", { ascending: false })
-    .order("id", { ascending: false })
-    .returns<ListRow[]>();
+  const read = (columns: string) =>
+    createPublicClient()
+      .from("notices")
+      .select(columns)
+      .eq("is_published", true)
+      .order("notice_date", { ascending: false })
+      .order("id", { ascending: false })
+      .returns<ListRow[]>();
+
+  let { data, error } = await read(`${LIST_COLUMNS}, ${CROP_COLUMNS}`);
+  // 42703: 칸이 없다. 사진 위치 칸을 더하기 전이면 그 칸만 빼고 읽어 사진을 가운데로 보여 준다.
+  if (error?.code === "42703") {
+    console.error("[공지 읽기] 배너 사진 칸이 없습니다. supabase/migrations를 실행하세요.");
+    ({ data, error } = await read(LIST_COLUMNS));
+  }
   if (error) {
     // PGRST205: 표가 없다. 마이그레이션을 실행하기 전에도 배포할 수 있게 공지가 없는 것으로 본다.
     if (error.code === "PGRST205") {
@@ -90,7 +103,7 @@ const readPublished = cache(async (): Promise<ListRow[]> => {
     }
     throw new Error(`공지 목록 조회 실패: ${error.code} ${error.message}`);
   }
-  return data;
+  return data ?? [];
 });
 
 const toSummary = (row: ListRow): NoticeSummary => ({
@@ -120,7 +133,7 @@ export async function getBannerSlides(): Promise<BannerSlide[]> {
       title: row.title,
       period: row.banner_text,
       tabTitle: row.title,
-      image: bannerImage(row.category, row.photo_path),
+      image: bannerImage(row),
     }));
 }
 

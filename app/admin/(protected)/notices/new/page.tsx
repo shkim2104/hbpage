@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/admin";
+import { DEFAULT_CROP } from "@/lib/banner-crop";
 import { DEFAULT_IMAGES, todayInKorea } from "@/lib/notices";
 import { NoticeForm } from "../notice-form";
 
@@ -17,6 +18,7 @@ export default async function NewNoticePage() {
         body: "",
         noticeDate: todayInKorea(),
         photoUrl: null,
+        bannerCrop: DEFAULT_CROP,
         isPublished: false,
         isPinned: false,
         showApply: false,

@@ -30,7 +30,7 @@
   inset: 0;
   opacity: 0;
   transform: scale(var(--scale));
-  transform-origin: 0 0;
+  transform-origin: var(--origin);
   transition: opacity 0.7s;
 }
 
@@ -1670,7 +1670,8 @@
   }
 
   .banner__image {
-    transform: none;
+    transform: scale(var(--mobile-scale));
+    transform-origin: var(--mobile-position);
   }
 
   .banner__image img {

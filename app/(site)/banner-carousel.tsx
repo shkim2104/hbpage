@@ -10,6 +10,7 @@ import {
   PauseIcon,
   PlayIcon,
 } from "@/components/icons";
+import { bannerImageStyle } from "@/lib/banner-crop";
 import type { BannerSlide } from "@/lib/content/types";
 
 const INTERVAL = 6000;
@@ -56,13 +57,7 @@ export function BannerCarousel({ slides }: { slides: BannerSlide[] }) {
           <div
             key={href}
             className={`banner__image ${i === index ? "is-shown" : ""}`}
-            style={
-              {
-                "--position": image.position,
-                "--mobile-position": image.mobilePosition,
-                "--scale": image.scale ?? 1,
-              } as React.CSSProperties
-            }
+            style={bannerImageStyle(image)}
           >
             <Image
               src={image.src}

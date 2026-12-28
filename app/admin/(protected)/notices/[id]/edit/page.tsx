@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/admin";
+import { cropFromRow } from "@/lib/banner-crop";
 import { DEFAULT_IMAGES, type NoticeRow } from "@/lib/notices";
 import { photoUrl } from "@/lib/photos";
 import { NoticeForm } from "../../notice-form";
@@ -32,6 +33,7 @@ export default async function EditNoticePage({ params }: { params: Promise<{ id:
         body: data.body,
         noticeDate: data.notice_date,
         photoUrl: data.photo_path && photoUrl(data.photo_path),
+        bannerCrop: cropFromRow(data),
         isPublished: data.is_published,
         isPinned: data.is_pinned,
         showApply: data.show_apply,

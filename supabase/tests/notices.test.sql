@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(17);
+select plan(20);
 
 insert into auth.users (id, email, raw_user_meta_data, email_confirmed_at) values
   ('00000000-0000-0000-0000-00000000000a', 'admin@example.com', '{}', now()),
@@ -22,6 +22,12 @@ select throws_ok($$insert into public.notices (category, title) values ('공지'
   '23514', null, '제목 없이 저장할 수 없다');
 select throws_ok($$insert into public.notices (category, title, photo_path) values ('공지', '글', 'https://example.com/a.jpg')$$,
   '23514', null, '사진은 보관함 안의 위치만 저장한다');
+select results_eq($$select banner_pc_x::int, banner_pc_zoom::int, banner_mobile_y::int from public.notices where title = '첫 글'$$,
+  $$values (50, 100, 50)$$, '배너 사진은 가운데, 100%로 시작한다');
+select lives_ok($$update public.notices set banner_pc_x = 0, banner_mobile_zoom = 200 where title = '첫 글'$$,
+  '관리자는 배너 사진의 크기와 위치를 바꾼다');
+select throws_ok($$update public.notices set banner_pc_zoom = 201 where title = '첫 글'$$,
+  '23514', null, '정해진 범위를 벗어난 크기는 저장할 수 없다');
 select lives_ok($$select public.set_banner_order(array(select id from public.notices where in_banner order by id desc))$$,
   '관리자는 배너 순서를 바꾼다');
 select results_eq($$select title from public.notices where in_banner order by banner_position$$,

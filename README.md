@@ -38,6 +38,7 @@ Next.js, Supabase, Vercel로 만든 동아리 홈페이지입니다. 화면의 �
 
 1. 관리자가 `/admin/notices`에서 글을 저장합니다. 사진은 브라우저가 먼저 줄입니다(`lib/resize-image.ts`).
 2. `app/admin/(protected)/notices/actions.ts`가 권한과 입력값을 확인하고, 사진은 Storage의 `photos` 버킷에(`lib/photos.ts`), 글은 `notices` 표에 저장합니다.
+   배너 사진은 자르지 않고, PC와 휴대폰에서 보일 크기와 위치를 숫자로 저장합니다(`lib/banner-crop.ts`).
 3. 저장이 끝나면 방문자 화면을 새로 만듭니다. 메인 배너, 공지사항, 공지 상세가 `lib/notices.ts`로 같은 표를 읽습니다.
 
 | 이런 일이 생기면              | 여기를 봅니다                                                                                    |
@@ -46,6 +47,7 @@ Next.js, Supabase, Vercel로 만든 동아리 홈페이지입니다. 화면의 �
 | 공지가 모두 사라졌다          | Vercel의 Logs에서 `[공지 읽기]`. 표가 없으면 `supabase/migrations/`를 실행합니다                 |
 | 사진만 보이지 않는다          | `next.config.ts`의 사진 주소 허용과 Vercel의 `NEXT_PUBLIC_SUPABASE_URL`                          |
 | 본문 모양이 이상하다          | `lib/notice-body.ts`                                                                             |
+| 배너 사진이 미리보기와 다르다 | `lib/banner-crop.ts`, `pages.css`의 `.banner__image`, `admin.css`의 `.crop-frame__image`         |
 | 배너가 나오지 않는다          | 글이 임시 저장인지, "배너에 보일 마지막 날"이 지났는지. 조건은 `lib/notices.ts`의 `isBannerLive` |
 
 ## 기능을 추가할 때

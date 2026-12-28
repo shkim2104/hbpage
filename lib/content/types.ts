@@ -15,7 +15,16 @@ export type Banner = {
   title: string;
   period: string;
   tabTitle: string;
-  image: { src: string; position: string; mobilePosition: string; scale?: number };
+  /** 배너에서 사진이 보이는 크기와 위치. 값의 쓰임은 lib/banner-crop.ts에 있다. */
+  image: {
+    src: string;
+    position: string;
+    /** 키울 때 붙잡는 점. 없으면 왼쪽 위 */
+    origin?: string;
+    scale?: number;
+    mobilePosition: string;
+    mobileScale?: number;
+  };
 };
 
 export type NoticeSummary = {
