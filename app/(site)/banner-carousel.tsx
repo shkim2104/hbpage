@@ -13,12 +13,6 @@ import {
 import type { BannerSlide } from "@/lib/content/types";
 
 const INTERVAL = 6000;
-/** 배너가 없을 때 쓰는 사진의 위치와 확대. 값의 쓰임은 pages.css의 .banner__image에 있다. */
-const EMPTY_STYLE = {
-  "--position": "0 0",
-  "--mobile-position": "62% 0",
-  "--scale": 1.097,
-} as React.CSSProperties;
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
 function subscribeReducedMotion(onChange: () => void) {
@@ -27,6 +21,10 @@ function subscribeReducedMotion(onChange: () => void) {
   return () => query.removeEventListener("change", onChange);
 }
 
+/**
+ * 메인 맨 위에서 돌아가는 배너. 무엇을 보여 줄지는 app/(site)/page.tsx가 정해서 slides로 넘긴다.
+ * INTERVAL마다 다음 배너로 넘어가고, 멈춤 단추나 아래 탭으로 직접 고를 수 있다.
+ */
 export function BannerCarousel({ slides }: { slides: BannerSlide[] }) {
   const [selected, setIndex] = useState(0);
   // 보는 사이에 배너가 줄어 번호가 끝을 넘으면 첫 배너를 보여 준다.
@@ -47,41 +45,16 @@ export function BannerCarousel({ slides }: { slides: BannerSlide[] }) {
     return () => clearTimeout(timer);
   }, [index, playing, slides.length]);
 
-  // 배너에 띄운 공지가 없으면 동아리 이름을 보여 준다.
-  if (slides.length === 0) {
-    return (
-      <section className="banner on-dark" aria-label="메인 배너">
-        <div className="banner__image is-shown" style={EMPTY_STYLE}>
-          <Image
-            src="/images/hero.jpg"
-            alt=""
-            fill
-            sizes="(max-width: 760px) 200vw, 110vw"
-            preload
-          />
-        </div>
-        <div className="container banner__content">
-          <div className="banner__text">
-            <h2>한방스윙스</h2>
-            <p>한동대학교 야구 동아리</p>
-          </div>
-          <Link className="banner__link" href="/about/greeting">
-            동아리 소개
-            <ArrowIcon />
-          </Link>
-        </div>
-      </section>
-    );
-  }
+  if (slides.length === 0) return null;
   const slide = slides[index];
   const move = (step: number) => setIndex((index + step + slides.length) % slides.length);
 
   return (
     <section aria-roledescription="캐러셀" aria-label="메인 배너">
       <div className="banner on-dark">
-        {slides.map(({ noticeId, image }, i) => (
+        {slides.map(({ href, image }, i) => (
           <div
-            key={noticeId}
+            key={href}
             className={`banner__image ${i === index ? "is-shown" : ""}`}
             style={
               {
@@ -101,15 +74,15 @@ export function BannerCarousel({ slides }: { slides: BannerSlide[] }) {
           </div>
         ))}
         <div className="container banner__content">
-          <div key={slide.noticeId} className="banner__text" aria-live={playing ? "off" : "polite"}>
+          <div key={slide.href} className="banner__text" aria-live={playing ? "off" : "polite"}>
             <span className="pill">{slide.category}</span>
             <h2>{slide.title}</h2>
             {/* 배너 글이 비어도 아래 단추와의 간격을 지킨다. */}
             <p>{slide.period || "\u00a0"}</p>
           </div>
           <div className="banner__controls">
-            {/* 링크 영역이 배너 전체를 덮어서 배너 어디를 눌러도 공지로 간다. */}
-            <Link className="banner__link" href={`/notice/${slide.noticeId}`}>
+            {/* 링크 영역이 배너 전체를 덮어서 배너 어디를 눌러도 이어진 화면으로 간다. */}
+            <Link className="banner__link" href={slide.href}>
               자세히 보기
               <ArrowIcon />
             </Link>
@@ -142,7 +115,7 @@ export function BannerCarousel({ slides }: { slides: BannerSlide[] }) {
         <div className="container">
           {slides.map((item, i) => (
             <button
-              key={item.noticeId}
+              key={item.href}
               type="button"
               aria-current={i === index ? "true" : undefined}
               onClick={() => setIndex(i)}

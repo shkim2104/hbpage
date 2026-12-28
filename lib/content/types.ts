@@ -35,7 +35,8 @@ export type Notice = NoticeSummary & {
   applyDeadline: string | null;
 };
 
-export type BannerSlide = Banner & { noticeId: number; category: NoticeCategory };
+/** href는 배너를 누르면 열리는 화면. 배너마다 달라야 한다(화면에서 배너를 구분하는 열쇠로도 쓴다). */
+export type BannerSlide = Banner & { href: string; category: NoticeCategory };
 
 export type NewsCategory = "경기" | "정기 모임" | "연습" | "총회";
 

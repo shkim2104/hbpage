@@ -29,6 +29,7 @@ Next.js, Supabase, Vercel로 만든 동아리 홈페이지입니다. 화면의 �
 - 로그인과 회원가입을 열거나 숨기는 값은 `lib/features.ts`에 있습니다. 지금은 둘 다 열려 있습니다.
 - 메뉴 구성과 각 묶음의 상단 이미지는 `lib/navigation.ts`에서 바꿉니다.
 - 공지와 배너는 관리자 화면에서 올립니다. 코드는 아래 "공지와 배너가 움직이는 순서"를 보세요.
+- 배너에 띄운 공지가 없을 때 나오는 예시 배너는 `lib/content/data-banners.ts`에 있습니다. 공지를 하나라도 띄우면 예시는 나오지 않습니다.
 - 활동 소식, 경기, 선수, 연혁 같은 내용은 `lib/content/`의 `data-*.ts`에 모여 있습니다. 화면은 `lib/content/index.ts`의 함수만 부르므로, 나중에 DB로 옮길 때 이 함수 안쪽만 바꾸면 됩니다.
 - 관리자 화면에만 쓰는 임시 내용은 `lib/content/admin.ts`에 있습니다.
 - 색과 공통 요소는 `app/globals.css`, 상단과 하단은 `app/site.css`, 공개 화면은 `app/pages.css`, 관리자 화면은 `app/admin/admin.css`에 있습니다.

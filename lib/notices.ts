@@ -108,13 +108,14 @@ export async function getNotices(): Promise<NoticeSummary[]> {
   return rows.map(toSummary).sort((a, b) => Number(b.pinned) - Number(a.pinned));
 }
 
+/** 관리자가 띄운 배너만 돌려준다. 하나도 없을 때의 예시 배너는 메인 화면에서만 채운다. */
 export async function getBannerSlides(): Promise<BannerSlide[]> {
   const rows = await readPublished();
   return rows
     .filter(isBannerLive)
     .sort(compareBanner)
     .map((row) => ({
-      noticeId: row.id,
+      href: `/notice/${row.id}`,
       category: row.category,
       title: row.title,
       period: row.banner_text,

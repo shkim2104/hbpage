@@ -9,6 +9,7 @@ import {
   getGameResults,
   getNotices,
   getUpcomingGames,
+  sampleBanners,
 } from "@/lib/content";
 import { formatDate, formatMonthDay } from "@/lib/format";
 import { BannerCarousel } from "./banner-carousel";
@@ -47,7 +48,8 @@ export default async function HomePage() {
   return (
     <main id="main" tabIndex={-1}>
       <h1 className="sr-only">한방스윙스</h1>
-      <BannerCarousel slides={slides} />
+      {/* 관리자가 띄운 배너가 없으면 예시 배너를 보여 준다. */}
+      <BannerCarousel slides={slides.length > 0 ? slides : sampleBanners} />
 
       <section className="activity-cards on-dark" aria-label="활동">
         {activities.map((activity) => (

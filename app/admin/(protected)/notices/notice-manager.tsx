@@ -86,7 +86,7 @@ export function NoticeManager({
       <Panel title="메인 배너 순서">
         {banners.length === 0 ? (
           <p className="panel__note">
-            배너에 나오는 공지가 없어 메인에는 동아리 이름이 보입니다. 아래 목록에서 &quot;배너에
+            배너에 나오는 공지가 없어 메인에는 예시 배너가 보입니다. 아래 목록에서 &quot;배너에
             표시&quot;를 켜 주세요.
           </p>
         ) : (

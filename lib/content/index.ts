@@ -8,6 +8,7 @@ import { news } from "./data-news";
 import type { News } from "./types";
 
 export type * from "./types";
+export { sampleBanners } from "./data-banners";
 export { getBannerSlides, getNotice, getNotices } from "../notices";
 
 type Neighbor = { id: number; title: string; date: string } | null;
