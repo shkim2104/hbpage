@@ -125,39 +125,57 @@ export function DropZone({ title, hint }: { title: string; hint: string }) {
   );
 }
 
-export function TextField(props: {
+/** 이름이 붙은 입력칸. label, optional, full 말고는 모두 input에 그대로 넘긴다. */
+export function TextField({
+  label,
+  optional,
+  full,
+  ...input
+}: {
   label: string;
-  defaultValue?: string;
-  placeholder?: string;
   optional?: boolean;
   full?: boolean;
-}) {
+} & React.ComponentProps<"input">) {
   return (
-    <label className={`field ${props.full ? "is-full" : ""}`}>
+    <label className={`field ${full ? "is-full" : ""}`}>
       <span className="field__label">
-        {props.label}
-        {props.optional && <span className="field__optional">선택</span>}
+        {label}
+        {optional && <span className="field__optional">선택</span>}
       </span>
-      <input className="input" defaultValue={props.defaultValue} placeholder={props.placeholder} />
+      <input className="input" {...input} />
     </label>
   );
 }
 
-export function SelectField(props: {
+export function SelectField({
+  label,
+  options,
+  full,
+  ...select
+}: {
   label: string;
   options: readonly string[];
-  defaultValue?: string;
   full?: boolean;
-}) {
+} & React.ComponentProps<"select">) {
   return (
-    <label className={`field ${props.full ? "is-full" : ""}`}>
-      <span className="field__label">{props.label}</span>
-      <select className="input" defaultValue={props.defaultValue}>
-        {props.options.map((option) => (
+    <label className={`field ${full ? "is-full" : ""}`}>
+      <span className="field__label">{label}</span>
+      <select className="input" {...select}>
+        {options.map((option) => (
           <option key={option}>{option}</option>
         ))}
       </select>
     </label>
+  );
+}
+
+/** 저장하지 못했을 때의 안내. 내용이 없으면 아무것도 그리지 않는다. */
+export function FormError({ children }: { children: string }) {
+  if (!children) return null;
+  return (
+    <p className="form-error admin-notice" role="alert">
+      {children}
+    </p>
   );
 }
 

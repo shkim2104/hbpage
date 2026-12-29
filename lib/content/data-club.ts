@@ -3,20 +3,16 @@ import type {
   Contact,
   Faq,
   GalleryPhoto,
-  Game,
-  GameResult,
   Greeting,
   HistoryYear,
   Meeting,
   OfficerTerm,
-  Outcome,
   Photo,
   Place,
   Player,
   Position,
   Practice,
   RelatedSite,
-  ScheduleEvent,
 } from "./types";
 
 // 시안의 임시 문구다. 실제 내용이 정해지면 DB로 옮긴다.
@@ -171,49 +167,6 @@ export const gallery: GalleryPhoto[] = (
   date: DATE,
   photo: image,
 }));
-
-const game: Omit<Game, "id" | "noticeId"> = {
-  date: DATE,
-  time: "00:00",
-  opponent: "상대팀 이름",
-  competition: "대회 이름",
-  venue: "구장 이름",
-};
-
-export const upcomingGames: Game[] = [0, 1, 2].map((index) => ({
-  ...game,
-  id: index + 1,
-  // 임시 경기라 연결할 공지가 없다.
-  noticeId: null,
-}));
-
-export const gameResults: GameResult[] = (
-  ["승", "패", "승", "무", "승", "패", "승", "승"] as Outcome[]
-).map((outcome, index) => ({
-  ...game,
-  id: 100 + index,
-  noticeId: null,
-  score: { us: 0, them: 0 },
-  outcome,
-  scoreditUrl: null,
-}));
-
-/** 달력이 움직이는 것을 볼 수 있게 이번 달의 시안 날짜(7, 13, 21, 27일)에 임시 일정을 둔다. */
-export function placeholderSchedule(month: string): ScheduleEvent[] {
-  const meetingEvent = { kind: "모임", title: "정기 모임", venue: "연습장 이름" } as const;
-  const gameEvent = { kind: "경기", title: "상대팀 이름", venue: "구장 이름" } as const;
-  return [
-    { ...gameEvent, day: "07" },
-    { ...meetingEvent, day: "13" },
-    { ...gameEvent, day: "21" },
-    { ...meetingEvent, day: "27" },
-  ].map(({ day, ...event }, index) => ({
-    ...event,
-    id: index + 1,
-    date: `${month}-${day}`,
-    time: "00:00",
-  }));
-}
 
 export const players: Player[] = (
   ["투수", "투수", "포수", "내야수", "내야수", "내야수", "외야수", "외야수"] as Position[]

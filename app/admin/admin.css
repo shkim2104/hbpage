@@ -354,6 +354,12 @@
   font-size: 16px;
 }
 
+.form-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .row-actions {
   display: inline-flex;
   gap: 14px;

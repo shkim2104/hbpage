@@ -65,12 +65,11 @@ export type Outcome = "승" | "패" | "무";
 export type Game = {
   id: number;
   date: string;
+  /** 정하지 않았으면 빈 글자. 장소와 대회 이름도 그렇다. */
   time: string;
   opponent: string;
   competition: string;
   venue: string;
-  /** 경기를 안내하는 공지 */
-  noticeId: number | null;
 };
 
 export type GameResult = Game & {
@@ -79,7 +78,9 @@ export type GameResult = Game & {
   scoreditUrl: string | null;
 };
 
-export type ScheduleKind = "경기" | "모임" | "연습";
+/** 일정 종류. 바꾸려면 DB의 events 표 kind 조건도 새 마이그레이션으로 함께 바꾼다. */
+export const SCHEDULE_KINDS = ["경기", "모임", "연습"] as const;
+export type ScheduleKind = (typeof SCHEDULE_KINDS)[number];
 
 export type ScheduleEvent = {
   id: number;
