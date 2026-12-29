@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import {
   ALL,
@@ -11,75 +10,35 @@ import {
   YearSelect,
   yearsOf,
 } from "@/components/list-controls";
-import { Photo } from "@/components/photo";
 import { PostDay } from "@/components/post-day";
 import { GALLERY_CATEGORIES, postTitle, type GalleryPost } from "@/lib/content/types";
+import { PhotoSlider } from "./photo-slider";
 import { PhotoViewer } from "./photo-viewer";
 
 /**
  * 갤러리 연표. 가운데 실밥을 따라 게시물이 날짜순으로 좌우에 번갈아 놓인다.
  * 좌우 배치와 실밥 그림은 모두 CSS가 한다(app/pages.css의 .seam).
  *
- * 누르면 달라지는 순서
- *   1. 접힌 게시물의 대표 사진을 누르면 그 자리에서 글과 나머지 사진이 펼쳐진다.
- *   2. 펼친 뒤에 사진을 누르면 잘리지 않은 전체 사진을 크게 본다(photo-viewer.tsx).
- *   글도 없고 사진도 한 장이면 펼칠 것이 없으므로 처음부터 2번으로 간다.
+ * 사진이 여러 장이면 사진 칸 안에서 화살표로 넘기고(photo-slider.tsx),
+ * 사진을 누르면 잘리지 않은 전체 사진을 크게 본다(photo-viewer.tsx).
  */
 const PAGE_SIZE = 12;
 
 function Stop({ post }: { post: GalleryPost }) {
-  const [unfolded, setUnfolded] = useState(false);
   // 크게 보고 있는 사진의 순서. 닫혀 있으면 null
   const [viewing, setViewing] = useState<number | null>(null);
-  const title = postTitle(post);
-  const count = post.photos.length;
-  const foldable = count > 1 || post.body !== "";
-  const open = unfolded || !foldable;
 
   return (
     <li>
       <PostDay date={post.date} category={post.category} />
-      <button
-        type="button"
-        className="seam__cover"
-        aria-label={open ? `${title} 1번째 사진 크게 보기` : `${title} 펼치기, 사진 ${count}장`}
-        onClick={() => (open ? setViewing(0) : setUnfolded(true))}
-      >
-        <Photo
-          photo={{ src: post.photos[0].src, alt: "" }}
-          sizes="(max-width: 760px) 82vw, 560px"
-        />
-      </button>
-      <h2>{title}</h2>
-      {unfolded && post.body && <p className="seam__body">{post.body}</p>}
-      {unfolded && count > 1 && (
-        <ul className="seam__strip" aria-label="나머지 사진">
-          {post.photos.slice(1).map((photo, position) => (
-            <li key={photo.path}>
-              <button
-                type="button"
-                aria-label={`${position + 2}번째 사진 크게 보기`}
-                onClick={() => setViewing(position + 1)}
-              >
-                <Image src={photo.src} alt="" fill sizes="(max-width: 760px) 82vw, 560px" />
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-      {unfolded && count > 2 && (
-        <p className="seam__hint">옆으로 넘기면 {count - 1}장을 모두 볼 수 있습니다</p>
-      )}
-      {foldable && (
-        <button
-          type="button"
-          className="seam__toggle"
-          aria-expanded={unfolded}
-          onClick={() => setUnfolded(!unfolded)}
-        >
-          {unfolded ? "접기" : `사진 ${count}장 펼치기`}
-        </button>
-      )}
+      <PhotoSlider
+        post={post}
+        sizes="(max-width: 760px) 82vw, 560px"
+        className="seam__photos"
+        onSelect={setViewing}
+      />
+      <h2>{postTitle(post)}</h2>
+      {post.body && <p className="seam__body">{post.body}</p>}
       {viewing !== null && (
         <PhotoViewer post={post} start={viewing} onClose={() => setViewing(null)} />
       )}
