@@ -820,10 +820,6 @@
  * 갤러리 연표. 실밥 그림(seam.svg)을 가운데에 세로로 반복해 깔고, 게시물을 좌우로 번갈아 놓는다.
  * 짝수 번째는 오른쪽으로 밀고, 아래 여백을 음수로 주어 앞 게시물의 옆자리로 끌어올린다.
  */
-body:has(.seam) {
-  background: #f7f4ee;
-}
-
 .seam {
   padding: 24px 0 40px;
   background: url("/images/seam.svg") center top / 112px 1200px repeat-y;
