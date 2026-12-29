@@ -1,6 +1,6 @@
 /**
  * 화면이 내용을 가져오는 유일한 통로.
- * 공지와 배너(lib/notices.ts), 경기(lib/games.ts)는 DB에서 읽고, 나머지는 아직 임시 데이터 파일을 돌려준다.
+ * 공지와 배너(lib/notices.ts), 경기(lib/games.ts), 선수(lib/players.ts)는 DB에서 읽고, 나머지는 아직 임시 데이터 파일을 돌려준다.
  * 나머지도 DB로 옮길 때 이 함수들의 안쪽만 바꾸면 된다.
  */
 import { todayInKorea } from "../dates";
@@ -12,6 +12,7 @@ export type * from "./types";
 export { sampleBanners } from "./data-banners";
 export { getGameResults, getScheduleEvents, getUpcomingGames } from "../games";
 export { getBannerSlides, getNotice, getNotices } from "../notices";
+export { getPlayers } from "../players";
 
 type Neighbor = { id: number; title: string; date: string } | null;
 export type WithNeighbors<T> = { item: T; previous: Neighbor; next: Neighbor };
@@ -46,10 +47,6 @@ export async function getFeaturedNews(): Promise<News[]> {
 /** 한국 시간으로 이번 달("YYYY-MM") */
 export async function getCurrentMonth() {
   return todayInKorea().slice(0, 7);
-}
-
-export async function getPlayers() {
-  return club.players;
 }
 
 /** 첫 번째가 지금 임원진이다. */

@@ -7,18 +7,18 @@
  *
  * 알고리즘
  *   1. 사진을 읽는다. 휴대폰을 돌려 찍은 방향도 이때 바로잡힌다.
- *   2. 긴 변이 MAX_EDGE보다 길면 비율을 지키며 줄인다. 작은 사진은 키우지 않는다.
+ *   2. 긴 변이 maxEdge보다 길면 비율을 지키며 줄인다. 작은 사진은 키우지 않는다.
  *   3. 흰 바탕에 그린다. JPG에는 투명이 없어 PNG의 투명한 곳이 검게 나오는 것을 막는다.
  *   4. 화질을 낮춰 가며 MAX_BYTES 이하가 되는 첫 결과를 쓴다.
  *
  * 실패하면 사용자에게 그대로 보여 줄 수 있는 문장을 담아 Error를 던진다.
  */
-const MAX_EDGE = 2000;
+const DEFAULT_MAX_EDGE = 2000;
 /** 서버의 한도(lib/photos.ts의 MAX_PHOTO_BYTES)보다 작아야 한다. */
 const MAX_BYTES = 2 * 1024 * 1024;
 const QUALITIES = [0.85, 0.7, 0.5];
 
-export async function resizeImage(file: File): Promise<File> {
+export async function resizeImage(file: File, maxEdge = DEFAULT_MAX_EDGE): Promise<File> {
   let bitmap: ImageBitmap;
   try {
     bitmap = await createImageBitmap(file);
@@ -27,7 +27,7 @@ export async function resizeImage(file: File): Promise<File> {
     throw new Error("이 파일은 열 수 없습니다. JPG 또는 PNG 사진을 골라 주세요.");
   }
 
-  const scale = Math.min(1, MAX_EDGE / Math.max(bitmap.width, bitmap.height));
+  const scale = Math.min(1, maxEdge / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement("canvas");
   canvas.width = Math.max(1, Math.round(bitmap.width * scale));
   canvas.height = Math.max(1, Math.round(bitmap.height * scale));

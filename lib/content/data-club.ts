@@ -9,8 +9,6 @@ import type {
   OfficerTerm,
   Photo,
   Place,
-  Player,
-  Position,
   Practice,
   RelatedSite,
 } from "./types";
@@ -166,18 +164,6 @@ export const gallery: GalleryPhoto[] = (
   title,
   date: DATE,
   photo: image,
-}));
-
-export const players: Player[] = (
-  ["투수", "투수", "포수", "내야수", "내야수", "내야수", "외야수", "외야수"] as Position[]
-).map((position, index) => ({
-  id: index + 1,
-  name: "선수 이름",
-  number: "00",
-  position,
-  major: "학부",
-  admissionYear: "00학번",
-  photo: null,
 }));
 
 export const officerTerms: OfficerTerm[] = Array.from({ length: 6 }, (_, index) => ({

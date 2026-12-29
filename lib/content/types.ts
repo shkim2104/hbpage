@@ -91,11 +91,14 @@ export type ScheduleEvent = {
   venue: string;
 };
 
-export type Position = "투수" | "포수" | "내야수" | "외야수";
+/** 포지션. 바꾸려면 DB의 players 표 position 조건도 새 마이그레이션으로 함께 바꾼다. */
+export const POSITIONS = ["투수", "포수", "내야수", "외야수"] as const;
+export type Position = (typeof POSITIONS)[number];
 
 export type Player = {
   id: number;
   name: string;
+  /** 아직 없으면 빈 글자. 학부와 학번도 그렇다. */
   number: string;
   position: Position;
   major: string;
