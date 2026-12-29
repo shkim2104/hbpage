@@ -112,7 +112,9 @@ export type OfficerTerm = {
   members: { role: string; name: string; photo: Photo | null }[];
 };
 
-export type GalleryCategory = "정기 모임" | "평일 연습" | "총회" | "경기";
+/** 갤러리 분류. 바꾸려면 DB의 gallery_photos 표 category 조건도 새 마이그레이션으로 함께 바꾼다. */
+export const GALLERY_CATEGORIES = ["정기 모임", "평일 연습", "총회", "경기"] as const;
+export type GalleryCategory = (typeof GALLERY_CATEGORIES)[number];
 
 export type GalleryPhoto = {
   id: number;
