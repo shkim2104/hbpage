@@ -848,16 +848,10 @@ body:has(.seam) {
   margin-top: 10px;
 }
 
-.seam__cover .photo {
+/* 대표 사진과 펼친 사진은 모두 같은 크기다. 비율을 바꾸려면 여기 한 곳만 고친다. */
+.seam__cover .photo,
+.seam__strip button {
   aspect-ratio: 4 / 3;
-}
-
-.seam > li:nth-child(3n + 1) .photo {
-  aspect-ratio: 16 / 11;
-}
-
-.seam > li:nth-child(3n) .photo {
-  aspect-ratio: 1;
 }
 
 .seam h2 {
@@ -882,7 +876,7 @@ body:has(.seam) {
 }
 
 .seam__strip li {
-  flex: 0 0 72%;
+  flex: 0 0 100%;
   scroll-snap-align: start;
 }
 
@@ -890,11 +884,15 @@ body:has(.seam) {
   position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
 }
 
 .seam__strip img {
   object-fit: cover;
+}
+
+.seam__hint {
+  color: var(--sub);
+  font-size: 15px;
 }
 
 .seam__toggle {

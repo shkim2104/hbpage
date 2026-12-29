@@ -61,11 +61,14 @@ function Stop({ post }: { post: GalleryPost }) {
                 aria-label={`${position + 2}번째 사진 크게 보기`}
                 onClick={() => setViewing(position + 1)}
               >
-                <Image src={photo.src} alt="" fill sizes="(max-width: 760px) 60vw, 400px" />
+                <Image src={photo.src} alt="" fill sizes="(max-width: 760px) 82vw, 560px" />
               </button>
             </li>
           ))}
         </ul>
+      )}
+      {unfolded && count > 2 && (
+        <p className="seam__hint">옆으로 넘기면 {count - 1}장을 모두 볼 수 있습니다</p>
       )}
       {foldable && (
         <button
