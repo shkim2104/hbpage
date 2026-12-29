@@ -886,19 +886,27 @@
   outline-offset: -4px;
 }
 
+/* 보이는 동그라미는 30px이고, 손가락으로 누르기 쉽게 둘레의 투명한 7px까지 눌린다. */
 .slider__button {
   position: absolute;
   top: calc(50% - 22px);
   display: grid;
   width: 44px;
   height: 44px;
+  padding: 7px;
   place-items: center;
   color: var(--ink);
-  background: rgb(255 255 255 / 0.92);
+  background: rgb(255 255 255 / 0.85) content-box;
+  border-radius: 50%;
 }
 
 .slider__button:hover {
-  background: #fff;
+  background-color: #fff;
+}
+
+.slider__button .icon {
+  width: 16px;
+  height: 16px;
 }
 
 .slider__button:disabled {
@@ -906,11 +914,11 @@
 }
 
 .slider__button--prev {
-  left: 12px;
+  left: 4px;
 }
 
 .slider__button--next {
-  right: 12px;
+  right: 4px;
 }
 
 /* 갤러리 사진 크게 보기 */
@@ -941,8 +949,8 @@
 }
 
 .viewer__close {
-  top: 12px;
-  right: 12px;
+  top: 10px;
+  right: 4px;
 }
 
 /* 경기 */
