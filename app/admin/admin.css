@@ -354,6 +354,11 @@
   font-size: 16px;
 }
 
+.form-result {
+  margin-top: 14px;
+  color: var(--sub);
+}
+
 .form-buttons {
   display: flex;
   flex-wrap: wrap;
@@ -448,6 +453,18 @@
   display: block;
   color: var(--ink);
   font-size: 18px;
+}
+
+.drop-zone--live {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.drop-zone--live:hover,
+.drop-zone--live.is-dragging,
+.drop-zone--live:focus-within {
+  border-color: var(--blue);
 }
 
 .banner-order {
@@ -773,18 +790,6 @@
   margin-bottom: 12px;
 }
 
-.notice-form__drop {
-  position: relative;
-  display: block;
-  cursor: pointer;
-}
-
-.notice-form__drop:hover,
-.notice-form__drop.is-dragging,
-.notice-form__drop:focus-within {
-  border-color: var(--blue);
-}
-
 .notice-form__remove {
   margin-top: 12px;
 }
@@ -915,6 +920,12 @@
 .edit-photo {
   height: 400px;
   margin-bottom: 12px;
+}
+
+.edit-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .edit-photo + .drop-zone {

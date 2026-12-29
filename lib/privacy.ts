@@ -2,4 +2,4 @@
  * 개인정보 처리방침의 시행일. 가입할 때 어떤 방침에 동의했는지 DB에 함께 남긴다.
  * 수집 항목이나 목적을 바꾸면 이 날짜도 바꾼다.
  */
-export const PRIVACY_VERSION = "2026-12-28";
+export const PRIVACY_VERSION = "2026-12-30";

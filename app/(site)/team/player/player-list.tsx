@@ -11,9 +11,7 @@ import {
   usePages,
 } from "@/components/list-controls";
 import { Photo } from "@/components/photo";
-import type { Player, Position } from "@/lib/content/types";
-
-const POSITIONS: Position[] = ["투수", "포수", "내야수", "외야수"];
+import { POSITIONS, type Player } from "@/lib/content/types";
 
 export function PlayerList({ players }: { players: Player[] }) {
   const [position, setPosition] = useState(ALL);
@@ -45,7 +43,11 @@ export function PlayerList({ players }: { players: Player[] }) {
           }}
         />
       </FilterBar>
-      {pageItems.length === 0 && <EmptyMessage>조건에 맞는 선수가 없습니다</EmptyMessage>}
+      {pageItems.length === 0 && (
+        <EmptyMessage>
+          {players.length === 0 ? "아직 소개할 선수가 없습니다" : "조건에 맞는 선수가 없습니다"}
+        </EmptyMessage>
+      )}
       <ul className="people">
         {pageItems.map((player) => (
           <li key={player.id}>
@@ -56,13 +58,17 @@ export function PlayerList({ players }: { players: Player[] }) {
             />
             <h2>
               {player.name}
-              <span className="people__number">
-                <span className="sr-only">등번호 </span>
-                {player.number}
-              </span>
+              {player.number && (
+                <span className="people__number">
+                  <span className="sr-only">등번호 </span>
+                  {player.number}
+                </span>
+              )}
             </h2>
             <p>
-              {player.position}, {player.major} {player.admissionYear}
+              {[player.position, `${player.major} ${player.admissionYear}`.trim()]
+                .filter(Boolean)
+                .join(", ")}
             </p>
           </li>
         ))}

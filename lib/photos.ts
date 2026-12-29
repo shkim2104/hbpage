@@ -3,7 +3,7 @@ import { supabaseUrl } from "./supabase";
 
 /**
  * 사진 보관함(Supabase Storage의 photos 버킷)을 다루는 서버용 함수 모음.
- * 지금은 공지만 쓰고, 선수단과 갤러리는 PhotoFolder에 폴더 이름만 더해 이어서 쓴다.
+ * 공지와 선수단이 쓴다. 쓰는 곳이 늘면 PhotoFolder에 폴더 이름을 더한다.
  *
  * 권한은 버킷의 RLS가 확인한다. 임원진으로 로그인한 supabase 클라이언트를 넘겨야 한다.
  */
@@ -11,7 +11,7 @@ const BUCKET = "photos";
 /** 버킷의 file_size_limit과 같은 값. 브라우저는 이보다 작게 줄여서 보낸다(lib/resize-image.ts). */
 const MAX_PHOTO_BYTES = 3 * 1024 * 1024;
 
-type PhotoFolder = "notices";
+type PhotoFolder = "notices" | "players";
 
 /** DB에 저장된 위치를 화면에서 쓸 주소로 바꾼다. */
 export const photoUrl = (path: string) =>
