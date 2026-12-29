@@ -826,7 +826,7 @@ body:has(.seam) {
 
 .seam {
   padding: 24px 0 40px;
-  background: url("/images/seam.svg") center top / 100px 1200px repeat-y;
+  background: url("/images/seam.svg") center top / 112px 1200px repeat-y;
 }
 
 .seam > li {
