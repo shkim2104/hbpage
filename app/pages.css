@@ -816,40 +816,163 @@
   width: 150px;
 }
 
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: 240px;
-  gap: 16px;
+/*
+ * 갤러리 연표. 실밥 그림(seam.svg)을 가운데에 세로로 반복해 깔고, 게시물을 좌우로 번갈아 놓는다.
+ * 짝수 번째는 오른쪽으로 밀고, 아래 여백을 음수로 주어 앞 게시물의 옆자리로 끌어올린다.
+ */
+.seam {
+  padding: 24px 0 40px;
+  background: url("/images/seam.svg") center top / 112px 1200px repeat-y;
 }
 
-.gallery .is-large {
-  grid-column: span 2;
-  grid-row: span 2;
+.seam > li {
+  width: 43%;
+  margin-bottom: -15%;
 }
 
-.gallery .is-wide {
-  grid-column: span 2;
+.seam > li:nth-child(even) {
+  margin-left: 57%;
 }
 
-.gallery .photo {
-  height: 100%;
+.seam > li:last-child {
+  margin-bottom: 0;
 }
 
-.gallery__caption {
-  position: absolute;
-  inset: auto 0 0;
-  padding: 40px 20px 16px;
-  color: #fff;
-  background: linear-gradient(transparent, rgb(8 14 30 / 0.8) 70%);
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.gallery__caption time {
+.seam__cover {
   display: block;
-  font-size: 14px;
-  font-weight: 400;
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* 대표 사진과 펼친 사진은 모두 같은 크기다. 비율을 바꾸려면 여기 한 곳만 고친다. */
+.seam__cover .photo,
+.seam__strip button {
+  aspect-ratio: 4 / 3;
+}
+
+.seam h2 {
+  margin-top: 14px;
+  font-size: 24px;
+  line-height: 1.35;
+}
+
+.seam__body {
+  margin-top: 6px;
+  color: var(--body);
+  white-space: pre-line;
+}
+
+.seam__strip {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  padding-bottom: 8px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+
+.seam__strip li {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+
+.seam__strip button {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.seam__strip img {
+  object-fit: cover;
+}
+
+.seam__hint {
+  color: var(--sub);
+  font-size: 15px;
+}
+
+.seam__toggle {
+  min-height: 44px;
+  color: var(--sub);
+  font-size: 16px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.seam__toggle:hover {
+  color: var(--ink);
+}
+
+/* 갤러리 사진 크게 보기 */
+.viewer {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dark);
+  border: 0;
+}
+
+.viewer__track {
+  display: flex;
+  height: 100%;
+  overflow: auto hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.viewer__track > div {
+  position: relative;
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* 세로 사진도 잘리지 않게 전체를 보여 준다. */
+.viewer__track img {
+  object-fit: contain;
+}
+
+.viewer__button {
+  position: absolute;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  color: var(--ink);
+  background: rgb(255 255 255 / 0.92);
+}
+
+.viewer__button:disabled {
+  visibility: hidden;
+}
+
+.viewer__button--prev {
+  top: calc(50% - 24px);
+  left: 16px;
+}
+
+.viewer__button--next {
+  top: calc(50% - 24px);
+  right: 16px;
+}
+
+.viewer__button--close {
+  top: 16px;
+  right: 16px;
+}
+
+.viewer__count {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 10px 16px;
+  color: #fff;
+  background: rgb(8 14 30 / 0.65);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 /* 경기 */
@@ -1614,8 +1737,13 @@
     height: 300px;
   }
 
-  .gallery {
-    grid-template-columns: 1fr 1fr;
+  /* 실밥이 글과 사진에 닿지 않게 가운데를 넓힌다. */
+  .seam > li {
+    width: 40%;
+  }
+
+  .seam > li:nth-child(even) {
+    margin-left: 60%;
   }
 
   .latest-game {
@@ -2060,14 +2188,20 @@
     grid-column: 2;
   }
 
-  .gallery {
-    grid-auto-rows: 160px;
-    gap: 8px;
+  /* 좁은 화면에서는 곧은 실밥을 왼쪽에 두고 게시물을 한 줄로 세운다. */
+  .seam {
+    padding-top: 8px;
+    background: url("/images/seam-straight.svg") left top / 44px 24px repeat-y;
   }
 
-  .gallery__caption {
-    padding: 28px 12px 10px;
-    font-size: 15px;
+  .seam > li,
+  .seam > li:nth-child(even) {
+    width: auto;
+    margin: 0 0 36px 58px;
+  }
+
+  .seam h2 {
+    font-size: 21px;
   }
 
   .calendar-head {
