@@ -916,6 +916,20 @@
   align-content: start;
 }
 
+/* 사진 칸을 방문자 화면의 연표처럼 보이게 한다. 왼쪽 실밥은 휴대폰 갤러리와 같은 그림이다. */
+.post-form__stop {
+  padding: 16px 16px 16px 72px;
+  background: #f7f4ee url("/images/seam-straight.svg") 14px top / 44px 24px repeat-y;
+}
+
+.post-form__stop .post-day {
+  margin-bottom: 12px;
+}
+
+.pick-card .post-day time {
+  font-size: 32px;
+}
+
 .post-form + .panel__note {
   margin-top: 14px;
 }
@@ -1236,7 +1250,12 @@
   }
 
   .post-form__photo {
-    height: 340px;
+    height: 300px;
+  }
+
+  .post-form__stop {
+    padding: 12px 12px 12px 54px;
+    background-position-x: 4px;
   }
 
   .edit-photo,

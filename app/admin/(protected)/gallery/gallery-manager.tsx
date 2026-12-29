@@ -4,8 +4,9 @@ import { useState } from "react";
 import { StackIcon } from "@/components/icons";
 import { ALL, EmptyMessage, FilterBar, Pagination, usePages } from "@/components/list-controls";
 import { Photo } from "@/components/photo";
+import { PostDay } from "@/components/post-day";
 import { GALLERY_CATEGORIES, postTitle, type GalleryPost } from "@/lib/content/types";
-import { formatDate } from "@/lib/format";
+import { formatDate, formatYear } from "@/lib/format";
 import { FormError } from "../admin-ui";
 import { useSave } from "../use-save";
 import { deleteGalleryPosts } from "./actions";
@@ -136,8 +137,9 @@ export function GalleryManager(props: {
                     )}
                   </Photo>
                   <span className="pick-card__text">
+                    <PostDay date={post.date} category={post.category} />
                     <strong>{postTitle(post)}</strong>
-                    {formatDate(post.date)}
+                    {formatYear(post.date)}
                   </span>
                 </label>
               </li>

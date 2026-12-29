@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="24" viewBox="0 0 44 24" fill="none">
+  <!-- 휴대폰과 관리자 화면에 쓰는 곧은 실밥. 땀 하나를 세로로 반복한다. -->
+  <path stroke="#cfc6b8" stroke-width="3" d="M22,0V24"/>
+  <path stroke="#c2263a" stroke-width="6" stroke-linecap="round" d="M4,6L19,18M40,6L25,18"/>
+</svg>

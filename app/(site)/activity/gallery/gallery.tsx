@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore } from "react";
-import { StackIcon } from "@/components/icons";
+import Image from "next/image";
+import { useState } from "react";
 import {
   ALL,
   EmptyMessage,
@@ -12,33 +12,77 @@ import {
   yearsOf,
 } from "@/components/list-controls";
 import { Photo } from "@/components/photo";
+import { PostDay } from "@/components/post-day";
 import { GALLERY_CATEGORIES, postTitle, type GalleryPost } from "@/lib/content/types";
-import { formatDate } from "@/lib/format";
-import { PostDialog } from "./post-dialog";
+import { PhotoViewer } from "./photo-viewer";
 
 /**
- * 갤러리 피드. 대표 사진을 세 칸 격자로 보여 주고, 누르면 게시물을 크게 띄운다(post-dialog.tsx).
+ * 갤러리 연표. 가운데 실밥을 따라 게시물이 날짜순으로 좌우에 번갈아 놓인다.
+ * 좌우 배치와 실밥 그림은 모두 CSS가 한다(app/pages.css의 .seam).
  *
- * 어떤 게시물이 열렸는지는 주소의 #post-번호로 정한다.
- *   - 휴대폰의 뒤로 가기를 누르면 갤러리를 떠나지 않고 게시물만 닫힌다.
- *   - 주소를 복사해 보내면 받은 사람에게 그 게시물이 바로 열린다.
+ * 누르면 달라지는 순서
+ *   1. 접힌 게시물의 대표 사진을 누르면 그 자리에서 글과 나머지 사진이 펼쳐진다.
+ *   2. 펼친 뒤에 사진을 누르면 잘리지 않은 전체 사진을 크게 본다(photo-viewer.tsx).
+ *   글도 없고 사진도 한 장이면 펼칠 것이 없으므로 처음부터 2번으로 간다.
  */
 const PAGE_SIZE = 12;
 
-const subscribe = (onChange: () => void) => {
-  window.addEventListener("popstate", onChange);
-  window.addEventListener("hashchange", onChange);
-  return () => {
-    window.removeEventListener("popstate", onChange);
-    window.removeEventListener("hashchange", onChange);
-  };
-};
+function Stop({ post }: { post: GalleryPost }) {
+  const [unfolded, setUnfolded] = useState(false);
+  // 크게 보고 있는 사진의 순서. 닫혀 있으면 null
+  const [viewing, setViewing] = useState<number | null>(null);
+  const title = postTitle(post);
+  const count = post.photos.length;
+  const foldable = count > 1 || post.body !== "";
+  const open = unfolded || !foldable;
 
-/** 주소를 바꾸고 화면에 알린다. pushState와 replaceState는 브라우저가 따로 알려 주지 않는다. */
-const changeUrl = (method: "pushState" | "replaceState", url: string) => {
-  window.history[method](null, "", url);
-  window.dispatchEvent(new Event("hashchange"));
-};
+  return (
+    <li>
+      <PostDay date={post.date} category={post.category} />
+      <button
+        type="button"
+        className="seam__cover"
+        aria-label={open ? `${title} 1번째 사진 크게 보기` : `${title} 펼치기, 사진 ${count}장`}
+        onClick={() => (open ? setViewing(0) : setUnfolded(true))}
+      >
+        <Photo
+          photo={{ src: post.photos[0].src, alt: "" }}
+          sizes="(max-width: 760px) 82vw, 560px"
+        />
+      </button>
+      <h2>{title}</h2>
+      {unfolded && post.body && <p className="seam__body">{post.body}</p>}
+      {unfolded && count > 1 && (
+        <ul className="seam__strip" aria-label="나머지 사진">
+          {post.photos.slice(1).map((photo, position) => (
+            <li key={photo.path}>
+              <button
+                type="button"
+                aria-label={`${position + 2}번째 사진 크게 보기`}
+                onClick={() => setViewing(position + 1)}
+              >
+                <Image src={photo.src} alt="" fill sizes="(max-width: 760px) 60vw, 400px" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {foldable && (
+        <button
+          type="button"
+          className="seam__toggle"
+          aria-expanded={unfolded}
+          onClick={() => setUnfolded(!unfolded)}
+        >
+          {unfolded ? "접기" : `사진 ${count}장 펼치기`}
+        </button>
+      )}
+      {viewing !== null && (
+        <PhotoViewer post={post} start={viewing} onClose={() => setViewing(null)} />
+      )}
+    </li>
+  );
+}
 
 export function Gallery({ posts }: { posts: GalleryPost[] }) {
   const years = yearsOf(posts);
@@ -50,22 +94,6 @@ export function Gallery({ posts }: { posts: GalleryPost[] }) {
     ),
     PAGE_SIZE,
   );
-
-  // 서버는 주소의 # 뒤를 모르므로 처음에는 닫힌 채로 그린다.
-  const hash = useSyncExternalStore(
-    subscribe,
-    () => window.location.hash,
-    () => "",
-  );
-  const opened = posts.find((post) => hash === `#post-${post.id}`);
-  const openedHere = useRef(false);
-
-  const close = () => {
-    // 피드에서 눌러 열었으면 뒤로 가서 방문 기록을 남기지 않고, 받은 주소로 바로 열었으면 # 뒤만 지운다.
-    if (openedHere.current) window.history.back();
-    else changeUrl("replaceState", window.location.pathname);
-    openedHere.current = false;
-  };
 
   return (
     <>
@@ -89,44 +117,18 @@ export function Gallery({ posts }: { posts: GalleryPost[] }) {
           />
         )}
       </FilterBar>
-      {pageItems.length === 0 && (
+      {pageItems.length === 0 ? (
         <EmptyMessage>
           {posts.length === 0 ? "아직 올린 사진이 없습니다" : "조건에 맞는 사진이 없습니다"}
         </EmptyMessage>
+      ) : (
+        <ol className="seam">
+          {pageItems.map((post) => (
+            <Stop key={post.id} post={post} />
+          ))}
+        </ol>
       )}
-      <ul className="gallery">
-        {pageItems.map((post) => (
-          <li key={post.id}>
-            <button
-              type="button"
-              aria-haspopup="dialog"
-              aria-label={`${postTitle(post)}, ${formatDate(post.date)}, 사진 ${post.photos.length}장`}
-              onClick={() => {
-                openedHere.current = true;
-                changeUrl("pushState", `#post-${post.id}`);
-              }}
-            >
-              <Photo
-                photo={{ src: post.photos[0].src, alt: "" }}
-                sizes="(max-width: 760px) 34vw, 420px"
-              >
-                {post.photos.length > 1 && (
-                  <span className="photo-count">
-                    <StackIcon />
-                    {post.photos.length}
-                  </span>
-                )}
-                <span className="gallery__caption">
-                  {postTitle(post)}
-                  <time>{formatDate(post.date)}</time>
-                </span>
-              </Photo>
-            </button>
-          </li>
-        ))}
-      </ul>
       <Pagination page={page} pageCount={pageCount} onChange={setPage} />
-      {opened && <PostDialog key={opened.id} post={opened} onClose={close} />}
     </>
   );
 }

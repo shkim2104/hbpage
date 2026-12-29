@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { ChevronLeftIcon, ChevronRightIcon } from "@/components/icons";
+import { PostDay } from "@/components/post-day";
 import { GALLERY_CATEGORIES, MAX_POST_PHOTOS, type GalleryPost } from "@/lib/content/types";
 import { resizeImage } from "@/lib/resize-image";
 import { AdminHead, FormError, Panel, SelectField, TextField } from "../admin-ui";
@@ -73,6 +74,9 @@ export function PostEditor(props: {
   const [message, setMessage] = useState("");
   // 하는 일을 적은 단추 글. 비어 있으면 쉬는 중이다.
   const [working, setWorking] = useState("");
+  // 사진 위의 큰 날짜와 분류를 고르는 대로 바꿔, 올라갔을 때의 모습을 미리 보여 준다.
+  const [category, setCategory] = useState<string>(post?.category ?? GALLERY_CATEGORIES[0]);
+  const [date, setDate] = useState(post?.date ?? props.today);
   const busy = props.disabled || working !== "";
 
   // 고른 사진이 없거나 빠졌으면 첫 사진을 크게 보여 준다.
@@ -206,7 +210,8 @@ export function PostEditor(props: {
             save(event.currentTarget);
           }}
         >
-          <div>
+          <div className="post-form__stop">
+            <PostDay date={date} category={category} />
             {current && (
               <>
                 <div className="post-form__photo">
@@ -290,14 +295,16 @@ export function PostEditor(props: {
               label="분류"
               name="category"
               options={GALLERY_CATEGORIES}
-              defaultValue={post?.category}
+              value={category}
+              onChange={(event) => setCategory(event.target.value)}
               full
             />
             <TextField
               label="촬영 날짜"
               type="date"
               name="taken_on"
-              defaultValue={post?.date ?? props.today}
+              value={date}
+              onChange={(event) => setDate(event.target.value)}
               max={props.today}
               required
               full

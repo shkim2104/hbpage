@@ -36,7 +36,7 @@ Next.js, Supabase, Vercel로 만든 동아리 홈페이지입니다. 화면의 �
 - 배너에 띄운 공지가 없을 때 나오는 예시 배너는 `lib/content/data-banners.ts`에 있습니다. 공지를 하나라도 띄우면 예시는 나오지 않습니다.
 - 경기 일정과 결과는 관리자 화면에서 올립니다. 한 일정이 어느 화면에 나오는지는 `lib/games.ts`, 저장은 `app/admin/(protected)/schedule/actions.ts`에 적어 두었습니다. 저장하지 못하면 Vercel의 Logs에서 `[일정` 또는 `[경기 결과`로 시작하는 줄을 봅니다.
 - 선수는 관리자 화면에서 올립니다. 읽기는 `lib/players.ts`, 저장은 `app/admin/(protected)/players/actions.ts`에 있습니다. 저장하지 못하면 Vercel의 Logs에서 `[선수` 또는 `[사진`으로 시작하는 줄을 봅니다.
-- 갤러리는 관리자 화면에서 게시물로 올립니다. 게시물 하나가 `gallery_posts` 표의 한 줄이고, 방문자 화면은 `app/(site)/activity/gallery`에 있습니다. 읽기는 `lib/gallery.ts`, 저장은 `app/admin/(protected)/gallery/actions.ts`에 있습니다. 무료 저장 공간(1GB)을 넘지 않게 900MB에서 멈추며, 기준은 `lib/photos.ts`의 `STOP_BYTES`입니다.
+- 갤러리는 관리자 화면에서 게시물로 올립니다. 게시물 하나가 `gallery_posts` 표의 한 줄이고, 방문자 화면은 `app/(site)/activity/gallery`에 있습니다. 가운데 실밥은 `public/images/seam.svg`이고 좌우 배치는 `app/pages.css`의 `.seam`이 합니다. 읽기는 `lib/gallery.ts`, 저장은 `app/admin/(protected)/gallery/actions.ts`에 있습니다. 무료 저장 공간(1GB)을 넘지 않게 900MB에서 멈추며, 기준은 `lib/photos.ts`의 `STOP_BYTES`입니다.
 - 활동 소식, 연혁 같은 내용은 `lib/content/`의 `data-*.ts`에 모여 있습니다. 화면은 `lib/content/index.ts`의 함수만 부르므로, 나중에 DB로 옮길 때 이 함수 안쪽만 바꾸면 됩니다.
 - 관리자 화면에만 쓰는 임시 내용은 `lib/content/admin.ts`에 있습니다.
 - 색과 공통 요소는 `app/globals.css`, 상단과 하단은 `app/site.css`, 공개 화면은 `app/pages.css`, 관리자 화면은 `app/admin/admin.css`에 있습니다.

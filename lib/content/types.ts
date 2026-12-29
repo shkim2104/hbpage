@@ -126,7 +126,7 @@ export type GalleryPost = {
   title: string;
   body: string;
   date: string;
-  /** 한 장 이상. 첫 번째가 피드에 나오는 대표 사진이다. path는 보관함 안의 위치, src는 화면에 쓸 주소 */
+  /** 한 장 이상. 첫 번째가 연표에 나오는 대표 사진이다. path는 보관함 안의 위치, src는 화면에 쓸 주소 */
   photos: { path: string; src: string }[];
 };
 

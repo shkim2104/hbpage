@@ -328,6 +328,20 @@ a:hover > .more-link .icon {
   font-weight: 600;
 }
 
+/* 갤러리 게시물의 큰 날짜와 분류(components/post-day.tsx). 크기는 감싸는 쪽이 글자 크기로 바꾼다. */
+.post-day {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-weight: 700;
+}
+
+.post-day time {
+  color: var(--red);
+  font-size: clamp(46px, 5.4vw, 78px);
+  line-height: 1;
+}
+
 /* 사진이 몇 장인지, 몇 번째인지 */
 .photo-count {
   position: absolute;
