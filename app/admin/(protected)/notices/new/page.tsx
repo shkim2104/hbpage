@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/admin";
 import { DEFAULT_CROP } from "@/lib/banner-crop";
-import { DEFAULT_IMAGES, todayInKorea } from "@/lib/notices";
+import { todayInKorea } from "@/lib/dates";
+import { DEFAULT_IMAGES } from "@/lib/notices";
 import { NoticeForm } from "../notice-form";
 
 export const metadata: Metadata = { title: "공지 쓰기" };

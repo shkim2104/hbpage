@@ -94,12 +94,17 @@ export default async function HomePage() {
                   <dl>
                     <dt>일시</dt>
                     <dd>
-                      {nextGame.date.replace(/(\d+)-(\d+)-(\d+)/, "$1년 $2월 $3일")} {nextGame.time}
+                      {nextGame.date.replace(/(\d+)-(\d+)-(\d+)/, "$1년 $2월 $3일")}{" "}
+                      {nextGame.time || "시간 미정"}
                     </dd>
                     <dt>장소</dt>
-                    <dd>{nextGame.venue}</dd>
-                    <dt>대회</dt>
-                    <dd>{nextGame.competition}</dd>
+                    <dd>{nextGame.venue || "장소 미정"}</dd>
+                    {nextGame.competition && (
+                      <>
+                        <dt>대회</dt>
+                        <dd>{nextGame.competition}</dd>
+                      </>
+                    )}
                   </dl>
                 </>
               ) : (
@@ -117,14 +122,17 @@ export default async function HomePage() {
                 </tr>
               </thead>
               <tbody>
+                {results.length === 0 && (
+                  <tr>
+                    <td colSpan={4}>아직 경기 결과가 없습니다</td>
+                  </tr>
+                )}
                 {results.slice(0, 5).map((game) => (
                   <tr key={game.id}>
                     <td>{formatMonthDay(game.date)}</td>
                     <td>
                       <strong>한방스윙스 : {game.opponent}</strong>
-                      <small>
-                        {game.competition}, {game.venue}
-                      </small>
+                      <small>{[game.competition, game.venue].filter(Boolean).join(", ")}</small>
                     </td>
                     <td className="recent-games__score">
                       {game.score.us} : {game.score.them}

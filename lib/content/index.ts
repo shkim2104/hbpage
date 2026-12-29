@@ -1,14 +1,16 @@
 /**
  * 화면이 내용을 가져오는 유일한 통로.
- * 공지와 배너는 DB에서 읽고(lib/notices.ts), 나머지는 아직 임시 데이터 파일을 돌려준다.
+ * 공지와 배너(lib/notices.ts), 경기(lib/games.ts)는 DB에서 읽고, 나머지는 아직 임시 데이터 파일을 돌려준다.
  * 나머지도 DB로 옮길 때 이 함수들의 안쪽만 바꾸면 된다.
  */
+import { todayInKorea } from "../dates";
 import * as club from "./data-club";
 import { news } from "./data-news";
 import type { News } from "./types";
 
 export type * from "./types";
 export { sampleBanners } from "./data-banners";
+export { getGameResults, getScheduleEvents, getUpcomingGames } from "../games";
 export { getBannerSlides, getNotice, getNotices } from "../notices";
 
 type Neighbor = { id: number; title: string; date: string } | null;
@@ -41,21 +43,9 @@ export async function getFeaturedNews(): Promise<News[]> {
   return news.filter((item) => item.photo).slice(0, 2);
 }
 
-export async function getUpcomingGames() {
-  return club.upcomingGames;
-}
-
-export async function getGameResults() {
-  return club.gameResults;
-}
-
 /** 한국 시간으로 이번 달("YYYY-MM") */
 export async function getCurrentMonth() {
-  return new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 7);
-}
-
-export async function getScheduleEvents() {
-  return club.placeholderSchedule(await getCurrentMonth());
+  return todayInKorea().slice(0, 7);
 }
 
 export async function getPlayers() {

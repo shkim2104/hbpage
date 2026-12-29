@@ -2,6 +2,7 @@ import { cache } from "react";
 import { CROP_COLUMNS, cropFromRow, croppedImage, type CropRow } from "./banner-crop";
 import type { Banner, BannerSlide, Notice, NoticeCategory, NoticeSummary } from "./content/types";
 import { getCurrentRecruitment } from "./current-recruitment";
+import { todayInKorea } from "./dates";
 import { parseNoticeBody } from "./notice-body";
 import { photoUrl } from "./photos";
 import { formatDateTime, getPhase } from "./recruitment";
@@ -34,10 +35,6 @@ export type NoticeRow = {
   banner_position: number;
   // 배너 사진의 크기와 위치. 20261229000000_banner_crop.sql을 실행하기 전에는 없을 수 있다.
 } & Partial<CropRow>;
-
-/** 한국 시간으로 오늘("YYYY-MM-DD"). 서버 시계는 UTC라서 9시간을 더한다. */
-export const todayInKorea = () =>
-  new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
 
 /** 지금 메인 배너에 나와야 하는 글인지. 날짜는 "YYYY-MM-DD"라서 글자 비교가 날짜 비교와 같다. */
 export const isBannerLive = (row: Pick<NoticeRow, "is_published" | "in_banner" | "banner_until">) =>

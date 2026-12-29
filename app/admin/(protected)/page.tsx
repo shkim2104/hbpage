@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/admin";
+import { readAdminEvents } from "@/lib/admin-events";
 import { getBannerSlides, getUpcomingGames } from "@/lib/content";
 import { getInquiries } from "@/lib/content/admin";
 import { formatDate, formatMonthDay } from "@/lib/format";
+import { isWaitingResult } from "@/lib/event";
 import { formatShortDateTime } from "@/lib/recruitment";
 import { AdminHead, Line, Panel, PanelLink, PreviewNotice } from "./admin-ui";
 
@@ -22,7 +24,7 @@ type RecentApplication = { id: string; name: string; created_at: string; recruit
 
 export default async function AdminHomePage() {
   const { supabase } = await requireAdmin();
-  const [received, recent, inquiries, banners, games] = await Promise.all([
+  const [received, recent, inquiries, banners, games, events] = await Promise.all([
     supabase
       .from("applications")
       .select("id", { count: "exact", head: true })
@@ -36,6 +38,7 @@ export default async function AdminHomePage() {
     getInquiries(),
     getBannerSlides(),
     getUpcomingGames(),
+    readAdminEvents(),
   ]);
   if (received.error || recent.error) {
     throw new Error(`지원서 조회 실패: ${(received.error ?? recent.error)?.message}`);
@@ -60,14 +63,19 @@ export default async function AdminHomePage() {
       link: "순서 바꾸기",
       href: "/admin/notices",
     },
-    { label: "결과 입력 전 경기", count: 0, link: "결과 입력", href: "/admin/results" },
+    {
+      label: "결과 입력 전 경기",
+      count: events.filter(isWaitingResult).length,
+      link: "결과 입력",
+      href: "/admin/results",
+    },
   ];
 
   return (
     <>
       <AdminHead title="관리자 홈" />
       <PreviewNotice>
-        지원서와 배너에 나오는 공지 수는 실제 내용이고, 나머지는 아직 임시로 넣은 내용입니다.
+        문의는 아직 임시로 넣은 내용이고, 나머지는 모두 실제 내용입니다.
       </PreviewNotice>
       <ul className="summary-cards">
         {summary.map((item) => (
@@ -92,10 +100,10 @@ export default async function AdminHomePage() {
           {nextGame ? (
             <>
               <Line label={nextGame.opponent}>
-                {formatMonthDay(nextGame.date)} {nextGame.time}
+                {formatMonthDay(nextGame.date)} {nextGame.time || "시간 미정"}
               </Line>
-              <Line label="장소">{nextGame.venue}</Line>
-              <Line label="대회">{nextGame.competition}</Line>
+              <Line label="장소">{nextGame.venue || "장소 미정"}</Line>
+              <Line label="대회">{nextGame.competition || "없음"}</Line>
             </>
           ) : (
             <p className="panel__note">아직 잡힌 경기가 없습니다</p>

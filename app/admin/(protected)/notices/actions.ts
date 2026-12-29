@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/admin";
 import { cropFromRow, cropToRow, DEFAULT_CROP, parseCrop } from "@/lib/banner-crop";
 import { NOTICE_CATEGORIES, type NoticeCategory } from "@/lib/content/types";
+import { isDate } from "@/lib/dates";
 import type { NoticeRow } from "@/lib/notices";
 import { removePhoto, uploadPhoto } from "@/lib/photos";
 import type { FormState } from "../../actions";
@@ -24,12 +25,6 @@ const TRY_AGAIN = "저장하지 못했습니다. 잠시 후 다시 시도해 주
 
 /** 상단 메뉴와 메인 배너도 공지를 쓰므로 사이트 전체를 새로 만들게 한다. */
 const refreshSite = () => revalidatePath("/", "layout");
-
-/** 실제로 있는 날짜인지. new Date는 2월 30일을 3월로 넘기므로 되돌려 비교한다. */
-function isDate(value: string) {
-  const date = new Date(`${value}T00:00:00Z`);
-  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
-}
 
 /** 입력칸의 값을 DB에 넣을 모양으로 바꾼다. 잘못된 값이 있으면 보여 줄 안내 문장을 돌려준다. */
 function readForm(formData: FormData) {
