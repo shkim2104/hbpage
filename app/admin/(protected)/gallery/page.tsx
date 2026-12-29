@@ -1,42 +1,19 @@
 import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/admin";
-import { getGallery } from "@/lib/content";
-import {
-  AdminHead,
-  DisabledSave,
-  DropZone,
-  Panel,
-  PreviewNotice,
-  SelectField,
-  TextField,
-} from "../admin-ui";
-import { GalleryPicker } from "./gallery-picker";
+import { todayInKorea } from "@/lib/dates";
+import { readGallery, toGalleryPhoto } from "@/lib/gallery";
+import { readPhotoUsage } from "@/lib/photos";
+import { GalleryManager } from "./gallery-manager";
 
 export const metadata: Metadata = { title: "갤러리" };
 
-const CATEGORIES = ["정기 모임", "평일 연습", "총회", "경기"];
-
 export default async function AdminGalleryPage() {
-  await requireAdmin();
-  return (
-    <>
-      <AdminHead title="갤러리">
-        <button type="button" className="button button--outline" disabled>
-          선택한 사진 삭제
-        </button>
-        <DisabledSave>사진 올리기</DisabledSave>
-      </AdminHead>
-      <PreviewNotice />
-      <Panel>
-        <div className="upload">
-          <DropZone title="사진을 여러 장 끌어다 놓으세요" hint="JPG 또는 PNG 파일" />
-          <div className="form-grid">
-            <SelectField label="분류" options={CATEGORIES} full />
-            <TextField label="촬영 날짜" placeholder="0000.00.00" full />
-          </div>
-        </div>
-      </Panel>
-      <GalleryPicker photos={await getGallery()} categories={CATEGORIES} />
-    </>
-  );
+  const { supabase } = await requireAdmin();
+  const [{ data, error }, usage] = await Promise.all([
+    readGallery(supabase),
+    readPhotoUsage(supabase),
+  ]);
+  // PGRST205가 나오면 gallery_photos 표가 없는 것이다. supabase/migrations의 gallery 파일을 실행한다.
+  if (error) throw new Error(`관리자 갤러리 조회 실패: ${error.code} ${error.message}`);
+  return <GalleryManager photos={data.map(toGalleryPhoto)} usage={usage} today={todayInKorea()} />;
 }

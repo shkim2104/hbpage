@@ -2,7 +2,6 @@ import type {
   Assembly,
   Contact,
   Faq,
-  GalleryPhoto,
   Greeting,
   HistoryYear,
   Meeting,
@@ -144,27 +143,6 @@ export const assembly: Assembly = {
     date: DATE,
   })),
 };
-
-export const gallery: GalleryPhoto[] = (
-  [
-    ["경기", "경기 사진 제목", photo("dirt")],
-    ["정기 모임", "정기 모임 사진 제목", null],
-    ["평일 연습", "연습 사진 제목", photo("macro")],
-    ["경기", "야간 경기 사진 제목", photo("nightwide")],
-    ["정기 모임", "사진 제목", null],
-    ["평일 연습", "사진 제목", null],
-    ["총회", "사진 제목", null],
-    ["경기", "사진 제목", null],
-    ["총회", "총회 사진 제목", null],
-    ["경기", "경기 사진 제목", photo("hero")],
-  ] as const
-).map(([category, title, image], index) => ({
-  id: index + 1,
-  category,
-  title,
-  date: DATE,
-  photo: image,
-}));
 
 export const officerTerms: OfficerTerm[] = Array.from({ length: 6 }, (_, index) => ({
   id: index,
