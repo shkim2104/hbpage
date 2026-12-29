@@ -328,6 +328,37 @@ a:hover > .more-link .icon {
   font-weight: 600;
 }
 
+/* 사진이 몇 장인지, 몇 번째인지 */
+.photo-count {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  padding: 3px 11px;
+  color: #fff;
+  background: rgb(8 14 30 / 0.65);
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.photo-count .icon {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 760px) {
+  .photo-count {
+    top: 6px;
+    right: 6px;
+    padding: 1px 8px;
+    font-size: 13px;
+  }
+}
+
 /* 입력칸 */
 .input {
   display: block;

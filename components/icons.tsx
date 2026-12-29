@@ -49,6 +49,12 @@ export const CloseIcon = (props: IconProps) => (
     <path d="M5,5L19,19M19,5L5,19" />
   </Icon>
 );
+/** 사진이 여러 장이라는 표시 */
+export const StackIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M8,8H20V20H8ZM4,16V4H16" />
+  </Icon>
+);
 export const PauseIcon = (props: IconProps) => (
   <Icon {...props}>
     <path d="M9,6V18M15,6V18" />

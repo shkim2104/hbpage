@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "갤러리" };
 export default async function GalleryPage() {
   return (
     <SubPage href="/activity/gallery">
-      <Gallery photos={await getGallery()} />
+      <Gallery posts={await getGallery()} />
     </SubPage>
   );
 }

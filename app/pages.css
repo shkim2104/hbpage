@@ -818,38 +818,154 @@
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: 240px;
-  gap: 16px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
 }
 
-.gallery .is-large {
-  grid-column: span 2;
-  grid-row: span 2;
-}
-
-.gallery .is-wide {
-  grid-column: span 2;
+.gallery button {
+  display: block;
+  width: 100%;
 }
 
 .gallery .photo {
-  height: 100%;
+  aspect-ratio: 1;
+}
+
+.gallery .photo > img {
+  transition: transform 0.3s;
+}
+
+.gallery button:hover .photo > img {
+  transform: scale(1.03);
 }
 
 .gallery__caption {
   position: absolute;
   inset: auto 0 0;
-  padding: 40px 20px 16px;
+  padding: 48px 20px 16px;
   color: #fff;
   background: linear-gradient(transparent, rgb(8 14 30 / 0.8) 70%);
   font-weight: 600;
   line-height: 1.4;
+  text-align: left;
 }
 
 .gallery__caption time {
   display: block;
   font-size: 14px;
   font-weight: 400;
+}
+
+/* 갤러리에서 누른 게시물 */
+.post {
+  width: min(1200px, calc(100vw - 80px));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  color: var(--ink);
+  background: #fff;
+  border: 0;
+}
+
+.post::backdrop {
+  background: rgb(6 10 22 / 0.7);
+}
+
+.post__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  height: min(800px, calc(100dvh - 80px));
+}
+
+.post__photos {
+  position: relative;
+  min-height: 0;
+  background: var(--dark);
+}
+
+.post__track {
+  display: flex;
+  height: 100%;
+  overflow: auto hidden;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.post__track > div {
+  position: relative;
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* 세로 사진도 잘리지 않게 전체를 보여 준다. */
+.post__track img {
+  object-fit: contain;
+}
+
+.post__arrow {
+  position: absolute;
+  top: calc(50% - 22px);
+  left: 14px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  color: var(--ink);
+  background: rgb(255 255 255 / 0.9);
+  border-radius: 50%;
+}
+
+.post__arrow--next {
+  right: 14px;
+  left: auto;
+}
+
+.post__arrow:disabled {
+  visibility: hidden;
+}
+
+.post__text {
+  padding: 32px 28px;
+  overflow-y: auto;
+}
+
+.post__text .tag {
+  /* 오른쪽 위 닫기 단추와 겹치지 않게 */
+  margin-right: 48px;
+}
+
+.post__text h2 {
+  margin-top: 14px;
+  font-size: 26px;
+}
+
+.post__text time {
+  display: block;
+  margin-top: 6px;
+  color: var(--sub);
+  font-size: 15px;
+}
+
+.post__text p {
+  margin-top: 20px;
+  color: var(--body);
+  white-space: pre-line;
+}
+
+.post__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  background: #fff;
+  border-radius: 50%;
 }
 
 /* 경기 */
@@ -1614,8 +1730,8 @@
     height: 300px;
   }
 
-  .gallery {
-    grid-template-columns: 1fr 1fr;
+  .post__layout {
+    grid-template-columns: minmax(0, 1fr) 300px;
   }
 
   .latest-game {
@@ -2061,13 +2177,38 @@
   }
 
   .gallery {
-    grid-auto-rows: 160px;
-    gap: 8px;
+    gap: 3px;
   }
 
+  /* 칸이 작아 글이 사진을 가린다. 제목은 눌러서 본다. */
   .gallery__caption {
-    padding: 28px 12px 10px;
-    font-size: 15px;
+    display: none;
+  }
+
+  .post {
+    width: 100vw;
+    margin: 0;
+  }
+
+  .post__layout {
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    height: 100dvh;
+  }
+
+  .post__photos {
+    height: min(125vw, 62dvh);
+  }
+
+  /* 닫기 단추가 사진 오른쪽 위에 오므로 몇 번째인지는 왼쪽에 둔다. */
+  .post__photos .photo-count {
+    top: 24px;
+    right: auto;
+    left: 16px;
+  }
+
+  .post__text {
+    padding: 24px 20px 40px;
   }
 
   .calendar-head {

@@ -112,17 +112,25 @@ export type OfficerTerm = {
   members: { role: string; name: string; photo: Photo | null }[];
 };
 
-/** 갤러리 분류. 바꾸려면 DB의 gallery_photos 표 category 조건도 새 마이그레이션으로 함께 바꾼다. */
+/** 갤러리 분류. 바꾸려면 DB의 gallery_posts 표 category 조건도 새 마이그레이션으로 함께 바꾼다. */
 export const GALLERY_CATEGORIES = ["정기 모임", "평일 연습", "총회", "경기"] as const;
 export type GalleryCategory = (typeof GALLERY_CATEGORIES)[number];
 
-export type GalleryPhoto = {
+/** 게시물 하나에 넣는 사진 수. DB의 gallery_posts_photo_count 조건과 같아야 한다. */
+export const MAX_POST_PHOTOS = 20;
+
+export type GalleryPost = {
   id: number;
   category: GalleryCategory;
+  /** 적지 않았으면 빈 글자. 화면에는 postTitle()로 분류를 대신 보여 준다. */
   title: string;
+  body: string;
   date: string;
-  photo: Photo | null;
+  /** 한 장 이상. 첫 번째가 피드에 나오는 대표 사진이다. path는 보관함 안의 위치, src는 화면에 쓸 주소 */
+  photos: { path: string; src: string }[];
 };
+
+export const postTitle = (post: GalleryPost) => post.title || post.category;
 
 export type Greeting = {
   title: string;
